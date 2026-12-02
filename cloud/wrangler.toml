@@ -1,0 +1,15 @@
+# «Місто Світла» API на Cloudflare. Викладка: node cloud/deploy.js (збирає church.js і завантажує через API)
+name = "misto-svitla-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[[durable_objects.bindings]]
+name = "CHURCH"
+class_name = "Church"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Church"]
+
+[triggers]
+crons = ["*/5 * * * *"]

@@ -122,6 +122,11 @@ function icsOut(key, l) {
 function doPost(e) {
   var body = {};
   try { body = JSON.parse(e && e.postData ? e.postData.contents : '{}'); } catch (err) { return out({ error: 'Некоректний запит' }); }
+  if (body.cloudKey !== undefined) return out(cloudIn(body));
+  if (cloudOn()) { // дані живуть у Cloudflare: старі копії застосунку й бот (поки вебхук не перемкнувся) ідуть туди
+    var fw = UrlFetchApp.fetch(prop('CLOUD_URL'), { method: 'post', contentType: 'text/plain;charset=utf-8', payload: e.postData.contents, muteHttpExceptions: true });
+    return body.update_id !== undefined ? HtmlService.createHtmlOutput('ok') : ContentService.createTextOutput(fw.getContentText()).setMimeType(ContentService.MimeType.JSON);
+  }
   if (body.update_id !== undefined) {
     try {
       var cache = CacheService.getScriptCache(), k = 'u' + body.update_id;
@@ -1202,6 +1207,7 @@ function verseOfDay(isoDate) {
 }
 
 function tick() {
+  if (cloudOn()) return; // розсилки робить Cloudflare
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(20000)) return;
   try { verseJob(); } catch (e) { log('verse', e); }
@@ -1352,6 +1358,75 @@ function weekDigestJob(now) {
     (pend || reqs ? '\n⏳ Чекають на вас: ' + [pend ? 'модерація ' + pend : '', reqs ? 'заявки ' + reqs : ''].filter(Boolean).join(', ') : '\n✅ Модерація й заявки розібрані');
   var to = users.filter(function (x) { return roleOf(x) === 'admin'; });
   if (to.length) sendMany(to.map(function (x) { return { chat_id: String(x.id), text: text, reply_markup: appButton('Адмінка', prop('APP_URL') + '#admin') }; }));
+}
+
+/* ================= Cloudflare ================= */
+// Як в ОСББ «Гавань»: цей самий Code.gs працює в Cloudflare (папка cloud/), відповідь ~0,1 с замість 2–6 с.
+// Google лишається копією для перегляду (Cloudflare оновлює аркуші раз на 5 хв) і запасним сервером.
+// Script properties: CLOUD_URL (адреса воркера) і CLOUD_KEY (спільний секрет). Перемикає адмін-ключем Cloudflare:
+// cloudCopy — пробна копія, cloudStart — перенести й перемкнути (бот теж), cloudBack — повернутися на Google.
+function cloudOn() { return prop('cloudOn') === '1' && !!prop('CLOUD_URL'); }
+function cloudCall(sub, body) {
+  body = body || {}; body.key = prop('CLOUD_KEY');
+  var r = UrlFetchApp.fetch(prop('CLOUD_URL') + '/cloud/' + sub, { method: 'post', contentType: 'application/json', payload: JSON.stringify(body), muteHttpExceptions: true });
+  var j = parseJ(r.getContentText(), { error: r.getContentText().slice(0, 200) });
+  if (j.error) throw new Error('Cloudflare: ' + j.error);
+  return j;
+}
+function cloudSheets() {
+  var o = {};
+  ss().getSheets().forEach(function (sh) {
+    o[sh.getName()] = sh.getDataRange().getValues().map(function (row) { return row.map(function (v) { return v instanceof Date ? { $d: v.toISOString() } : v; }); });
+  });
+  return o;
+}
+function cloudProps() { var P = PropertiesService.getScriptProperties().getProperties(); ['cloudOn', 'CLOUD_URL', 'CLOUD_KEY'].forEach(function (k) { delete P[k]; }); return P; }
+function cloudIn(b) {
+  if (!prop('CLOUD_KEY') || b.cloudKey !== prop('CLOUD_KEY')) return { error: 'bad key' };
+  try {
+    if (b.cloudMirror) { Object.keys(b.cloudMirror).forEach(function (n) { cloudWrite(n, b.cloudMirror[n]); }); return { ok: 1 }; }
+    if (b.cloudLoad) { var u = findUser(String(b.cloudLoad)); if (!u) return { error: 'no user' }; u.role = roleOf(u); return buildD(u); } // звірка з Cloudflare
+    if (b.cloudPing) return { ok: 1, on: cloudOn() };
+    if (b.cloudCopy) return cloudCopy();
+    if (b.cloudStart) return cloudStart();
+    if (b.cloudBack) return cloudBack();
+  } catch (e) { return { error: String(e && e.message || e) }; }
+  return { error: 'unknown' };
+}
+/** Пробна копія: усі аркуші й властивості → Cloudflare. Застосунок лишається на Google. */
+function cloudCopy() {
+  var lock = LockService.getScriptLock(); lock.waitLock(30000);
+  try { return cloudCall('import', { sheets: cloudSheets(), props: cloudProps(), replaceSheets: true, replaceProps: true }); }
+  finally { lock.releaseLock(); }
+}
+/** Перенести свіжі дані й перемкнути застосунок і бота на Cloudflare. */
+function cloudStart() {
+  var lock = LockService.getScriptLock(), r; lock.waitLock(30000);
+  try {
+    r = cloudCall('import', { sheets: cloudSheets(), props: cloudProps(), replaceSheets: true, replaceProps: true, live: 1 });
+    PropertiesService.getScriptProperties().setProperty('cloudOn', '1');
+  } finally { lock.releaseLock(); }
+  var w = tgCall('setWebhook', { url: prop('CLOUD_URL'), allowed_updates: ['message'] });
+  return { ok: 1, sheets: r.sheets, props: r.props, webhook: w };
+}
+/** Повернутися на Google: забрати свіжі аркуші й властивості з Cloudflare, бот — назад сюди. */
+function cloudBack() {
+  cloudCall('mirror', { all: 1 });
+  var r = cloudCall('export', {}), P = PropertiesService.getScriptProperties();
+  Object.keys(r.props || {}).forEach(function (k) { if (['cloudOn', 'CLOUD_URL', 'CLOUD_KEY'].indexOf(k) < 0) P.setProperty(k, r.props[k]); });
+  P.deleteProperty('cloudOn');
+  cloudCall('stop', {});
+  var w = tgCall('setWebhook', { url: prop('WEBAPP_URL'), allowed_updates: ['message'] });
+  return { ok: 1, webhook: w };
+}
+/** Копія аркуша з Cloudflare (для перегляду в таблиці). */
+function cloudWrite(name, list) {
+  var sh = ss().getSheetByName(name);
+  if (!sh) { sh = ss().insertSheet(name); sh.getRange(1, 1, sh.getMaxRows(), sh.getMaxColumns()).setNumberFormat('@'); }
+  var w = Math.max.apply(null, [1].concat(list.map(function (x) { return x.length; })));
+  var v = list.map(function (x) { var o = x.map(function (c) { return c && typeof c === 'object' && c.$d ? new Date(c.$d) : c === null || c === undefined ? '' : c; }); while (o.length < w) o.push(''); return o; });
+  sh.clearContents();
+  if (v.length) sh.getRange(1, 1, v.length, w).setValues(v);
 }
 
 /* ================= встановлення ================= */

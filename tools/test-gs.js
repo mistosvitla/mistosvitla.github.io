@@ -7,9 +7,9 @@ const TOKEN = '123456:TEST-token', ADMIN = '1001';
 
 function signed(buf) { return Array.from(buf).map(b => b > 127 ? b - 256 : b); }
 function unsigned(arr) { return Buffer.from(arr.map(b => b < 0 ? b + 256 : b)); }
-const props = { BOT_TOKEN: TOKEN, APP_URL: 'https://ex.github.io/ms/', ADMIN_IDS: ADMIN, WEBAPP_URL: 'https://script.google.com/macros/s/X/exec' };
+let props = { BOT_TOKEN: TOKEN, APP_URL: 'https://ex.github.io/ms/', ADMIN_IDS: ADMIN, WEBAPP_URL: 'https://script.google.com/macros/s/X/exec' };
 const sent = [];
-const sheets = {};
+let sheets = {};
 function mkSheet(name) {
   const data = [];
   const sh = {
@@ -62,6 +62,17 @@ const G = {
   ScriptApp: { getProjectTriggers: () => [], newTrigger: () => ({ timeBased: () => ({ everyMinutes: () => ({ create() {} }) }) }) },
   Logger: { log() {} }
 };
+// Cloudflare: the same tests on the cloud shims (cloud/src/gas.js), run by tools/test-cloud.mjs
+if (globalThis.__CLOUD) {
+  const wb = { sheets: new Map(), props: new Map(), dirty: new Set(), pdirty: new Set(), dropped: new Set(), remote: new Set(), rops: [] }, mem = new Map();
+  Object.keys(props).forEach(k => wb.props.set(k, String(props[k])));
+  const C = globalThis.__CLOUD.makeGlobals(wb, { queue: [], mem, prefetched: null, triggers: [] });
+  ['SpreadsheetApp', 'PropertiesService', 'CacheService', 'LockService', 'Utilities'].forEach(k => { G[k] = C[k]; });
+  props = new Proxy({}, { get: (_, k) => wb.props.has(k) ? wb.props.get(k) : undefined, set: (_, k, v) => { wb.props.set(k, String(v)); return true; }, deleteProperty: (_, k) => { wb.props.delete(k); return true; } });
+  cache = new Proxy({}, { get: (_, k) => { const e = mem.get(k); return e ? e.v : undefined; }, set: (_, k, v) => { mem.set(k, { v: String(v), exp: Infinity }); return true; }, deleteProperty: (_, k) => { mem.delete(k); return true; }, ownKeys: () => [...mem.keys()], getOwnPropertyDescriptor: () => ({ enumerable: true, configurable: true }) });
+  sheets = new Proxy({}, { get: (_, n) => wb.sheets.has(n) ? { name: n, data: wb.sheets.get(n).rows } : undefined });
+  globalThis.__CLOUD.wb = wb;
+}
 const fn = new Function(...Object.keys(G), src + '\nreturn {doPost, doGet, setup, tick, verseOfDay, prayDigestJob, weekDigestJob, rows:function(n){_cache={};return rows(n);}, resetCache:function(){_cache={};}};');
 const S = fn(...Object.values(G));
 
@@ -270,6 +281,20 @@ const b5 = sent.length; S.resetCache(); S.tick(); assert.ok(!sent.slice(b5).some
   assert.ok(/\/app\/ru\/og\.jpg$/.test(m.p.photo)); assert.strictEqual(m.p.parse_mode, 'HTML');
   assert.ok(/\?startapp=src_group$/.test(m.p.reply_markup.inline_keyboard[0][0].url), 'opens the app');
   assert.ok(!m.p.reply_markup.inline_keyboard[0][0].web_app, 'url button works in groups');
+}
+// --- Cloudflare bridge: key, parity load, forwarding while the cloud is on
+{
+  const raw = b => JSON.parse(S.doPost({ postData: { contents: JSON.stringify(b) } }).s);
+  assert.strictEqual(raw({ cloudKey: 'x', cloudPing: 1 }).error, 'bad key', 'no key set → refused');
+  props.CLOUD_KEY = 'k1'; props.CLOUD_URL = 'https://cloud.example/x';
+  assert.strictEqual(raw({ cloudKey: 'x', cloudPing: 1 }).error, 'bad key');
+  assert.strictEqual(raw({ cloudKey: 'k1', cloudPing: 1 }).on, false);
+  S.resetCache(); const ld = raw({ cloudKey: 'k1', cloudLoad: '2002' }); assert.strictEqual(ld.me.id, '2002', 'parity load');
+  props.cloudOn = '1'; const before = sent.length;
+  const fw = call(anna, 'load'); assert.strictEqual(fw.ok, true, 'answered by the cloud');
+  assert.strictEqual(sent[before].url, 'https://cloud.example/x'); assert.strictEqual(sent[before].p.action, 'load', 'request forwarded as is');
+  S.tick(); assert.strictEqual(sent.length, before + 1, 'Google tick is off while the cloud is on');
+  delete props.cloudOn; delete props.CLOUD_KEY; delete props.CLOUD_URL;
 }
 // verse formula matches the app
 assert.ok(S.verseOfDay('2026-11-09').ref.uk);
