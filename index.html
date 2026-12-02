@@ -321,35 +321,26 @@ canvas.scene{display:block;width:100%;height:168px;margin-top:-18px}
 .teaser .mini{flex:none;width:58px;aspect-ratio:580/982;border-radius:9px;overflow:hidden;background:linear-gradient(160deg,#5446A5,#263D6F);display:grid;place-items:center;color:#fff;font:900 20px/1 var(--font-display)}
 .teaser strong{display:block;font:800 19px/1.1 var(--font-display);letter-spacing:-.015em}
 
-.hub-h{font-size:34px;margin-bottom:6px}
-.hub{display:flex;flex-direction:column}
-.hub-row{width:100%;display:flex;align-items:center;gap:14px;background:none;border:0;padding:10px 0;text-align:left;color:var(--ink);font:inherit;position:relative;transition:transform .18s var(--spring)}
-.hub-row+.hub-row::before{content:"";position:absolute;left:58px;right:0;top:0;height:1px;background:var(--line)}
-.hub-row:active{transform:scale(.98)}
-.hub-ic{flex:none;position:relative;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:var(--c);isolation:isolate;
-  background:linear-gradient(150deg,color-mix(in srgb,var(--c) 26%,transparent),color-mix(in srgb,var(--c) 8%,transparent) 60%,color-mix(in srgb,var(--c) 18%,transparent));
-  backdrop-filter:blur(14px) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.08),0 6px 16px -8px color-mix(in srgb,var(--c) 70%,transparent);transition:transform .25s var(--spring)}
-.hub-ic::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;z-index:-1;
-  background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(255,255,255,.08) 40%,color-mix(in srgb,var(--c) 45%,transparent) 75%,rgba(255,255,255,.35));
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-.hub-ic::after{content:"";position:absolute;left:3px;right:3px;top:2px;height:45%;border-radius:12px 12px 40% 40%;z-index:-1;background:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,0))}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hub-ic{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 20px -10px color-mix(in srgb,var(--c) 80%,transparent)}:root:not([data-theme="light"]) .hub-ic::before{background:linear-gradient(160deg,rgba(255,255,255,.45),rgba(255,255,255,.04) 40%,color-mix(in srgb,var(--c) 55%,transparent) 75%,rgba(255,255,255,.18))}:root:not([data-theme="light"]) .hub-ic::after{background:linear-gradient(rgba(255,255,255,.14),rgba(255,255,255,0))}}
-:root[data-theme="dark"] .hub-ic{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 20px -10px color-mix(in srgb,var(--c) 80%,transparent)}:root[data-theme="dark"] .hub-ic::before{background:linear-gradient(160deg,rgba(255,255,255,.45),rgba(255,255,255,.04) 40%,color-mix(in srgb,var(--c) 55%,transparent) 75%,rgba(255,255,255,.18))}:root[data-theme="dark"] .hub-ic::after{background:linear-gradient(rgba(255,255,255,.14),rgba(255,255,255,0))}
-.hub-row:hover .hub-ic{transform:translateY(-1px)}
-.hub-row:active .hub-ic{transform:scale(.9) rotate(-4deg)}
-.hub-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin:0}
-.hub-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.hub-t strong{font:700 17px/1.2 var(--font-display);letter-spacing:-.01em}
-.hub-t small{font-size:13px;line-height:1.3;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hub-row>svg{width:16px;height:16px;fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none;opacity:.6;transition:transform .2s}
-.hub-row:hover>svg{transform:translateX(3px)}
+.hub-h{font-size:34px;margin-bottom:4px}
+.hub{display:flex;flex-direction:column;gap:22px}
+.hub-top{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.hub-q{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0;border:0;background:none;color:var(--ink);font:600 13px/1.2 var(--font-body);text-align:center;transition:transform .18s var(--spring)}
+.hub-qi{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 11%,var(--surface));color:var(--accent);transition:background .2s}
+.hub-qi svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hub-q:active{transform:scale(.94)}.hub-q:hover .hub-qi{background:color-mix(in srgb,var(--accent) 18%,var(--surface))}
+.hub-list{background:var(--surface);border-radius:20px;overflow:hidden}
+.hub-row{width:100%;display:flex;align-items:center;gap:14px;background:none;border:0;padding:0 16px;min-height:54px;text-align:left;color:var(--ink);font:inherit;position:relative}
+.hub-row+.hub-row::before{content:"";position:absolute;left:52px;right:0;top:0;height:1px;background:var(--line)}
+.hub-row:active{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.hub-ic{flex:none;width:22px;display:grid;place-items:center;color:color-mix(in srgb,var(--ink) 55%,transparent)}
+.hub-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hub-row strong{flex:1;min-width:0;font:600 16px/1.25 var(--font-body)}
+.hub-row>svg{width:16px;height:16px;fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none;opacity:.55}
 .hub .badge{margin-left:auto}
+.hub-q:focus-visible,.hub-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:14px}
 @media (prefers-reduced-motion:no-preference){
-  .hub.in .hub-row{animation:hubIn .5s var(--spring) both;animation-delay:var(--d)}
-  .hub.in .hub-ic svg *{stroke-dasharray:1;stroke-dashoffset:1;animation:hubDraw .7s ease-out forwards;animation-delay:calc(var(--d) + 150ms)}
-  @keyframes hubIn{from{opacity:0;transform:translateY(10px)}}
-  @keyframes hubDraw{to{stroke-dashoffset:0}}}
+  .hub.in>*{animation:hubIn .55s cubic-bezier(.16,1,.3,1) both}.hub.in>*:nth-child(2){animation-delay:60ms}.hub.in>*:nth-child(3){animation-delay:120ms}
+  @keyframes hubIn{from{opacity:0;transform:translateY(8px)}}}
 .menu{border-top:1.5px solid var(--ink)}
 .menu button{width:100%;display:flex;align-items:center;gap:14px;background:none;border:0;border-bottom:1px solid var(--line);padding:15px 0;text-align:left}
 .menu strong{display:block;font:800 19px/1.1 var(--font-display);letter-spacing:-.015em}
@@ -937,7 +928,7 @@ i.add{font-style:italic;color:var(--muted)}
 .bg-c.win{background:linear-gradient(160deg,#FFD27A,#F0A93B);color:#2A1B05;box-shadow:0 6px 18px rgba(240,169,59,.35)}
 .bg-ck{position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center}.bg-ck svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:3}
 .bg-free{background:linear-gradient(160deg,#1F6F66,#0F3D38);color:#FFE3A3;box-shadow:none}.bg-free small{font-size:11.5px;color:#F2F7F5;opacity:.85}
-.bg-star{font-size:28px;line-height:1}
+.bg-fl{width:20px;height:30px}
 .bg-free.win{color:#7A4A00}.bg-free.win small{color:#2A1B05}
 .bg-st{text-align:center;font:700 15px/1.3 var(--font-body);color:var(--muted)}.bg-st.yes{font:900 20px/1.2 var(--font-display);color:#E0901F;letter-spacing:-.01em}
 .bg-grid.big .bg-c{aspect-ratio:auto;min-height:84px;font-size:12px;font-weight:500;color:var(--muted)}
@@ -1382,18 +1373,15 @@ i.add{font-style:italic;color:var(--muted)}
 .sh-prev b{color:var(--accent);font-size:13px}.sh-prev strong{font-size:13.5px}.sh-prev span{color:var(--muted)}
 .sh-prev img{width:100%;border-radius:10px;margin-top:6px;aspect-ratio:1200/630;object-fit:cover;background:#1A1410}
 .sheet .btn.wide+.btn.wide{margin-top:8px}
-.ms-star{position:absolute;right:10px;top:8px;width:92px;height:92px;pointer-events:none;z-index:0}
-.ms-head>*:not(.ms-star){position:relative;z-index:1}.ms-head .ms-k{padding-right:84px}.ms-head h1{padding-right:40px}
-.ms-star svg{position:absolute;inset:16px;width:60px;height:60px;filter:drop-shadow(0 0 8px rgba(255,214,140,.9)) drop-shadow(0 0 22px rgba(255,190,120,.55))}
-.ms-halo{position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,rgba(255,228,170,.55),rgba(255,190,120,.18) 40%,transparent 68%)}
-.ms-rays{position:absolute;inset:-20px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,236,190,.38) 0deg 4deg,transparent 4deg 22deg);-webkit-mask:radial-gradient(circle,#000 18%,transparent 66%);mask:radial-gradient(circle,#000 18%,transparent 66%)}
-.ms-tw{position:absolute;width:5px;height:5px;border-radius:50%;background:#FFF6DC;box-shadow:0 0 8px 2px rgba(255,230,170,.9);opacity:0}.ms-tw.t1{left:4px;top:30px}.ms-tw.t2{right:2px;top:66px}.ms-tw.t3{left:30px;bottom:-2px}
+.ms-star{position:absolute;right:18px;top:14px;width:64px;height:84px;pointer-events:none;z-index:0}
+.ms-head>*:not(.ms-star){position:relative;z-index:1}.ms-head .ms-k{padding-right:70px}.ms-head h1{padding-right:40px}
+.ms-flame svg{position:absolute;left:12px;top:8px;width:40px;height:60px;overflow:visible}
+.fl-halo{position:absolute;left:50%;top:58%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:radial-gradient(circle,rgba(255,206,120,.55),rgba(255,170,80,.16) 45%,transparent 70%)}
+.fl-body{transform-origin:30px 84px}.fl-core{transform-origin:30px 72px}
 @media (prefers-reduced-motion:no-preference){
- .ms-rays{animation:msRot 24s linear infinite}@keyframes msRot{to{transform:rotate(360deg)}}
- .ms-halo{animation:msHalo 4s ease-in-out infinite}@keyframes msHalo{50%{transform:scale(1.18);opacity:.75}}
- .ms-star svg{animation:msShine 6s ease-in-out infinite}@keyframes msShine{0%,100%{transform:scale(1) rotate(0);filter:drop-shadow(0 0 8px rgba(255,214,140,.9)) drop-shadow(0 0 22px rgba(255,190,120,.55)) hue-rotate(0deg)}33%{transform:scale(1.08) rotate(8deg);filter:drop-shadow(0 0 12px rgba(255,240,200,1)) drop-shadow(0 0 30px rgba(255,170,150,.7)) hue-rotate(-18deg)}66%{transform:scale(.96) rotate(-4deg);filter:drop-shadow(0 0 9px rgba(255,220,150,.9)) drop-shadow(0 0 26px rgba(200,230,255,.5)) hue-rotate(14deg)}}
- .ms-sp4b{transform-origin:50% 50%;animation:msCore 2.6s ease-in-out infinite}@keyframes msCore{50%{opacity:.35;transform:scale(.8) rotate(45deg)}}
- .ms-tw{animation:msTw 3.2s ease-in-out infinite}.ms-tw.t2{animation-delay:1.1s}.ms-tw.t3{animation-delay:2.1s}@keyframes msTw{0%,100%{opacity:0;transform:scale(.4)}45%{opacity:1;transform:scale(1.3)}}}
+ .fl-body{animation:flSway 3.4s ease-in-out infinite}@keyframes flSway{0%,100%{transform:rotate(-2deg) scaleY(1)}30%{transform:rotate(2.5deg) scaleY(1.05)}60%{transform:rotate(-1deg) scaleY(.97)}}
+ .fl-core{animation:flCore 1.9s ease-in-out infinite}@keyframes flCore{50%{transform:scale(.9,1.08);opacity:.85}}
+ .fl-halo{animation:flHalo 3.4s ease-in-out infinite}@keyframes flHalo{50%{transform:scale(1.12);opacity:.8}}}
 .bg-send{gap:8px}.bg-send span{color:#FFE3A3}
 .bg-hint{text-align:center;margin-top:-2px}
 .bg-sent.err{color:#C0582E}.bg-sent{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;font-size:13.5px;color:#2C8A7E;font-weight:600}.bg-sent svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3}
@@ -1401,7 +1389,7 @@ i.add{font-style:italic;color:var(--muted)}
 .bg-sacred.out{animation:bsOut .7s ease both}@keyframes bsIn{from{opacity:0}}@keyframes bsOut{to{opacity:0}}
 .bs-rays{position:absolute;left:50%;top:30%;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:repeating-conic-gradient(rgba(255,226,160,.16) 0deg 5deg,transparent 5deg 18deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 60%);mask:radial-gradient(circle,#000 8%,transparent 60%);opacity:0}
 .bs-lights i{position:absolute;left:var(--x);bottom:-20px;width:7px;height:7px;border-radius:50%;background:#FFE2A0;box-shadow:0 0 12px 4px rgba(255,210,122,.7);transform:scale(var(--s));opacity:0}
-.bs-star{position:relative;width:150px;height:150px;margin-top:-10vh;opacity:0}.bs-star .ms-star{position:absolute;inset:0;width:150px;height:150px;right:auto;top:auto}.bs-star .ms-star svg{inset:25px;width:100px;height:100px}
+.bs-star{position:relative;width:150px;height:170px;margin-top:-10vh;opacity:0}.bs-star .ms-star{position:absolute;inset:0;width:150px;height:170px;right:auto;top:auto}.bs-star .ms-flame svg{left:39px;top:20px;width:72px;height:108px}.bs-star .fl-halo{width:260px;height:260px;margin:-130px 0 0 -130px}
 .bs-tx{position:relative;max-width:420px;opacity:0}.bs-n{font:900 30px/1 var(--font-display);color:#FFD27A;margin:0 0 6px}
 .bs-tx h2{font:800 30px/1.1 var(--font-display);letter-spacing:-.02em;margin:0 0 14px;color:#fff}
 .bs-v{font:italic 500 17px/1.5 var(--font-word);color:#F1E4CC;margin:0 0 6px}.bs-r{font-size:13px;color:#C9B89B;margin:0}
@@ -3389,22 +3377,20 @@ var HUB_IC={admin:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="
   about:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".6"/>',
   books:'<path d="M5 4.5h9a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2z"/><path d="M16 6.5h1.5a1.5 1.5 0 0 1 1.5 1.5v12h-3"/><path d="M8.5 8.5h4.5M8.5 11.5h3"/>'};
 var hubLast=0,HUB_C={books:'#C9792E',admin:'#E0348F',leader:'#F2A237',cabinet:'#7B6CFF',prayer:'#F5A524',events:'#4F7BFF',community:'#FF5C7A',media:'#18B3A0',newcomer:'#FF8A3D',give:'#5BB318',about:'#8A93A6'};
-function vMore(){var rows=[],A=D&&D.admin,badge=A?(A.tests||[]).length+(A.ads||[]).length+((A.stats||{}).newRequests||0):0;
-  if(isAdmin())rows.push(['admin','leaders',x('Адмінка','Админка'),x('Події, модерація, люди, налаштування, розсилка','События, модерация, люди, настройки, рассылка'),badge]);
-  if(isLeaderRole())rows.push(['leader','heaven',x('Кабінет лідера','Кабинет лидера'),x('Хто прийде на зустріч','Кто придёт на встречу')]);
-  if(!state.ncSeen&&!isLeaderRole())rows.push(['newcomer','teens',x('Я тут новий','Я здесь новый'),x('Вперше тут? Почни звідси','Впервые здесь? Начни отсюда','First time here? Start here')]);
-  rows=rows.concat([
-  ['cabinet','prayer',x('Мій кабінет','Мой кабинет'),x('Мої зустрічі, читання, кроки','Мои встречи, чтение, шаги')],
-  ['prayer','prayer',x('Молитва','Молитва'),x('Потреби, свідчення, розмова з пастором','Нужды, свидетельства, разговор с пастором')],
-  ['events','sunday',x('Події','События'),x('Календар місяця та особливі зустрічі','Календарь месяца и особые встречи')],
-  ['community','heaven',x('Спільнота','Сообщество'),x('Служіння, молодь, взаємодопомога','Служение, молодёжь, взаимопомощь')],
-  ['media','daily',x('Проповіді','Проповеди'),x('Трансляція та архів','Трансляция и архив')],
-  state.ncSeen||isLeaderRole()?['newcomer','teens',x('Я тут новий','Я здесь новый'),x('Комікс-путівник по застосунку','Комикс-путеводитель по приложению','A comic tour of the app')]:null,
-  ['give','evenings',x('Пожертви','Пожертвования'),x('Реквізити церкви','Реквизиты церкви')],
-  ['books','evenings',x('Книги пастора','Книги пастора','Pastor’s books'),x('Дмитро Масон: «Лідер не за покликанням», «Таємниця перлини»','Дмитрий Масон: «Лидер не по призванию», «Тайна жемчужины»','Dmytro Mason: «A Leader Not by Calling», «The Secret of the Pearl»')],
-  ['about','leaders',x('Про церкву','О церкви'),x('Історія, цінності, соцмережі','История, ценности, соцсети')]]);
-  rows=rows.filter(Boolean);var now=Date.now(),enter=now-hubLast>1500&&motionOk();hubLast=now;
-  return '<h1 class="hub-h">'+x('Розділи','Разделы','Sections')+'</h1><nav class="hub'+(enter?' in':'')+'">'+rows.map(function(r,i){return '<button class="hub-row" data-act="go" data-v="'+r[0]+'" style="--c:'+(HUB_C[r[0]]||'#8A93A6')+';--d:'+(i*45)+'ms"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true">'+(HUB_IC[r[0]]||'').replace(/<(path|circle|rect)/g,'<$1 pathLength="1"')+'</svg></span><span class="hub-t"><strong>'+r[2]+'</strong><small>'+r[3]+'</small></span>'+(r[4]?'<span class="badge">'+r[4]+'</span>':'')+CHEV+'</button>';}).join('')+'</nav>';}
+function vMore(){var A=D&&D.admin,badge=A?(A.tests||[]).length+(A.ads||[]).length+((A.stats||{}).newRequests||0):0;
+  var nc=['newcomer',x('Я тут новий','Я здесь новый','I’m new here')];
+  var top=[['events',x('Події','События','Events')],['media',x('Проповіді','Проповеди','Sermons')],['prayer',x('Молитва','Молитва','Prayer')],['community',x('Спільнота','Сообщество','Community')]];
+  var mine=[['cabinet',x('Мій кабінет','Мой кабинет','My profile')]];
+  if(isLeaderRole())mine.push(['leader',x('Кабінет лідера','Кабинет лидера','Leader’s room')]);
+  if(isAdmin())mine.push(['admin',x('Адмінка','Админка','Admin'),badge]);
+  var more=[['books',x('Книги пастора','Книги пастора','Pastor’s books')],['give',x('Пожертви','Пожертвования','Giving')],['about',x('Про церкву','О церкви','About the church')]];
+  if(state.ncSeen||isLeaderRole())more.push(nc);else more.unshift(nc);
+  var ic=function(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(HUB_IC[k]||'')+'</svg>';};
+  var list=function(rows){return '<div class="hub-list">'+rows.map(function(r){return '<button class="hub-row" data-act="go" data-v="'+r[0]+'"><span class="hub-ic">'+ic(r[0])+'</span><strong>'+r[1]+'</strong>'+(r[2]?'<span class="badge">'+r[2]+'</span>':'')+CHEV+'</button>';}).join('')+'</div>';};
+  var now=Date.now(),enter=now-hubLast>1500&&motionOk();hubLast=now;
+  return '<h1 class="hub-h">'+x('Розділи','Разделы','Sections')+'</h1><nav class="hub'+(enter?' in':'')+'" aria-label="'+x('Розділи','Разделы','Sections')+'">'+
+    '<div class="hub-top">'+top.map(function(r){return '<button class="hub-q" data-act="go" data-v="'+r[0]+'"><span class="hub-qi">'+ic(r[0])+'</span><span>'+r[1]+'</span></button>';}).join('')+'</div>'+
+    list(mine)+list(more)+'</nav>';}
 function back(to){to=to||PARENT[state.sub]||'more';return '<button class="back" data-act="go" data-v="'+to+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>'+tabName(to)+'</button>';}
 function tabName(t){return {today:x('Сьогодні','Сегодня'),bible:x('Біблія','Библия'),guide:x('Провідник','Проводник'),play:x('Зростання','Рост','Grow'),more:x('Розділи','Разделы','Sections')}[t]||'';}
 function reqRow(label,val,show){return '<div><div><small>'+label+'</small><code>'+(show||val)+'</code></div><button class="btn tint small" data-act="copy" data-v="'+val+'">'+x('Копіювати','Копировать')+'</button></div>';}
@@ -3944,14 +3930,15 @@ function bgCelebrate(full){var ov=bgSacred(full?x('Уся картка!','Вся
   function close(){clearTimeout(t);ov.classList.add('out');setTimeout(function(){ov.remove();},700);}ov.addEventListener('click',close);}
 function bgGrid(M,S,big){var win={};bgLines(S.on).forEach(function(l){l.forEach(function(i){win[i]=1;});});
   return '<div class="bg-grid'+(big?' big':'')+'">'+[0,1,2,3,4,5,6,7,8].map(function(i){var d=bgDeed(M,i),on=S.on[i],c=S.cells[i]||0;
-    if(i===4)return '<div class="bg-c bg-free'+(win[i]?' win':'')+'"><span class="bg-star" aria-hidden="true">★</span><small>'+x('Бог з тобою','Бог с тобой','God is with you')+'</small></div>';
+    if(i===4)return '<div class="bg-c bg-free'+(win[i]?' win':'')+'">'+bgFlameMini()+'<small>'+x('Бог з тобою','Бог с тобой','God is with you')+'</small></div>';
     var inner='<span class="bg-t">'+esc(rL(d))+'</span>'+(big?'<b class="bg-n">'+c+'</b>':(on?'<span class="bg-ck" aria-hidden="true">'+CHECK+'</span>':''));
     return big?'<div class="bg-c'+(c?' on':'')+'">'+inner+'</div>':'<button class="bg-c'+(on?' on':'')+(win[i]?' win':'')+(bgWin===i?' pop':'')+'" data-act="bgMark" data-v="'+i+'" aria-pressed="'+on+'">'+inner+'</button>';}).join('')+'</div>';}
 /* the hill with one light per good deed of the church this week */
 function bgHill(n){var dots='',k=Math.min(n,140),s=7;for(var i=0;i<k;i++){s=(s*9301+49297)%233280;var a=s/233280;s=(s*9301+49297)%233280;var b=s/233280;
     var xx=20+a*280,top=96-Math.sin(Math.PI*(xx-0)/320)*62,yy=top+6+b*(108-top);dots+='<circle cx="'+xx.toFixed(1)+'" cy="'+yy.toFixed(1)+'" r="'+(1.3+b*1.6).toFixed(1)+'" style="--d:'+(a*3).toFixed(2)+'s"/>';}
   return '<svg class="bg-hill" viewBox="0 0 320 110" aria-hidden="true"><path d="M0 110 C70 60 120 34 160 34 C200 34 250 60 320 110Z" fill="rgba(0,0,0,.28)"/><rect x="152" y="18" width="16" height="17" fill="#0B1E1C"/><path d="M149 20l11-10 11 10z" fill="#0B1E1C"/><rect x="157.5" y="24" width="5" height="6" fill="#FFD27A"/><g fill="#FFD98A">'+dots+'</g></svg>';}
-function bgStar(){return '<span class="ms-star" aria-hidden="true"><i class="ms-halo"></i><i class="ms-rays"></i><svg viewBox="0 0 100 100"><defs><linearGradient id="msg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF8E1"/><stop offset=".45" stop-color="#FFD27A"/><stop offset="1" stop-color="#FFB089"/></linearGradient></defs><path class="ms-sp4" d="M50 4C53 34 66 47 96 50C66 53 53 66 50 96C47 66 34 53 4 50C34 47 47 34 50 4Z" fill="url(#msg)"/><path class="ms-sp4b" d="M50 26C51.5 42 58 48.5 74 50C58 51.5 51.5 58 50 74C48.5 58 42 51.5 26 50C42 48.5 48.5 42 50 26Z" fill="#fff" opacity=".85"/></svg><b class="ms-tw t1"></b><b class="ms-tw t2"></b><b class="ms-tw t3"></b></span>';}
+function bgStar(){return '<span class="ms-star ms-flame" aria-hidden="true"><i class="fl-halo"></i><svg viewBox="0 0 60 90"><defs><linearGradient id="flo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1C4"/><stop offset=".45" stop-color="#FFC25E"/><stop offset="1" stop-color="#FF7E3A"/></linearGradient><linearGradient id="fli" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFE3A0"/></linearGradient></defs><g class="fl-body"><path d="M30 4C40 24 51 37 51 56A21 21 0 0 1 9 56C9 37 20 24 30 4Z" fill="url(#flo)"/><path class="fl-core" d="M30 36C35 46 40 52 40 62A10 10 0 0 1 20 62C20 52 25 46 30 36Z" fill="url(#fli)"/></g></svg></span>';}
+function bgFlameMini(){return '<svg class="bg-fl" viewBox="0 0 60 90" aria-hidden="true"><path d="M30 4C40 24 51 37 51 56A21 21 0 0 1 9 56C9 37 20 24 30 4Z" fill="#FFC25E"/><path d="M30 36C35 46 40 52 40 62A10 10 0 0 1 20 62C20 52 25 46 30 36Z" fill="#FFF1C4"/></svg>';}
 function bgMe(M,S){var n=bgCount(S.on),ln=bgLines(S.on).length;
   var foot=bgErr?'<p class="bg-sent err">'+x('Немає зв’язку. Позначки збережено тут і зарахуються, щойно він з’явиться.','Нет связи. Отметки сохранены здесь и засчитаются, как только она появится.','No connection. Your ticks are kept here and will count once it is back.')+'</p>':
     n&&!bgDirty()?'<p class="bg-sent">'+CHECK+x('Зараховано до спільного світла церкви','Засчитано в общий свет церкви','Counted in the church’s shared light')+'</p>':'';
@@ -3983,9 +3970,10 @@ function bingoImage(){var M=msNow(),S=msData(),W=1920,H=1080,c=document.createEl
     var hx=W*0.73,hy=function(px){return H*0.98-H*0.46*Math.exp(-Math.pow((px-hx)/(W*0.2),2));};
     var sx=hx,sy=hy(hx)-170;
     var gl=g.createRadialGradient(sx,sy,6,sx,sy,520);gl.addColorStop(0,'rgba(255,214,140,.55)');gl.addColorStop(.35,'rgba(255,190,110,.16)');gl.addColorStop(1,'rgba(255,190,110,0)');g.fillStyle=gl;g.fillRect(0,0,W,H);
-    g.save();g.translate(sx,sy);for(i=0;i<28;i++){g.rotate(Math.PI*2/28);var rg=g.createLinearGradient(0,0,0,-560);rg.addColorStop(0,'rgba(255,230,180,.22)');rg.addColorStop(1,'rgba(255,230,180,0)');g.fillStyle=rg;g.beginPath();g.moveTo(-7,0);g.lineTo(7,0);g.lineTo(0,-560);g.closePath();g.fill();}g.restore();
+
     var star=function(cx,cy,R,rr,col){g.beginPath();for(var k=0;k<8;k++){var a=k*Math.PI/4-Math.PI/2,d=k%2?rr:R;g[k?'lineTo':'moveTo'](cx+Math.cos(a)*d,cy+Math.sin(a)*d);}g.closePath();g.fillStyle=col;g.fill();};
-    g.shadowColor='rgba(255,220,150,1)';g.shadowBlur=60;var sg=g.createLinearGradient(sx-70,sy-70,sx+70,sy+70);sg.addColorStop(0,'#FFF8E1');sg.addColorStop(.5,'#FFD27A');sg.addColorStop(1,'#FFB089');star(sx,sy,78,16,sg);g.shadowBlur=0;star(sx,sy,34,9,'rgba(255,255,255,.9)');
+    var flame=function(cx,by,h,col){var w=h*0.47;g.beginPath();g.moveTo(cx,by-h);g.bezierCurveTo(cx+w*0.48,by-h*0.76,cx+w,by-h*0.6,cx+w,by-h*0.38);g.bezierCurveTo(cx+w,by-h*0.1,cx+w*0.5,by,cx,by);g.bezierCurveTo(cx-w*0.5,by,cx-w,by-h*0.1,cx-w,by-h*0.38);g.bezierCurveTo(cx-w,by-h*0.6,cx-w*0.48,by-h*0.76,cx,by-h);g.closePath();g.fillStyle=col;g.fill();};
+    g.shadowColor='rgba(255,200,120,1)';g.shadowBlur=60;var sg=g.createLinearGradient(0,sy-90,0,sy+90);sg.addColorStop(0,'#FFF1C4');sg.addColorStop(.45,'#FFC25E');sg.addColorStop(1,'#FF7E3A');flame(sx,sy+80,170,sg);g.shadowBlur=0;flame(sx,sy+70,80,'rgba(255,250,235,.92)');
     g.fillStyle='#0E0B09';g.beginPath();g.moveTo(W*0.42,H);for(var px=W*0.42;px<=W;px+=8)g.lineTo(px,hy(px));g.lineTo(W,H);g.closePath();g.fill();
     var cx=hx,cy=hy(hx);g.fillStyle='#050404';g.fillRect(cx-26,cy-48,52,50);g.beginPath();g.moveTo(cx-36,cy-44);g.lineTo(cx,cy-80);g.lineTo(cx+36,cy-44);g.closePath();g.fill();g.fillStyle='#FFD27A';g.fillRect(cx-8,cy-34,16,20);
     var n=Math.min(Math.max(S.deeds,0),400);for(i=0;i<n;i++){var lx=W*0.5+r()*W*0.5,top=hy(lx);if(top>H-10){i--;continue;}var ly=top+14+r()*(H-top-14);g.globalAlpha=0.6+r()*0.4;g.shadowColor='rgba(255,210,122,.9)';g.shadowBlur=12;g.fillStyle=r()<.2?'#FFF2D2':'#FFD27A';g.beginPath();g.arc(lx,ly,2+r()*3.2,0,6.283);g.fill();}g.globalAlpha=1;g.shadowBlur=0;
@@ -4004,7 +3992,7 @@ function bingoImage(){var M=msNow(),S=msData(),W=1920,H=1080,c=document.createEl
 /* after «Надіслати»: the deeds rise as small lights into one star over the city, with Matthew 5:16 */
 function bgSacred(label){var add=3;var ov=document.createElement('div'),L='';ov.className='bg-sacred';ov.setAttribute('role','status');
   for(var i=0;i<Math.min(Math.max(add,1)*5,40);i++){var a=Math.random();L+='<i style="--x:'+(8+a*84).toFixed(1)+'%;--d:'+(Math.random()*1.2).toFixed(2)+'s;--s:'+(0.6+Math.random()*0.9).toFixed(2)+'"></i>';}
-  ov.innerHTML='<div class="bs-rays"></div><div class="bs-lights">'+L+'</div><div class="bs-star">'+bgStar()+'</div>'+
+  ov.innerHTML='<div class="bs-lights">'+L+'</div><div class="bs-star">'+bgStar()+'</div>'+
     '<div class="bs-tx"><p class="bs-n">'+esc(label)+'</p><h2>'+x('Твоє світло вже в місті','Твой свет уже в городе','Your light is in the city now')+'</h2>'+
     '<p class="bs-v">'+x('«Так нехай світить ваше світло перед людьми, щоб вони бачили ваші добрі діла і прославляли вашого Отця Небесного»','«Так да светит свет ваш пред людьми, чтобы они видели ваши добрые дела и прославляли Отца вашего Небесного»','“Let your light shine before others, that they may see your good deeds and glorify your Father in heaven”')+'</p><p class="bs-r">'+(state.lang==='en'?'Matthew 5:16':x('Матвія 5:16','Матфея 5:16'))+'</p></div>';
   document.body.appendChild(ov);return ov;}
