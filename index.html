@@ -1396,7 +1396,7 @@ i.add{font-style:italic;color:var(--muted)}
  .ms-tw{animation:msTw 3.2s ease-in-out infinite}.ms-tw.t2{animation-delay:1.1s}.ms-tw.t3{animation-delay:2.1s}@keyframes msTw{0%,100%{opacity:0;transform:scale(.4)}45%{opacity:1;transform:scale(1.3)}}}
 .bg-send{gap:8px}.bg-send span{color:#FFE3A3}
 .bg-hint{text-align:center;margin-top:-2px}
-.bg-sent{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;font-size:13.5px;color:#2C8A7E;font-weight:600}.bg-sent svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3}
+.bg-sent.err{color:#C0582E}.bg-sent{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;font-size:13.5px;color:#2C8A7E;font-weight:600}.bg-sent svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3}
 .bg-sacred{position:fixed;inset:0;z-index:400;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;color:#FFF6E6;background:radial-gradient(120% 80% at 50% 30%,#3A2A1C 0%,#140F14 60%,#07060A 100%);animation:bsIn .6s ease both}
 .bg-sacred.out{animation:bsOut .7s ease both}@keyframes bsIn{from{opacity:0}}@keyframes bsOut{to{opacity:0}}
 .bs-rays{position:absolute;left:50%;top:30%;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:repeating-conic-gradient(rgba(255,226,160,.16) 0deg 5deg,transparent 5deg 18deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 60%);mask:radial-gradient(circle,#000 8%,transparent 60%);opacity:0}
@@ -1718,7 +1718,7 @@ function roleCard(){var r=role();if(r==='member')return '';var can=(ROLE_CAN[r]|
     '<div class="row">'+(isLeaderRole()?'<button class="btn tint small" data-act="go" data-v="leader">'+x('Кабінет лідера','Кабинет лидера')+'</button><button class="btn tint small" data-act="go" data-v="heaven">'+x('Кімната групи','Комната группы')+'</button>':'')+(isAdmin()?'<button class="btn tint small" data-act="go" data-v="admin">'+x('Адмінка','Админка')+'</button>':'')+'</div></section>';}
 function isAdmin(){return role()==='admin';}
 function isLeaderRole(){return ['leader','minister','admin'].indexOf(role())>-1;}
-function applyD(){if(!D)return;if(D.online)ONLINE=D.online;
+function applyD(){if(!D)return;if(D.bingo&&!bgBusy&&bgDirty())bgSync();if(D.online)ONLINE=D.online;
   D.settings=Object.assign({},DEFAULT_SETTINGS,D.settings||{});D.att=D.att||{};D.needs=D.needs||[];D.tests=D.tests||[];D.myTests=D.myTests||[];D.ads=D.ads||[];D.myAds=D.myAds||[];
   var ev=(D.events||[]).filter(function(e){return e.active!==false;});
   RULES=ev.filter(function(e){return e.type!=='dates'&&e.dow&&e.dow.length;}).map(function(e){return {id:e.id,dow:e.dow,time:e.time,kind:e.kind,title:lv(e.title)||{uk:'',ru:''},who:lv(e.who),where:lv(e.where),desc:lv(e.desc),link:e.link||''};});
@@ -3927,9 +3927,21 @@ function bgCount(on){return on.filter(function(v,i){return v&&i!==4;}).length;}
 function bgNeed(on){return Math.min.apply(null,BG_LINES.map(function(l){return l.filter(function(i){return !on[i];}).length;}));}
 function bgStatus(S){var n=bgCount(S.on),ln=bgLines(S.on).length;
   if(n===8)return x('Уся картка! Ти справжній приклад для церкви','Вся карточка! Ты настоящий пример для церкви','The whole card! You are a real example');
-  if(ln)return x('БІНГО! ','БИНГО! ','BINGO! ')+(ln>1?'×'+ln+' ':'')+x('Можна зібрати ще','Можно собрать ещё','You can go for more');
+  if(ln)return x('БІНГО! Можна зібрати ще','БИНГО! Можно собрать ещё','BINGO! You can go for more');
   var k=bgNeed(S.on);return k===1?x('Ще одна — і БІНГО!','Ещё одна — и БИНГО!','One more and it’s BINGO!'):x('Три в ряд — і бінго','Три в ряд — и бинго','Three in a row is a bingo');}
-var bgWin=-1;
+var bgWin=-1,bgT=0,bgBusy=false,bgAgain=false,bgErr=false;
+/* Every tap counts at once: the whole card is sent (never a single cell), taps within 0.4 s go together,
+   and the answer only refreshes the church totals, so a late answer can never undo a newer tick. */
+document.addEventListener('visibilitychange',function(){if(document.hidden&&bgDirty()&&!bgBusy){clearTimeout(bgT);bgPush();}});
+function bgSync(){clearTimeout(bgT);bgT=setTimeout(bgPush,400);}
+function bgPush(){if(bgBusy){bgAgain=true;return;}if(!bgDirty()){bgErr=false;return;}var m=bgMine();bgBusy=true;
+  post('bgSend',{marks:m}).then(function(nd){if(nd&&nd.bingo){D=nd;applyD();cacheD();}bgErr=false;})
+    .catch(function(){bgErr=true;})
+    .then(function(){bgBusy=false;if(bgAgain||bgDirty()&&!bgErr){bgAgain=false;if(bgDirty())return bgPush();}bgPaint();});}
+function bgPaint(){var el=document.getElementById('bgme');if(!el||state.sub!=='mission')return;var t=document.createElement('div');t.innerHTML=bgMe(msNow(),msData());el.replaceWith(t.firstChild);
+  var d=document.getElementById('bgDeeds');if(d)d.textContent=msData().deeds;}
+function bgCelebrate(full){var ov=bgSacred(full?x('Уся картка!','Вся карточка!','The whole card!'):x('БІНГО!','БИНГО!','BINGO!')),t=setTimeout(close,3600);
+  function close(){clearTimeout(t);ov.classList.add('out');setTimeout(function(){ov.remove();},700);}ov.addEventListener('click',close);}
 function bgGrid(M,S,big){var win={};bgLines(S.on).forEach(function(l){l.forEach(function(i){win[i]=1;});});
   return '<div class="bg-grid'+(big?' big':'')+'">'+[0,1,2,3,4,5,6,7,8].map(function(i){var d=bgDeed(M,i),on=S.on[i],c=S.cells[i]||0;
     if(i===4)return '<div class="bg-c bg-free'+(win[i]?' win':'')+'"><span class="bg-star" aria-hidden="true">★</span><small>'+x('Бог з тобою','Бог с тобой','God is with you')+'</small></div>';
@@ -3940,16 +3952,16 @@ function bgHill(n){var dots='',k=Math.min(n,140),s=7;for(var i=0;i<k;i++){s=(s*9
     var xx=20+a*280,top=96-Math.sin(Math.PI*(xx-0)/320)*62,yy=top+6+b*(108-top);dots+='<circle cx="'+xx.toFixed(1)+'" cy="'+yy.toFixed(1)+'" r="'+(1.3+b*1.6).toFixed(1)+'" style="--d:'+(a*3).toFixed(2)+'s"/>';}
   return '<svg class="bg-hill" viewBox="0 0 320 110" aria-hidden="true"><path d="M0 110 C70 60 120 34 160 34 C200 34 250 60 320 110Z" fill="rgba(0,0,0,.28)"/><rect x="152" y="18" width="16" height="17" fill="#0B1E1C"/><path d="M149 20l11-10 11 10z" fill="#0B1E1C"/><rect x="157.5" y="24" width="5" height="6" fill="#FFD27A"/><g fill="#FFD98A">'+dots+'</g></svg>';}
 function bgStar(){return '<span class="ms-star" aria-hidden="true"><i class="ms-halo"></i><i class="ms-rays"></i><svg viewBox="0 0 100 100"><defs><linearGradient id="msg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF8E1"/><stop offset=".45" stop-color="#FFD27A"/><stop offset="1" stop-color="#FFB089"/></linearGradient></defs><path class="ms-sp4" d="M50 4C53 34 66 47 96 50C66 53 53 66 50 96C47 66 34 53 4 50C34 47 47 34 50 4Z" fill="url(#msg)"/><path class="ms-sp4b" d="M50 26C51.5 42 58 48.5 74 50C58 51.5 51.5 58 50 74C48.5 58 42 51.5 26 50C42 48.5 48.5 42 50 26Z" fill="#fff" opacity=".85"/></svg><b class="ms-tw t1"></b><b class="ms-tw t2"></b><b class="ms-tw t3"></b></span>';}
-function bgMe(M,S){var n=bgCount(S.on),ln=bgLines(S.on).length,dirty=bgDirty(),sent=bgCount(msData0(bgSrv().mine));
-  var foot=dirty?'<button class="btn accent wide bg-send" data-act="bgSend"><span aria-hidden="true">✦</span> '+(sent?x('Надіслати оновлення','Отправить обновление','Send the update'):x('Надіслати добрі справи','Отправить добрые дела','Send my good deeds'))+'</button>':
-    sent?'<p class="bg-sent">'+CHECK+x('Надіслано до спільного світла. Додавай справи до неділі й надсилай ще.','Отправлено в общий свет. Добавляй дела до воскресенья и отправляй ещё.','Sent to the shared light. Add deeds until Sunday and send again.')+'</p>':'';
+function bgMe(M,S){var n=bgCount(S.on),ln=bgLines(S.on).length;
+  var foot=bgErr?'<p class="bg-sent err">'+x('Немає зв’язку. Позначки збережено тут і зарахуються, щойно він з’явиться.','Нет связи. Отметки сохранены здесь и засчитаются, как только она появится.','No connection. Your ticks are kept here and will count once it is back.')+'</p>':
+    n&&!bgDirty()?'<p class="bg-sent">'+CHECK+x('Зараховано до спільного світла церкви','Засчитано в общий свет церкви','Counted in the church’s shared light')+'</p>':'';
   return '<section class="bg-me" id="bgme"><div class="between" style="align-items:center"><h2>'+x('Моя картка','Моя карточка','My card')+'</h2><span class="bg-prog">'+n+x(' із 8',' из 8',' of 8')+'</span></div>'+
-    '<p class="sub">'+x('Обирай, що тобі до сил, у будь-якому порядку. Зробив — торкнись клітинки. Наприкінці надішли все разом.','Выбирай, что тебе по силам, в любом порядке. Сделал — коснись клетки. В конце отправь всё вместе.','Pick what you can, in any order. Done it? Tap the cell. Then send it all at once.')+'</p>'+
+    '<p class="sub">'+x('Обирай, що тобі до сил, у будь-якому порядку. Зробив — торкнись клітинки, і справу зараховано.','Выбирай, что тебе по силам, в любом порядке. Сделал — коснись клетки, и дело засчитано.','Pick what you can, in any order. Done it? Tap the cell and it counts.')+'</p>'+
     bgGrid(M,S)+'<p class="bg-st'+(ln?' yes':'')+'">'+bgStatus(S)+'</p>'+foot+'</section>';}
 function vMission(){var M=msNow(),S=msData(),r=parseRef(M.r),h='',n=bgCount(S.on),ln=bgLines(S.on).length;
   h+=back('play')+'<section class="ms-head">'+bgStar()+'<p class="ms-k">'+x('Церква в дії · бінго добрих справ','Церковь в действии · бинго добрых дел','Church in action · good deeds bingo')+' · '+msRange()+'</p><h1>'+esc(rL(M.t))+'</h1><p>'+esc(rL(M.w))+'</p>'+
     (r?'<button class="btn small ms-ref" data-act="bible" data-v="'+r.b+':'+r.c+':'+r.v+'">'+(state.lang==='en'?refEn(M.r):M.r)+'</button>':'')+
-    bgHill(S.deeds)+'<div class="ms-stats"><span><b>'+S.deeds+'</b>'+x(' добрих справ церкви',' добрых дел церкви',' good deeds by the church')+'</span><span><b>'+S.bingos+'</b>'+x(' бінго',' бинго',' bingos')+'</span></div>'+(DEMO?'<i class="ms-demo">'+x('приклад','пример','sample')+'</i>':'')+'</section>';
+    bgHill(S.deeds)+'<div class="ms-stats"><span><b id="bgDeeds">'+S.deeds+'</b>'+x(' добрих справ церкви',' добрых дел церкви',' good deeds by the church')+'</span></div>'+(DEMO?'<i class="ms-demo">'+x('приклад','пример','sample')+'</i>':'')+'</section>';
   h+=bgMe(M,S);
   return h;}
 function missionToday(){var M=msNow(),S=msData(),n=bgCount(S.on);if(n===8)return '';
@@ -3958,7 +3970,7 @@ function missionToday(){var M=msNow(),S=msData(),n=bgCount(S.on);if(n===8)return
 var imgCap='';
 function adminBingo(){var M=msNow(),S=msData();
   return '<section class="stack"><p class="sub">'+x('Тиждень ','Неделя ','Week ')+msRange()+' · '+esc(rL(M.t))+'</p>'+
-    '<div class="ms-stats bg-adm"><span><b>'+S.deeds+'</b>'+x(' добрих справ',' добрых дел',' good deeds')+'</span><span><b>'+S.bingos+'</b>'+x(' бінго',' бинго',' bingos')+'</span><span><b>'+S.people+'</b>'+x(' учасників',' участников',' players')+'</span></div>'+
+    '<div class="ms-stats bg-adm"><span><b>'+S.deeds+'</b>'+x(' добрих справ',' добрых дел',' good deeds')+'</span><span><b>'+S.people+'</b>'+x(' учасників',' участников',' players')+'</span></div>'+
     '<button class="btn accent wide" data-act="bgImg">'+x('Картинка для неділі','Картинка для воскресенья','Picture for Sunday')+'</button>'+
     '<button class="btn tint wide" data-act="msShow">'+x('Недільний показ на весь екран','Воскресный показ на весь экран','Sunday full screen')+'</button>'+
     '<h2>'+x('Скільки разів зробили кожну справу','Сколько раз сделали каждое дело','How many did each deed')+'</h2>'+bgGrid(M,S,true)+'</section>';}
@@ -3983,24 +3995,24 @@ function bingoImage(){var M=msNow(),S=msData(),W=1920,H=1080,c=document.createEl
     g.font='800 64px Onest, Arial, sans-serif';g.fillStyle='#FFF6E6';g.fillText(rL(M.t),X,290);
     g.font='900 230px Onest, Arial, sans-serif';g.fillStyle='#FFD27A';g.shadowColor='rgba(255,200,110,.45)';g.shadowBlur=40;g.fillText(String(S.deeds),X-8,540);g.shadowBlur=0;
     g.font='700 46px "Golos Text", Arial, sans-serif';g.fillStyle='#fff';g.fillText(x('добрих справ за тиждень','добрых дел за неделю','good deeds this week'),X,610);
-    g.font='600 36px "Golos Text", Arial, sans-serif';g.fillStyle='rgba(255,240,215,.8)';g.fillText(S.bingos+' '+x('бінго','бинго','bingos')+'   ·   '+S.people+' '+x('учасників','участников','players'),X,680);
+    g.font='600 36px "Golos Text", Arial, sans-serif';g.fillStyle='rgba(255,240,215,.8)';g.fillText(S.people+' '+x('учасників','участников','players'),X,680);
     var best=-1,bi=-1;for(i=0;i<9;i++)if(i!==4&&(S.cells[i]||0)>best){best=S.cells[i]||0;bi=i;}
     if(best>0){g.font='500 30px "Golos Text", Arial, sans-serif';g.fillStyle='rgba(255,240,215,.62)';g.fillText(x('Найчастіше: ','Чаще всего: ','Most often: ')+rL(bgDeed(M,bi))+' — '+best,X,740);}
     g.font='italic 500 32px Literata, Georgia, serif';g.fillStyle='rgba(255,241,214,.9)';var vl=wrapText(g,x('«Так нехай світить ваше світло перед людьми, щоб вони бачили ваші добрі діла»','«Так да светит свет ваш пред людьми, чтобы они видели ваши добрые дела»','“Let your light shine before others, that they may see your good deeds”'),W*0.42);
     vl.forEach(function(l,k){g.fillText(l,X,900+k*46);});g.font='600 26px "Golos Text", Arial, sans-serif';g.fillStyle='#C9B89B';g.fillText(state.lang==='en'?'Matthew 5:16':x('Матвія 5:16','Матфея 5:16'),X,900+vl.length*46+16);
     return c.toDataURL('image/jpeg',0.92);});}
 /* after «Надіслати»: the deeds rise as small lights into one star over the city, with Matthew 5:16 */
-function bgSacred(add,total){var ov=document.createElement('div'),L='';ov.className='bg-sacred';ov.setAttribute('role','status');
+function bgSacred(label){var add=3;var ov=document.createElement('div'),L='';ov.className='bg-sacred';ov.setAttribute('role','status');
   for(var i=0;i<Math.min(Math.max(add,1)*5,40);i++){var a=Math.random();L+='<i style="--x:'+(8+a*84).toFixed(1)+'%;--d:'+(Math.random()*1.2).toFixed(2)+'s;--s:'+(0.6+Math.random()*0.9).toFixed(2)+'"></i>';}
   ov.innerHTML='<div class="bs-rays"></div><div class="bs-lights">'+L+'</div><div class="bs-star">'+bgStar()+'</div>'+
-    '<div class="bs-tx"><p class="bs-n">+'+add+'</p><h2>'+x('Твоє світло вже в місті','Твой свет уже в городе','Your light is in the city now')+'</h2>'+
+    '<div class="bs-tx"><p class="bs-n">'+esc(label)+'</p><h2>'+x('Твоє світло вже в місті','Твой свет уже в городе','Your light is in the city now')+'</h2>'+
     '<p class="bs-v">'+x('«Так нехай світить ваше світло перед людьми, щоб вони бачили ваші добрі діла і прославляли вашого Отця Небесного»','«Так да светит свет ваш пред людьми, чтобы они видели ваши добрые дела и прославляли Отца вашего Небесного»','“Let your light shine before others, that they may see your good deeds and glorify your Father in heaven”')+'</p><p class="bs-r">'+(state.lang==='en'?'Matthew 5:16':x('Матвія 5:16','Матфея 5:16'))+'</p></div>';
   document.body.appendChild(ov);return ov;}
 /* fullscreen for the Sunday projector: the church's card with counts, the hill of lights and the totals */
 var msShowT=null;
 function msShowOpen(){var M=msNow(),S=msData(),ov=document.createElement('div');ov.className='ms-show';ov.setAttribute('role','dialog');ov.tabIndex=-1;
   ov.innerHTML='<button class="ms-x" aria-label="'+x('Закрити','Закрыть','Close')+'">×</button><div class="ms-sh"><p class="ms-k">'+x('Церква в дії · бінго добрих справ','Церковь в действии · бинго добрых дел','Church in action · good deeds bingo')+' · '+msRange()+'</p><h2>'+esc(rL(M.t))+'</h2>'+
-    '<div class="ms-big"><span><b>'+S.deeds+'</b>'+x('добрих справ','добрых дел','good deeds')+'</span><span><b>'+S.bingos+'</b>'+x('бінго','бинго','bingos')+'</span><span><b>'+S.people+'</b>'+x('учасників','участников','players')+'</span></div>'+bgHill(S.deeds)+'</div>'+
+    '<div class="ms-big"><span><b>'+S.deeds+'</b>'+x('добрих справ','добрых дел','good deeds')+'</span><span><b>'+S.people+'</b>'+x('учасників','участников','players')+'</span></div>'+bgHill(S.deeds)+'</div>'+
     '<div class="ms-story">'+bgGrid(M,S,true)+'</div>';
   var close=function(){ov.remove();try{if(document.fullscreenElement)document.exitFullscreen();}catch(e){}};
   ov.querySelector('.ms-x').onclick=close;ov.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
@@ -4350,15 +4362,11 @@ var actions={
     navigator.geolocation.getCurrentPosition(function(p){state.wxLoc={lat:Math.round(p.coords.latitude*100)/100,lon:Math.round(p.coords.longitude*100)/100,name:P2('Поруч','Рядом')};WX=null;commit();wxLoad(true);},
       function(){toast(x('Не вдалося визначити місце. Показую Київ','Не удалось определить место. Показываю Киев'),1);},{timeout:8000,maximumAge:6e5});},
   thanksEdit:function(){thEdit=true;render();var i=document.getElementById('th0');if(i)i.focus();},
-  bgMark:function(v){var i=+v;if(i===4||!(i>=0&&i<9))return;var m=bgMine().split(''),before=bgLines(msData0(m.join(''))).length;m[i]=m[i]==='1'?'0':'1';state.bgLocal.m=m.join('');save();
+  bgMark:function(v){bgSync();var i=+v;if(i===4||!(i>=0&&i<9))return;var m=bgMine().split(''),before=bgLines(msData0(m.join(''))).length;m[i]=m[i]==='1'?'0':'1';state.bgLocal.m=m.join('');save();
     var on=m[i]==='1',after=bgLines(msData0(state.bgLocal.m)).length;bgWin=on?i:-1;
     var el=document.getElementById('bgme');if(el){var t=document.createElement('div');t.innerHTML=bgMe(msNow(),msData());el.replaceWith(t.firstChild);}else render();bgWin=-1;
-    if(on&&after>before){try{var hf=tg.HapticFeedback;if(hf)hf.notificationOccurred('success');}catch(e){}var nb=document.getElementById('bgme');if(nb)burst(nb);}
+    if(on&&after>before){try{var hf=tg.HapticFeedback;if(hf)hf.notificationOccurred('success');}catch(e){}var nb=document.getElementById('bgme');if(nb)burst(nb);bgCelebrate(bgCount(msData0(state.bgLocal.m))===8);}
     else{try{var h2=tg.HapticFeedback;if(h2)h2.selectionChanged();}catch(e){}}},
-  bgSend:function(){if(busy)return;var m=bgMine(),add=bgCount(msData0(m))-bgCount(msData0(bgSrv().mine)),done=false,ok=false,shown=false;
-    var ov=bgSacred(Math.max(add,1),bgCount(msData0(m))),fin=function(){if(!done||!shown)return;ov.classList.add('out');setTimeout(function(){ov.remove();},700);if(ok){render();var hl=document.querySelector('.ms-head');if(hl)burst(hl);}};
-    ov.addEventListener('click',function(){if(done){shown=true;fin();}});setTimeout(function(){shown=true;fin();},5200);
-    busy=true;post('bgSend',{marks:m}).then(function(nd){D=nd;applyD();cacheD();ok=true;}).catch(function(e){toast(errText(e),1);shown=true;}).then(function(){busy=false;done=true;fin();});},
   msShow:function(){msShowOpen();},
   kindDone:function(){var t=iso(new Date()),l=state.log[t]=state.log[t]||{},was=!!l.k;if(was)delete l.k;else logDay('k');state.sheet=null;commit(was?'':x('Дякуємо! Добре слово вже працює','Спасибо! Доброе слово уже работает'));},
   verseAddOpen:function(v){state.sheet='verseAdd';state.sheetData=v;render();setTimeout(function(){var t=document.getElementById('cv-in');if(t)t.focus();},60);},
