@@ -1466,6 +1466,16 @@ body.spl-on{overflow:hidden}body.spl-on:not(.spl-under) #app{visibility:hidden}
 .cab-me{display:flex;align-items:center;gap:14px;margin:4px 0 2px}.cab-me h1{margin:0;font-size:30px;line-height:1.05}.cab-me p{margin:4px 0 0;font-size:14px;color:var(--muted)}
 .cab-av{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 14%,var(--surface));color:var(--accent);font:800 24px/1 var(--font-display)}
 .cab-set .vt-row{padding:8px 16px}.cab-set .switch{width:100%}
+.sky{position:sticky;z-index:3;--p:0;--d:0px}
+.sky::after{content:"";position:absolute;inset:0;background:#060816;opacity:calc(var(--p)*.38);pointer-events:none;z-index:1}
+.sky-top,.sky-bottom{z-index:2}
+.sky .sky-date{transform:translateY(var(--d))}
+.sky .sky-wx{transform:translateY(var(--d)) scale(calc(1 - var(--p)*.42));transform-origin:100% 0}
+.sky .sky-hi{opacity:calc(1 - var(--h,0));transform:scale(calc(1 - var(--h,0)*.12));transform-origin:0 0}
+.sky .sky-wxh{opacity:calc(1 - var(--h,0))}
+.sky .sky-bottom{opacity:calc(1 - var(--p)*1.7)}
+.sky.sky-min .sky-bottom{pointer-events:none}
+.sky.sky-min{cursor:pointer}
 </style>
 </head>
 <body>
@@ -4012,6 +4022,16 @@ function msShowOpen(){var M=msNow(),S=msData(),ov=document.createElement('div');
   ov.querySelector('.ms-x').onclick=close;ov.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
   document.body.appendChild(ov);ov.focus();try{if(ov.requestFullscreen)ov.requestFullscreen().catch(function(){});}catch(e){}}
 function greet(){var h=new Date().getHours();return h>=5&&h<11?x('Доброго ранку','Доброе утро'):h>=11&&h<17?x('Доброго дня','Добрый день'):h>=17&&h<22?x('Доброго вечора','Добрый вечер'):x('Доброї ночі','Доброй ночи');}
+/* The sky folds while the page scrolls (like a collapsing header): it sticks with only its bottom strip left,
+   the date and temperature ride down into that strip, the greeting, Benya, the prayer count and the meeting fade out.
+   Only transforms and opacity, driven by the scroll position. */
+var skyRaf=0;
+function skyFx(){skyRaf=0;var m=document.querySelector('main'),s=document.getElementById('sky');if(!m||!s)return;
+  var H=s.offsetHeight,max=Math.max(1,H-76),d=Math.min(max,Math.max(0,m.scrollTop)),p=d/max;
+  s.style.top=(-max)+'px';s.style.setProperty('--d',d.toFixed(1)+'px');s.style.setProperty('--p',p.toFixed(3));s.style.setProperty('--h',Math.min(1,d/30).toFixed(3));s.classList.toggle('sky-min',p>.6);}
+document.addEventListener('scroll',function(e){if(e.target&&e.target.tagName==='MAIN'&&!skyRaf)skyRaf=requestAnimationFrame(skyFx);},true);
+addEventListener('resize',function(){if(!skyRaf)skyRaf=requestAnimationFrame(skyFx);});
+document.addEventListener('click',function(e){var s=e.target.closest&&e.target.closest('#sky.sky-min');if(!s)return;e.stopPropagation();e.preventDefault();var m=document.querySelector('main');if(m)m.scrollTo({top:0,behavior:motionOk()?'smooth':'auto'});},true);
 function hero2(now,nx){var name=((D&&D.me&&D.me.name)||'').trim().split(/\s+/)[0],done=dayCount(now),strip='';
   if(nx){var it=nx.it,key=it.id+'@'+iso(nx.date),ms=occDate(iso(nx.date),it.time).getTime(),cd=cdText(ms);
     strip='<div class="glass"><button class="txt" data-act="meet" data-v="'+key+'"><strong>'+esc(L(it.title))+'</strong><small>'+(cd&&iso(nx.date)===iso(now)?at(it.time):rel(nx.date)+' '+at(it.time))+'<span data-cd="'+ms+'">'+(cd?', '+cd:'')+'</span>'+wxAt(iso(nx.date))+(it.who?'<br>'+esc(L(it.who)):'')+'</small></button>'+goingBtn(key)+'</div>';}
@@ -4171,7 +4191,7 @@ function render(){var root=document.getElementById('app'),m=root.querySelector('
     sheet()+'<div id="toast" role="status" aria-live="polite"></div>';
   if(fx)root.insertBefore(fx,root.firstChild);else{fx=document.createElement('canvas');fx.id='fx';fx.setAttribute('aria-hidden','true');root.insertBefore(fx,root.firstChild);}
   root.dataset.key=key;root.dataset.sheet=String(state.sheet)+String(state.sheetData);root.dataset.sheetType=String(state.sheet);
-  var nm=root.querySelector('main');nm.scrollTop=keep;
+  var nm=root.querySelector('main');nm.scrollTop=keep;skyFx();
   document.documentElement.lang=state.lang;
   if(state.skin)document.documentElement.setAttribute('data-skin',state.skin);else document.documentElement.removeAttribute('data-skin');
   root.querySelectorAll('.seg[data-seg]').forEach(function(el){var id=el.dataset.seg,cur=el.style.getPropertyValue('--i');
