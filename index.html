@@ -1577,7 +1577,7 @@ var BASE_LIT=48, TRANSIENT=['bookOpen','sheet','sheetData','sel','pickBook','jum
 function defaults(){return {bookPos:{},bookOpen:null,log:{},path:{},aseg:'events',confirm:null,bcText:'',img:null,q:'',lang:'uk',skin:'',sfx:true,tab:'today',sub:null,seg:{bible:'read',prayer:'needs',community:'serve',heaven:'os'},devs:{p:{},all:false},dvCard:null,day:null,name:'',
   going:{},verseOn:false,verseAt:'',prayed:{},needs:[],testimonies:[],pastoral:null,step:{text:'',done:false},read:{},openBook:null,
   bible:{b:0,c:5},hl:{},notes:{},marks:{},fs:1,cardDay:null,done:{},serve:{},skills:{},ads:[],hello:false,prSnd:true,ncSeen:false,ncHide:false,splHi:0,splLast:-1,bgLocal:null,visits:0,hsHide:0,hsNo:0,sermon:false,
-  thanks:{},wxLoc:null,shareWay:null,sermSaved:{},
+  thanks:{},wxLoc:null,sermSaved:{},
   sheet:null,sheetData:null,sel:null,pickBook:null,jump:null,cardAnim:false};}
 var state=defaults();
 function merge(s){var d=defaults();for(var k in d){if(TRANSIENT.indexOf(k)>-1)continue;if(s&&k in s&&s[k]!==undefined&&(s[k]!==null||d[k]===null))state[k]=s[k];}
@@ -1663,7 +1663,7 @@ var KIND_NAMES={sunday:['Синій','Синий'],heaven:['Помаранчев
 var ROLES=['member','prayer','leader','minister','admin'];
 var ROLE_NAMES={member:['Учасник','Участник'],prayer:['Молитовна команда','Молитвенная команда'],leader:['Лідер групи','Лидер группы'],minister:['Служитель','Служитель'],admin:['Адміністратор','Администратор']};
 var REQ_NAMES={pastoral:['Розмова з пастором','Разговор с пастором'],serve:['Хоче служити','Хочет служить'],hello:['Хоче познайомитися','Хочет познакомиться']};
-var PERSONAL=['bookPos','log','path','read','notes','hl','marks','step','done','cardDay','skills','serve','verseOn','verseAt','fs','skin','sfx','lang','hello','pastoral','openBook','bible','devs','thanks','wxLoc','shareWay','sermSaved','ncSeen','ncHide','prSnd'];
+var PERSONAL=['bookPos','log','path','read','notes','hl','marks','step','done','cardDay','skills','serve','verseOn','verseAt','fs','skin','sfx','lang','hello','pastoral','openBook','bible','devs','thanks','wxLoc','sermSaved','ncSeen','ncHide','prSnd'];
 var DEFAULT_SETTINGS={playlist:'',ytChannel:'UCmK9YFNcVwyrPgj060EM3-g',address_uk:'Київ, пр. Степана Бандери, 23, метро «Почайна»',address_ru:'Киев, пр. Степана Бандеры, 23, метро «Почайна»',map:'проспект Степана Бандери 23 Київ',
   mono:'4441 1110 4143 8320',monoJar:'',iban:'UA783052990000026005030102192',recipient:'РО РГ ХМЦ МІСТО СВІТЛА',edrpou:'19261358',purpose:'добровільні пожертвування',paypal:'centreofdm@gmail.com',
   verseTime:'07:30',remind:'60',cardStart:'2026-11-09',youth_uk:'Тут будуть свої події, стрічка та посилання на чат молоді.',youth_ru:'Здесь будут свои события, лента и ссылка на чат молодёжи.',
@@ -1791,7 +1791,7 @@ function demoSermons(){var sun=nextSundayIso(),prev=iso(addDays(fromIso(sun),-7)
     {id:'sm1',date:prev,time:'11:00',title:{uk:'Світло, яке не гасне',ru:'Свет, который не гаснет'},speaker:'',verse:'',ask:'',status:'published',
      text:'Суть: Бог не обіцяв, що буде легко, але обіцяв, що Він буде поруч.\n\nТези:\n- Темрява навколо не скасовує світла всередині.\n- Надія не настрій, а рішення довіряти.\n- Церква сильна, коли ми несемо одне одного.\n\nВірші: Івана 1:5; Ісаї 43:19; Римлян 8:28\n\nПитання для груп:\n- Де я цього тижня бачив світло в темряві?\n- Кому я можу стати опорою?\n\nПрактика: щодня одне речення подяки Богові й одне слово підтримки комусь поруч.'}];}
 function demoWay(){var now=Date.now(),h=36e5,lang=state.lang,P=[[0,14,3],[1,9,0],[2,3,0],[3,22,6],[5,30,10],[4,1,0]].map(function(q){var p=DEMO_PEOPLE[q[0]]||DEMO_PEOPLE[0],nm=(lang==='ru'?p[1]:p[0]).split(' ')[0];return {uid:'u'+q[0],name:nm,done:q[1],lvl:Math.min(5,Math.floor(q[1]/8)),kept:q[2]};});
-  var me=null;if(state.shareWay===true){var dn=dvCount();if(dn||Object.keys(dvS().p).length)me={uid:'me',name:(DS.me.name||x('Ти','Ты')).split(' ')[0],done:dn,lvl:Math.min(5,Math.floor(dn/8)),me:true};}
+  var me=null;{var dn=dvCount();if(dn||Object.keys(dvS().p).length)me={uid:'me',name:(DS.me.name||x('Ти','Ты')).split(' ')[0],done:dn,lvl:Math.min(5,Math.floor(dn/8)),me:true};}
   var people=(me?[me]:[]).concat(P),levels=[0,0,0,0,0,0];people.forEach(function(p){levels[p.lvl]++;});
   var C=DS.cheers||{},feed=[{uid:'u3',kind:'level',v:2,at:now-3*h},{uid:'u0',kind:'level',v:1,at:now-20*h},{uid:'u5',kind:'kept',v:10,at:now-30*h},{uid:'u4',kind:'start',v:0,at:now-50*h},{uid:'u1',kind:'level',v:1,at:now-74*h},{uid:'u2',kind:'start',v:0,at:now-96*h}].map(function(f,i){
     var who=P.filter(function(q){return q.uid===f.uid;})[0];f.name=who?who.name:'?';f.key=f.uid+':'+f.kind+f.v;var c=C[f.key]||{};f.mine={cheer:!!c.cheer,pray:!!c.pray};f.cheers=[4,2,7,1,3,0][i]+(c.cheer?1:0)+(c.pray?1:0);return f;});
@@ -4386,7 +4386,6 @@ var actions={
   smEdit:function(v){smEdit=v||null;state.confirm=null;render();var m=document.querySelector('main');if(m)m.scrollTop=0;},
   smTpl:function(){var t=document.getElementById('sm-x');if(!t)return;if(t.value.trim()&&t.dataset.ok!=='1'){t.dataset.ok='1';toast(x('Натисни ще раз, щоб замінити текст шаблоном','Нажми ещё раз, чтобы заменить текст шаблоном'));return;}t.value=SM_TEMPLATE;t.dispatchEvent(new Event('input',{bubbles:true}));t.focus();},
   smDel:function(v){if(state.confirm!=='sd:'+v){state.confirm='sd:'+v;render();return;}state.confirm=null;run('sermonDel',{id:v},x('Проповідь видалено','Проповедь удалена')).then(function(ok){if(ok){smEdit=null;render();}});},
-  wayShare:function(v){state.shareWay=v==='1';commit(state.shareWay?x('Тепер попутники бачать твої етапи','Теперь попутчики видят твои этапы'):x('Твій шлях приховано','Твой путь скрыт'));if(LIVE)setTimeout(function(){post('load').then(function(nd){D=nd;applyD();render();}).catch(function(){});},2500);},
   wayAll:function(){state.wayAll=true;render();},
   cheer:function(v){var p=v.split('|'),kind=p[0],key=p.slice(1).join('|'),W=wayData(),f=null;W.feed.forEach(function(q){if(q.key===key)f=q;});if(!f)return;
     optimistic(function(){f.mine=f.mine||{};var on=!f.mine[kind];f.mine[kind]=on;f.cheers=Math.max(0,(f.cheers||0)+(on?1:-1));},'cheer',{key:key,kind:kind},kind==='pray'?x('Дякуємо за молитву','Спасибо за молитву'):x('Підтримку надіслано','Поддержка отправлена'));},

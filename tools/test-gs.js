@@ -73,7 +73,7 @@ if (globalThis.__CLOUD) {
   sheets = new Proxy({}, { get: (_, n) => wb.sheets.has(n) ? { name: n, data: wb.sheets.get(n).rows } : undefined });
   globalThis.__CLOUD.wb = wb;
 }
-const fn = new Function(...Object.keys(G), src + '\nreturn {doPost, doGet, setup, tick, verseOfDay, prayDigestJob, weekDigestJob, rows:function(n){_cache={};return rows(n);}, resetCache:function(){_cache={};}};');
+const fn = new Function(...Object.keys(G), src + '\nreturn {doPost, doGet, setup, tick, hookSecret, connectHook, verseOfDay, prayDigestJob, weekDigestJob, rows:function(n){_cache={};return rows(n);}, resetCache:function(){_cache={};}};');
 const S = fn(...Object.values(G));
 
 function initData(user, sp) {
@@ -295,6 +295,12 @@ const b5 = sent.length; S.resetCache(); S.tick(); assert.ok(!sent.slice(b5).some
   assert.strictEqual(sent[before].url, 'https://cloud.example/x'); assert.strictEqual(sent[before].p.action, 'load', 'request forwarded as is');
   S.tick(); assert.strictEqual(sent.length, before + 1, 'Google tick is off while the cloud is on');
   delete props.cloudOn; delete props.CLOUD_KEY; delete props.CLOUD_URL;
+}
+// --- webhook secret: setWebhook carries it, the same value is kept in properties
+{
+  const before = sent.length; const s1 = S.hookSecret(); assert.ok(/^[0-9a-f]{32}$/.test(s1)); assert.strictEqual(S.hookSecret(), s1, 'stable');
+  S.connectHook('https://cloud.example/x'); const m = sent.slice(before).find(x => /setWebhook/.test(x.url));
+  assert.strictEqual(m.p.secret_token, s1); assert.strictEqual(m.p.url, 'https://cloud.example/x');
 }
 // verse formula matches the app
 assert.ok(S.verseOfDay('2026-11-09').ref.uk);

@@ -1368,6 +1368,14 @@ function weekDigestJob(now) {
 // Google лишається копією для перегляду (Cloudflare оновлює аркуші раз на 5 хв) і запасним сервером.
 // Script properties: CLOUD_URL (адреса воркера) і CLOUD_KEY (спільний секрет). Перемикає адмін-ключем Cloudflare:
 // cloudCopy — пробна копія, cloudStart — перенести й перемкнути (бот теж), cloudBack — повернутися на Google.
+/** Секрет вебхука: Telegram шле його в заголовку X-Telegram-Bot-Api-Secret-Token, Cloudflare відкидає запити без нього
+ *  (підроблені «повідомлення від бота»). Apps Script заголовків не бачить, тож там це лише запас. */
+function hookSecret() {
+  var P = PropertiesService.getScriptProperties(), s = P.getProperty('HOOK_SECRET');
+  if (!s) { s = Utilities.getUuid().replace(/-/g, ''); P.setProperty('HOOK_SECRET', s); }
+  return s;
+}
+function connectHook(url) { return tgCall('setWebhook', { url: url, allowed_updates: ['message'], secret_token: hookSecret() }); }
 function cloudOn() { return prop('cloudOn') === '1' && !!prop('CLOUD_URL'); }
 function cloudCall(sub, body) {
   body = body || {}; body.key = prop('CLOUD_KEY');
@@ -1409,7 +1417,8 @@ function cloudStart() {
     r = cloudCall('import', { sheets: cloudSheets(), props: cloudProps(), replaceSheets: true, replaceProps: true, live: 1 });
     PropertiesService.getScriptProperties().setProperty('cloudOn', '1');
   } finally { lock.releaseLock(); }
-  var w = tgCall('setWebhook', { url: prop('CLOUD_URL'), allowed_updates: ['message'] });
+  hookSecret();
+  var w = connectHook(prop('CLOUD_URL'));
   return { ok: 1, sheets: r.sheets, props: r.props, webhook: w };
 }
 /** Повернутися на Google: забрати свіжі аркуші й властивості з Cloudflare, бот — назад сюди. */
@@ -1419,7 +1428,7 @@ function cloudBack() {
   Object.keys(r.props || {}).forEach(function (k) { if (['cloudOn', 'CLOUD_URL', 'CLOUD_KEY'].indexOf(k) < 0) P.setProperty(k, r.props[k]); });
   P.deleteProperty('cloudOn');
   cloudCall('stop', {});
-  var w = tgCall('setWebhook', { url: prop('WEBAPP_URL'), allowed_updates: ['message'] });
+  var w = connectHook(prop('WEBAPP_URL'));
   return { ok: 1, webhook: w };
 }
 /** Копія аркуша з Cloudflare (для перегляду в таблиці). */
@@ -1454,7 +1463,7 @@ function setup() {
 function connectBot() {
   var hook = prop('WEBAPP_URL');
   if (!/\/exec$/.test(hook)) throw new Error('Вкажіть WEBAPP_URL — адресу Web app, що закінчується на /exec');
-  Logger.log(JSON.stringify(tgCall('setWebhook', { url: hook, allowed_updates: ['message'], drop_pending_updates: true })));
+  Logger.log(JSON.stringify(tgCall('setWebhook', { url: hook, allowed_updates: ['message'], drop_pending_updates: true, secret_token: hookSecret() })));
   Logger.log(JSON.stringify(tgCall('setChatMenuButton', { menu_button: { type: 'web_app', text: 'Застосунок', web_app: { url: prop('APP_URL') } } })));
   Logger.log(JSON.stringify(tgCall('setMyCommands', { commands: [{ command: 'start', description: 'Реєстрація / відкрити застосунок' }] })));
   Logger.log(JSON.stringify(tgCall('getWebhookInfo', {})));
@@ -1463,5 +1472,5 @@ function connectBot() {
 /** Перевірка: показує стан вебхука (помилки доставки від Telegram). */
 function checkBot() { Logger.log(JSON.stringify(tgCall('getWebhookInfo', {}))); }
 
-;return { doGet, publicOut, icsOut, doPost, out, prop, ss, sheet, rows, cell, rowValues, addRow, setRow, delRows, findUser, findBy, newId, parseJ, first, kyivDate, startOf, log, roleOf, has, srcOf, srcName, langOf, settingsAll, verifySigned, checkInit, claimJoin, contactFromApp, registerFromApp, handleApi, txt, needText, eventOut, eventByKey, occursOn, versesMap, clockTxt, clockSecs, sermonsOut, wayBuild, weekKey, bgMarks, bgHasLine, bingoOut, buildD, roomRow, roomCache, roomBuild, roomState, roomPut, roomOnline, roomView, roomsList, roomLive, roomAdd, roomSaveRow, roomSlow, callOf, callSave, callLinks, roomNotify, botName, takeInvite, applyInvite, onUpdate, contactKb, appButton, welcome, tgCall, send, sendMany, notifyRoles, minutesOf, verseOfDay, tick, verseJob, remindJob, onlineMark, quietLit, answeredNotify, prayDigestJob, srcCount, weekDigestJob, cloudOn, cloudCall, cloudSheets, cloudProps, cloudIn, cloudCopy, cloudStart, cloudBack, cloudWrite, setup, connectBot, checkBot };
+;return { doGet, publicOut, icsOut, doPost, out, prop, ss, sheet, rows, cell, rowValues, addRow, setRow, delRows, findUser, findBy, newId, parseJ, first, kyivDate, startOf, log, roleOf, has, srcOf, srcName, langOf, settingsAll, verifySigned, checkInit, claimJoin, contactFromApp, registerFromApp, handleApi, txt, needText, eventOut, eventByKey, occursOn, versesMap, clockTxt, clockSecs, sermonsOut, wayBuild, weekKey, bgMarks, bgHasLine, bingoOut, buildD, roomRow, roomCache, roomBuild, roomState, roomPut, roomOnline, roomView, roomsList, roomLive, roomAdd, roomSaveRow, roomSlow, callOf, callSave, callLinks, roomNotify, botName, takeInvite, applyInvite, onUpdate, contactKb, appButton, welcome, tgCall, send, sendMany, notifyRoles, minutesOf, verseOfDay, tick, verseJob, remindJob, onlineMark, quietLit, answeredNotify, prayDigestJob, srcCount, weekDigestJob, hookSecret, connectHook, cloudOn, cloudCall, cloudSheets, cloudProps, cloudIn, cloudCopy, cloudStart, cloudBack, cloudWrite, setup, connectBot, checkBot };
 }

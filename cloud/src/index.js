@@ -112,6 +112,12 @@ export class Church extends DurableObject {
         return this.out(o);
       }
       const body = await req.text();
+      // повідомлення від Telegram приймаємо лише із секретом вебхука (інакше будь-хто міг би підробити «контакт» чи реєстрацію)
+      if (/"update_id"\s*:/.test(body)) {
+        this.load();
+        const sec = this.wb.props.get('HOOK_SECRET');
+        if (sec && req.headers.get('x-telegram-bot-api-secret-token') !== sec) return new Response('forbidden', { status: 403, headers: CORS });
+      }
       const run = this.api();
       const o = run.api.doPost({ postData: { contents: body } });
       this.finish(run, !/^\{"error":/.test(o && o._text || ''));
