@@ -1466,6 +1466,31 @@ body.spl-on{overflow:hidden}body.spl-on:not(.spl-under) #app{visibility:hidden}
 .cab-me{display:flex;align-items:center;gap:14px;margin:4px 0 2px}.cab-me h1{margin:0;font-size:30px;line-height:1.05}.cab-me p{margin:4px 0 0;font-size:14px;color:var(--muted)}
 .cab-av{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 14%,var(--surface));color:var(--accent);font:800 24px/1 var(--font-display)}
 .cab-set .vt-row{padding:8px 16px}.cab-set .switch{width:100%}
+.svs{position:relative;display:block}.svs svg{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round;pointer-events:none}
+.svs .svq{width:100%;height:46px;border-radius:16px;border:0;background:var(--surface);padding:0 14px 0 44px;font:inherit;font-size:15px;color:var(--ink);outline:none;-webkit-appearance:none;appearance:none}
+.svq:focus{box-shadow:0 0 0 2px var(--accent)}
+.svgrp{display:flex;flex-direction:column;gap:10px}.svlab{margin:0;font:700 13px/1 var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.svgr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.svgr>.svt{grid-column:span 2}
+.svgr>.svt:nth-last-child(2):nth-child(3n+1),.svgr>.svt:last-child:nth-child(3n+2){grid-column:span 3}
+.svgr>.svt:last-child:nth-child(3n+1){grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:14px;padding:12px 16px}
+.svt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:104px;padding:14px 6px 12px;border:0;border-radius:20px;background:var(--surface);color:var(--ink);font:inherit;text-align:center;transition:transform .18s var(--spring)}
+.svt:active{transform:scale(.95)}
+.svt .si{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px -6px rgba(0,0,0,.35)}
+.svt .si svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.svt .stt{font:600 13px/1.2 var(--font-body)}
+.svt .sb{position:absolute;top:8px;right:8px;min-width:20px;height:20px;border-radius:10px;padding:0 6px;display:grid;place-items:center;background:#E5484D;color:#fff;font:700 11.5px/1 var(--font-body);font-style:normal}
+.svt[hidden],.svgrp[hidden]{display:none}
+.svhint{text-align:center;font-size:12.5px;color:var(--muted);margin:0}
+.svt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.peek{position:fixed;top:46%;z-index:60;display:flex;align-items:center;gap:7px;padding:10px 15px;border-radius:999px;background:var(--surface);color:var(--ink);font:800 14px/1 var(--font-body);box-shadow:0 10px 28px rgba(0,0,0,.18);opacity:0;pointer-events:none;transform:translateY(-50%);transition:background .18s,color .18s,box-shadow .18s;will-change:transform,opacity}
+.peek.r{right:14px}.peek.l{left:14px}
+.peek svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.peek.ready{background:#FFD27A;color:#2A1B05;box-shadow:0 10px 30px rgba(242,193,46,.5)}
+body.spl-on .peek{display:none}
+#app{overflow-x:clip}
+.sv-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.sv-btn[aria-current]{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -1568,7 +1593,7 @@ var SAMPLE_ADS=[
 ];
 var VALUES=[{uk:'Любов і прийняття',ru:'Любовь и принятие'},{uk:'Духовне зростання',ru:'Духовный рост'},{uk:'Служіння спільноті',ru:'Служение сообществу'},
  {uk:'Місіонерська робота',ru:'Миссионерская работа'},{uk:'Інновації у служінні',ru:'Инновации в служении'},{uk:'Спільнота та відносини',ru:'Сообщество и отношения'}];
-var SUBS=['cabinet','events','prayer','community','media','newcomer','give','about','admin','leader','heaven','devs','mission','books'], TABS=['today','bible','guide','play','more'];
+var SUBS=['cabinet','events','community','media','newcomer','give','about','admin','leader','heaven','devs','mission','books'], TABS=['more','today','bible','guide','play','prayer'],NAVT=['today','bible','guide','play','prayer'];
 /* where each inner page lives in the bottom bar */
 var PARENT={heaven:'play',devs:'play',room:'play',mission:'play'};
 function nav(v){if(TABS.indexOf(v)>-1){state.tab=v;state.sub=null;return true;}if(SUBS.indexOf(v)>-1){state.sub=v;state.tab=PARENT[v]||'more';return true;}return false;}
@@ -3253,7 +3278,7 @@ function prDraw(t){if(!PR)return;var c=PR.ov.querySelector('canvas'),w=c.clientW
 function prClose(){if(!PR)return;prFlush();var p=PR;PR=null;clearTimeout(p.t);clearTimeout(p.rt);litShow=null;cancelAnimationFrame(p.raf);if(p.music)stopMusic();
   try{if(LIVE&&tg.exitFullscreen&&tg.isFullscreen)tg.exitFullscreen();}catch(e){}
   p.ov.classList.remove('on');setTimeout(function(){p.ov.remove();},700);render();}
-function vPrayer(){var s=state.seg.prayer,body='',needs=(D&&D.needs)||[];
+function vPrayer(){var s=state.seg.prayer,body='',needs=(D&&D.needs)||[],bk=state.sub?back():'';
   if(s==='needs'){
     var mine=needs.filter(function(n){return n.mine;}).map(function(n){return '<li><div class="head"><p>'+esc(n.text)+'</p>'+(n.answered?'<span class="tag t-give">'+x('Бог відповів','Бог ответил')+'</span>':'')+'</div><p class="note">'+visLabel(n.vis)+', '+x('молилися ','молились ')+n.n+'</p>'+
       '<div class="row">'+(n.answered?'':'<button class="btn tint small" data-act="answered" data-v="'+n.id+'">'+x('Бог відповів','Бог ответил')+'</button>')+'<button class="link" data-act="delNeed" data-v="'+n.id+'">'+x('Видалити','Удалить')+'</button></div></li>';}).join('');
@@ -3280,7 +3305,7 @@ function vPrayer(){var s=state.seg.prayer,body='',needs=(D&&D.needs)||[];
       '<label class="f" for="p-contact">'+x('Як з тобою зв’язатися','Как с тобой связаться')+'<select id="p-contact" name="contact"><option>Telegram</option><option>'+x('Дзвінок','Звонок')+'</option></select></label>'+
       '<button class="btn" type="submit">'+x('Залишити заявку','Оставить заявку')+'</button></form></section>';
     body+='<p class="note">'+x('Якщо є загроза життю або здоров’ю, дзвони 103 або 102 просто зараз.','Если есть угроза жизни или здоровью, звони 103 или 102 прямо сейчас.')+'</p>';}
-  return back()+'<h1>'+x('Молитва','Молитва')+'</h1>'+
+  return bk+'<h1>'+x('Молитва','Молитва')+'</h1>'+
     '<section class="pr-card"><div class="pr-flame" aria-hidden="true"><i></i><b></b></div><div class="pr-card-tx"><h2>'+x('Хвилина тиші','Минута тишины','A minute of stillness')+'</h2>'+
       '<p>'+x('Зупинись на кілька хвилин. Подихай разом зі світлом і помолися за тих, хто попросив.','Остановись на несколько минут. Подыши вместе со светом и помолись за тех, кто попросил.','Stop for a few minutes. Breathe with the light and pray for those who asked.')+'</p>'+
       '<button class="pr-go" data-act="prOpen">'+x('Увійти в молитву','Войти в молитву','Begin')+'</button>'+
@@ -3383,22 +3408,40 @@ var HUB_IC={theme:'<path d="M12 3l1.8 4.6L18.5 9l-4.7 1.6L12 15l-1.8-4.4L5.5 9l4
   about:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".6"/>',
   books:'<path d="M5 4.5h9a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2z"/><path d="M16 6.5h1.5a1.5 1.5 0 0 1 1.5 1.5v12h-3"/><path d="M8.5 8.5h4.5M8.5 11.5h3"/>'};
 var hubLast=0,HUB_C={books:'#C9792E',admin:'#E0348F',leader:'#F2A237',cabinet:'#7B6CFF',prayer:'#F5A524',events:'#4F7BFF',community:'#FF5C7A',media:'#18B3A0',newcomer:'#FF8A3D',give:'#5BB318',about:'#8A93A6'};
+/* «Розділи»: a page left of «Сьогодні» (swipe right), everything else as bright tiles in groups, with search. As in the Gavan app. */
+var SV_C={or:'linear-gradient(145deg,#FFB561,#F76707 60%,#D9480F)',bl:'linear-gradient(145deg,#5B9BFF,#2F6FD8 60%,#2456B8)',vi:'linear-gradient(145deg,#B07CFF,#7A4CE8 60%,#5B34C4)',
+  gr:'linear-gradient(145deg,#5FD3A0,#22A06B 60%,#16804F)',ye:'linear-gradient(145deg,#FFE27A,#F2C12E 60%,#D9A400)',re:'linear-gradient(145deg,#FF8A8A,#E5484D 60%,#C2272D)',
+  te:'linear-gradient(145deg,#6FE3E8,#13A8B8 60%,#0E7C8A)',pi:'linear-gradient(145deg,#FF9BCB,#E64C9A 60%,#B8307A)',sl:'linear-gradient(145deg,#8E97A6,#5B6472 60%,#3F4652)',dk:'linear-gradient(145deg,#4A505C,#2B2F37 60%,#1C1F25)'};
+var SV_GRID='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>';
+function svT(t,icon,c,act,v,o){o=o||{};return '<button class="svt" data-q="'+esc((t+' '+(o.k||'')).toLowerCase())+'" data-act="'+act+'" data-v="'+(v||'')+'"><span class="si" style="background:'+SV_C[c]+(c==='ye'?';color:#2A1B05':'')+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+icon+'</svg></span><span class="stt">'+t+'</span>'+(o.b?'<i class="sb">'+o.b+'</i>':'')+'</button>';}
+function svGrp(name,tiles){tiles=tiles.filter(Boolean);return tiles.length?'<section class="svgrp"><h2 class="svlab">'+name+'</h2><div class="svgr">'+tiles.join('')+'</div></section>':'';}
 function vMore(){var A=D&&D.admin,badge=A?(A.tests||[]).length+(A.ads||[]).length+((A.stats||{}).newRequests||0):0;
-  var nc=['newcomer',x('Я тут новий','Я здесь новый','I’m new here')];
-  var top=[['events',x('Події','События','Events')],['media',x('Проповіді','Проповеди','Sermons')],['prayer',x('Молитва','Молитва','Prayer')],['community',x('Спільнота','Сообщество','Community')]];
-  var mine=[['cabinet',x('Мій кабінет','Мой кабинет','My profile')]];
-  if(isLeaderRole())mine.push(['leader',x('Кабінет лідера','Кабинет лидера','Leader’s room')]);
-  if(isAdmin())mine.push(['admin',x('Адмінка','Админка','Admin'),badge]);
-  var more=[['books',x('Книги пастора','Книги пастора','Pastor’s books')],['give',x('Пожертви','Пожертвования','Giving')],['about',x('Про церкву','О церкви','About the church')]];
-  if(state.ncSeen||isLeaderRole())more.push(nc);else more.unshift(nc);
-  var ic=function(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(HUB_IC[k]||'')+'</svg>';};
-  var list=function(rows){return '<div class="hub-list">'+rows.map(function(r){return '<button class="hub-row" data-act="go" data-v="'+r[0]+'"><span class="hub-ic">'+ic(r[0])+'</span><strong>'+r[1]+'</strong>'+(r[2]?'<span class="badge">'+r[2]+'</span>':'')+CHEV+'</button>';}).join('')+'</div>';};
-  var now=Date.now(),enter=now-hubLast>1500&&motionOk();hubLast=now;
-  return '<h1 class="hub-h">'+x('Розділи','Разделы','Sections')+'</h1><nav class="hub'+(enter?' in':'')+'" aria-label="'+x('Розділи','Разделы','Sections')+'">'+
-    '<div class="hub-top">'+top.map(function(r){return '<button class="hub-q" data-act="go" data-v="'+r[0]+'"><span class="hub-qi">'+ic(r[0])+'</span><span>'+r[1]+'</span></button>';}).join('')+'</div>'+
-    list(mine)+list(more)+'</nav>';}
+  return '<h1 class="hub-h">'+x('Розділи','Разделы','Sections')+'</h1>'+
+    '<label class="svs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="svq" id="svq" type="search" autocomplete="off" placeholder="'+x('Знайти розділ','Найти раздел','Find a section')+'" aria-label="'+x('Знайти розділ','Найти раздел','Find a section')+'"></label>'+
+    svGrp(x('Церква','Церковь','Church'),[
+      svT(x('Події','События','Events'),HUB_IC.events,'bl','go','events',{k:'календар розклад календарь расписание зустрічі'}),
+      svT(x('Проповіді','Проповеди','Sermons'),HUB_IC.media,'re','go','media',{k:'трансляція відео youtube эфир'}),
+      svT(x('Спільнота','Сообщество','Community'),HUB_IC.community,'pi','go','community',{k:'служіння служение молодь взаємодопомога'}),
+      svT(x('Книги пастора','Книги пастора','Pastor’s books'),HUB_IC.books,'or','go','books',{k:'масон читати'}),
+      svT(x('Пожертви','Пожертвования','Giving'),HUB_IC.give,'gr','go','give',{k:'реквізити monobank гроші деньги'}),
+      svT(x('Про церкву','О церкви','About'),HUB_IC.about,'sl','go','about',{k:'адреса контакти соцмережі'})]) +
+    svGrp(x('Моє','Моё','Mine'),[
+      svT(x('Мій кабінет','Мой кабинет','My profile'),HUB_IC.cabinet,'vi','go','cabinet',{k:'профіль профиль імʼя'}),
+      isLeaderRole()?svT(x('Кабінет лідера','Кабинет лидера','Leader’s room'),HUB_IC.leader,'te','go','leader',{k:'група учасники'}):'',
+      isAdmin()?svT(x('Адмінка','Админка','Admin'),HUB_IC.admin,'dk','go','admin',{b:badge,k:'керування модерація розсилка'}):'']) +
+    svGrp(x('Застосунок','Приложение','App'),[
+      svT(x('Я тут новий','Я здесь новый','I’m new here'),HUB_IC.newcomer,'ye','go','newcomer',{k:'комікс беня путівник'}),
+      svT(x('Мова, тема і звук','Язык, тема и звук','Language & theme'),HUB_IC.theme,'vi','sheet','theme',{k:'музика тема мова язык'}),
+      svT(x('Поділитися','Поделиться','Share'),HUB_IC.share,'or','shareApp','',{k:'друг посилання ссылка запросити'}),
+      canHome()?svT(x('Іконка на екран','Иконка на экран','Home icon'),HUB_IC.homeicon,'bl','homeIcon','',{k:'головний екран'}):'']) +
+    '<p class="sub" id="svnone" hidden>'+x('Нічого не знайшли','Ничего не нашли','Nothing found')+'</p>'+
+    '<p class="svhint">'+x('Свайп уліво — назад на «Сьогодні»','Свайп влево — назад на «Сегодня»','Swipe left to go back to Today')+'</p>';}
+function svFind(q){q=String(q||'').trim().toLowerCase();var any=0;
+  document.querySelectorAll('main .svgrp').forEach(function(g){var n=0;g.querySelectorAll('.svt').forEach(function(t){var ok=!q||t.dataset.q.indexOf(q)>=0;t.hidden=!ok;if(ok)n++;});g.hidden=!n;any+=n;});
+  var e=document.getElementById('svnone');if(e)e.hidden=!!any;}
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='svq')svFind(e.target.value);});
 function back(to){to=to||PARENT[state.sub]||'more';return '<button class="back" data-act="go" data-v="'+to+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>'+tabName(to)+'</button>';}
-function tabName(t){return {today:x('Сьогодні','Сегодня'),bible:x('Біблія','Библия'),guide:x('Провідник','Проводник'),play:x('Зростання','Рост','Grow'),more:x('Розділи','Разделы','Sections')}[t]||'';}
+function tabName(t){return {today:x('Сьогодні','Сегодня'),bible:x('Біблія','Библия'),guide:x('Провідник','Проводник'),play:x('Зростання','Рост','Grow'),prayer:x('Молитва','Молитва','Prayer'),more:x('Розділи','Разделы','Sections')}[t]||'';}
 function reqRow(label,val,show){return '<div><div><small>'+label+'</small><code>'+(show||val)+'</code></div><button class="btn tint small" data-act="copy" data-v="'+val+'">'+x('Копіювати','Копировать')+'</button></div>';}
 function vGive(){var st=D.settings,rows=[[x('Картка Monobank','Карта Monobank'),st.mono],['IBAN',st.iban],[x('Отримувач','Получатель'),st.recipient],[x('Код ЄДРПОУ','Код ЕГРПОУ'),st.edrpou],[x('Призначення платежу','Назначение платежа'),st.purpose],['PayPal',st.paypal]].filter(function(r){return r[1];});
   return back()+'<h1>'+x('Пожертви','Пожертвования')+'</h1>'+
@@ -4143,7 +4186,7 @@ function sheet(){var s=state.sheet,inner='';if(s!=='verseAt')WH.fresh=false;if(!
   return '<div class="sheet-wrap" data-act="closeBg"><div class="sheet" role="dialog" aria-modal="true" aria-label="'+esc(lab)+'"><div class="sheet-top"><span class="grab"></span><span></span><button class="x" data-act="close" aria-label="'+x('Закрити','Закрыть')+'"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'+inner+'</div></div>';}
 
 /* ---------- shell ---------- */
-var ICON={today:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',
+var ICON={prayer:'<path d="M12 3c2.5 3 4 5.2 4 7.5a4 4 0 0 1-8 0C8 8.2 9.5 6 12 3z"/><path d="M12 14.5V21M8.5 21h7"/>',today:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',
   bible:'<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.500"/>',
   heaven:'<rect x="6" y="3.5" width="12" height="17" rx="2.5"/><ellipse cx="12" cy="9" rx="3.2" ry="1.3"/><path d="M9.500 14h5M9.500 17h3"/>',
   prayer:'<path d="M12 20s-7-4.4-7-9.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.4C19 15.6 12 20 12 20z"/>',
@@ -4163,10 +4206,11 @@ function render(){var root=document.getElementById('app'),m=root.querySelector('
   var fx=document.getElementById('fx');
   root.innerHTML='<header class="top"><button class="mark" data-act="go" data-v="today" aria-label="'+x('На головну','На главную')+'">Місто <b>Світла</b></button>'+
     '<div class="top-r">'+
+    '<button class="icon-btn sv-btn" data-act="go" data-v="more" aria-label="'+x('Розділи','Разделы','Sections')+'"'+(state.tab==='more'&&!state.sub?' aria-current="page"':'')+'>'+SV_GRID+'</button>'+
     '<button class="icon-btn theme-btn" data-act="sheet" data-v="theme" aria-label="'+x('Мова, тема і звук','Язык, тема и звук','Language, theme and sound')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.900 5.200L19 10l-5.100 1.800L12 17l-1.900-5.200L5 10l5.100-1.800z"/><path d="M19 15l.7 1.800 1.800.7-1.800.7L19 20l-.7-1.800-1.800-.7 1.800-.7z"/></svg><span>'+{uk:'UA',ru:'RU',en:'EN'}[state.lang]+'</span>'+(musicOn?'<svg class="th-note" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/></svg>':'')+'</button>'+
     '<button class="me" data-act="go" data-v="cabinet" aria-label="'+x('Мій кабінет','Мой кабинет')+'">'+esc(initial())+'</button></div></header>'+
     '<main id="main">'+view+'</main>'+cxBackBar()+verseBar()+
-    '<nav class="tabs" aria-label="'+x('Розділи','Разделы')+'">'+TABS.map(function(t){if(t==='guide')return '<button class="g-tab" data-act="go" data-v="guide"'+(state.tab===t?' aria-current="page"':'')+'><span class="g-orb" aria-hidden="true"><svg viewBox="0 0 24 24">'+ICON.guide+'</svg></span>'+tabName(t)+'</button>';
+    '<nav class="tabs" id="nav" aria-label="'+x('Розділи','Разделы')+'">'+NAVT.map(function(t){if(t==='guide')return '<button class="g-tab" data-act="go" data-v="guide"'+(state.tab===t?' aria-current="page"':'')+'><span class="g-orb" aria-hidden="true"><svg viewBox="0 0 24 24">'+ICON.guide+'</svg></span>'+tabName(t)+'</button>';
       return '<button data-act="go" data-v="'+t+'"'+(state.tab===t?' aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[t]+'</svg>'+tabName(t)+'</button>';}).join('')+'</nav>'+
     sheet()+'<div id="toast" role="status" aria-live="polite"></div>';
   if(fx)root.insertBefore(fx,root.firstChild);else{fx=document.createElement('canvas');fx.id='fx';fx.setAttribute('aria-hidden','true');root.insertBefore(fx,root.firstChild);}
@@ -4184,12 +4228,69 @@ function render(){var root=document.getElementById('app'),m=root.querySelector('
   root.dataset.prevTab=state.tab+'/'+state.sub;
   if(LIVE&&tg.BackButton){try{if(state.sub||state.sheet)tg.BackButton.show();else tg.BackButton.hide();}catch(e){}}
   state.cardAnim=false;
-  afterRender(root);tgColors();gAfter();
+  afterRender(root);tgColors();gAfter();svHint();
   if(motionOk())startLoop();else paintStatic();}
 var toastT;function toast(msg,err){var el=document.getElementById('toast');if(!el)return;el.className=err?'err':'';
   el.innerHTML='<i class="ti">'+(err?'<svg viewBox="0 0 24 24"><path d="M12 7v6M12 16.500v.5"/></svg>':CHECK)+'</i><span>'+esc(msg)+'</span>';void el.offsetWidth;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){var e=document.getElementById('toast');if(e)e.classList.remove('show');},err?3600:2400);}
 function commit(msg){save();render();if(msg)toast(msg);}
 function setHash(v){try{if(location.hash!=='#'+v)location.hash=v;}catch(e){}}
+/* ---------- жести (як у застосунку «Гавань»): свайп вбік між вкладками, на внутрішніх екранах свайп вправо = «назад» ----------
+   Сторінка йде за пальцем, збоку — ярлик сусідньої вкладки (жовтіє, коли можна відпускати), далі «вжух» і нова влітає з боку. */
+var SW={on:0};
+function swMode(){var b=document.body.classList;if(b.contains('spl-on')||!D||BLOCK||state.sheet||PR)return '';if(state.sub)return state.sub==='room'?'':'back';return TABS.indexOf(state.tab)>=0?'tab':'';}
+function swBlocked(t){if(!t||!t.closest||!t.closest('main'))return true;
+  if(t.closest('input,textarea,select,canvas,[contenteditable],[data-noswipe],.sky,.wheel,.sheet-wrap'))return true;
+  for(var e=t;e&&e.tagName!=='MAIN';e=e.parentElement){if(e.scrollWidth>e.clientWidth+2){var o=getComputedStyle(e).overflowX;if(o==='auto'||o==='scroll')return true;}}
+  return false;}
+document.addEventListener('touchstart',function(e){SW.on=0;if(e.touches.length!==1)return;var m=swMode();if(!m||swBlocked(e.target))return;var t=e.touches[0];
+  SW.on=1;SW.m=m;SW.x=t.clientX;SW.y=t.clientY;SW.t0=Date.now();SW.dx=0;SW.lock=0;SW.W=innerWidth;},{passive:true});
+document.addEventListener('touchmove',function(e){if(!SW.on)return;var t=e.touches[0],dx=t.clientX-SW.x,dy=t.clientY-SW.y;
+  if(!SW.lock){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;if(Math.abs(dx)>Math.abs(dy)*1.5&&(SW.m==='tab'||dx>0))swBegin();else{SW.on=0;return;}}
+  if(e.cancelable)e.preventDefault();swMove(dx);},{passive:false});
+document.addEventListener('touchend',function(){swEnd(false);},{passive:true});
+document.addEventListener('touchcancel',function(){swEnd(true);},{passive:true});
+function swEl(id){var e=document.getElementById(id);if(!e){e=document.createElement('div');e.id=id;e.className='peek';document.body.appendChild(e);}return e;}
+function swBegin(){SW.lock=1;SW.scr=document.querySelector('main');SW.ready=0;if(!SW.scr){SW.on=0;return;}
+  SW.scr.style.transition='none';SW.scr.style.willChange='transform';
+  if(SW.m==='tab'){var i=TABS.indexOf(state.tab);SW.prev=TABS[i-1];SW.next=TABS[i+1];}
+  SW.pk=swEl('peek');SW.pkFor='';}
+function swLabel(nb){if(nb==='back')return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>'+x('Назад','Назад','Back');
+  if(nb==='more')return SV_GRID+tabName('more');return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICON[nb]||'')+'</svg>'+tabName(nb);}
+function swPeek(nb,side,p){var pk=SW.pk;if(!pk)return;if(!nb){pk.style.opacity='0';return;}
+  if(SW.pkFor!==nb){SW.pkFor=nb;pk.innerHTML=swLabel(nb);pk.className='peek '+side;}
+  var rd=p>=1;if(rd!==!!SW.ready){SW.ready=rd;pk.classList.toggle('ready',rd);if(rd)haptic();}
+  var k=Math.min(1,p);pk.style.opacity=String(Math.min(1,k*1.6));pk.style.transform='translateY(-50%) translateX('+((side==='r'?1:-1)*(1-k)*48)+'px) scale('+(0.82+0.18*k+(rd?0.06:0))+')';}
+function swMove(dx){if(!SW.scr)return;SW.dx=dx;var xx=dx;
+  if(SW.m==='back')xx=Math.max(0,dx);else if((dx>0&&!SW.prev)||(dx<0&&!SW.next))xx=dx/4;
+  var p=Math.min(1,Math.abs(xx)/(SW.W*.28));
+  SW.scr.style.transform='translateX('+xx+'px) scale('+(1-0.05*p)+')';SW.scr.style.opacity=String(1-0.35*p);
+  var nb=SW.m==='back'?(dx>0?'back':''):dx<0?SW.next:SW.prev;swPeek(nb,dx<0?'r':'l',Math.abs(xx)/(SW.W*.28));}
+function swClear(sc){sc.style.transition='';sc.style.transform='';sc.style.opacity='';sc.style.willChange='';sc.style.filter='';}
+function swEnd(cancel){if(!SW.on)return;SW.on=0;if(!SW.lock||!SW.scr)return;
+  var dx=SW.dx,sc=SW.scr,pk=SW.pk,v=Math.abs(dx)/Math.max(1,Date.now()-SW.t0),far=Math.abs(dx)>SW.W*.28||(v>.45&&Math.abs(dx)>40);
+  var nb=SW.m==='back'?(dx>0?'back':''):dx<0?SW.next:SW.prev;
+  if(cancel||!far||!nb){sc.style.transition='transform .34s var(--spring),opacity .22s';sc.style.transform='';sc.style.opacity='';
+    if(pk){pk.style.transition='transform .25s,opacity .2s';pk.style.opacity='0';setTimeout(function(){pk.style.transition='';},260);}
+    setTimeout(function(){swClear(sc);},360);return;}
+  if(!SW.ready)haptic();var dir=dx<0?1:-1;
+  sc.style.transition='transform .16s cubic-bezier(.55,0,1,.45),opacity .16s,filter .16s';sc.style.transform='translateX('+(-dir*SW.W*.45)+'px) scale(.92)';sc.style.opacity='0';sc.style.filter='blur(3px)';
+  if(pk){pk.style.transition='transform .22s cubic-bezier(.55,0,1,.45),opacity .22s';pk.style.transform='translateY(-50%) translateX('+(-dir*SW.W*.35)+'px) scale(1.1)';pk.style.opacity='0';setTimeout(function(){pk.style.transition='';},240);}
+  setTimeout(function(){swClear(sc);if(nb==='back'){goBack();var m=document.querySelector('main');if(m&&motionOk())m.animate([{transform:'translateX(-14%)',opacity:0},{transform:'none',opacity:1}],{duration:360,easing:'cubic-bezier(.22,1,.36,1)'});}
+    else{go(nb);commit();var m2=document.querySelector('main');if(m2)m2.scrollTop=0;wzIn(dir);}},150);}
+/* нова вкладка влітає з боку й доводиться пружиною, блоки — легким каскадом, іконка в меню підстрибує */
+function wzIn(dir){var sc=document.querySelector('main');if(!sc||!sc.animate)return;
+  if(!motionOk()){sc.animate([{opacity:0},{opacity:1}],{duration:160});return;}
+  var E='cubic-bezier(.22,1,.36,1)';
+  sc.animate([{transform:'translateX('+dir*22+'%) scale(.97)',opacity:0,filter:'blur(5px)'},{filter:'blur(0)',offset:.5},{transform:'none',opacity:1,filter:'none'}],{duration:440,easing:E});
+  Array.prototype.slice.call(sc.children,0,8).forEach(function(c,i){c.animate([{transform:'translateX('+dir*(26+i*7)+'px)',opacity:0},{transform:'none',opacity:1}],{duration:520,delay:30+i*32,easing:E,fill:'backwards'});});
+  var b=document.querySelector('#nav button[aria-current] svg');if(b)b.animate([{transform:'scale(.6) rotate('+(-dir*12)+'deg)'},{transform:'scale(1.22)',offset:.55},{transform:'none'}],{duration:460,easing:E});}
+function wzDir(a,b){var i=TABS.indexOf(a),j=TABS.indexOf(b);return i<0||j<0||i===j?0:j>i?1:-1;}
+/* один раз підказуємо, що ліворуч від «Сьогодні» є «Розділи» */
+function svHint(){if(state.tab!=='today'||state.sub||document.body.classList.contains('spl-on')||!D||BLOCK)return;
+  try{if(localStorage.getItem('ms_svh'))return;localStorage.setItem('ms_svh','1');}catch(e){return;}
+  setTimeout(function(){if(state.tab!=='today'||state.sub)return;var pk=swEl('peek');pk.className='peek l';pk.innerHTML=swLabel('more');
+    if(pk.animate&&motionOk())pk.animate([{opacity:0,transform:'translateY(-50%) translateX(-40px) scale(.85)'},{opacity:1,transform:'translateY(-50%)',offset:.25},{opacity:1,transform:'translateY(-50%) translateX(8px)',offset:.5},{opacity:1,transform:'translateY(-50%)',offset:.75},{opacity:0,transform:'translateY(-50%) translateX(-40px) scale(.85)'}],{duration:2600,easing:'ease-in-out'});
+    toast(x('Новинка: свайпни вправо — там усі розділи','Новинка: свайпни вправо — там все разделы','New: swipe right to see all sections'));},2200);}
 function go(v){nav(v);state.sheet=null;state.sel=null;setHash(v);}
 function route(){if(PR)prClose();state.sheet=null;state.sel=null;var h=(location.hash||'').replace('#','');
   if(h.indexOf('room=')===0){var rk=decodeURIComponent(h.slice(5));if(state.sub!=='room'||state.roomKey!==rk)openRoom(rk);return;}
@@ -4263,7 +4364,7 @@ var actions={
     if(state.confirm!=='send'){state.confirm='send';render();return;}state.confirm=null;run('broadcast',{text:t}).then(function(ok){if(ok){state.bcText='';render();}});},
   bq:function(v){state.q=v;commit();},
   retryBible:function(){delete bibleState[state.lang];delete bibleState['ot-'+state.lang];render();},
-  go:function(v){go(v);commit();},
+  go:function(v){var d=state.sub?0:wzDir(state.tab,v);go(v);commit();if(d)wzIn(d);},
   lang:function(v){state.lang=v;langData();if(v==='en'&&!window.EN){loadEn(function(){langData();if(DEMO&&!GUEST){D=demoD();applyD();}commit();});return;}if(DEMO&&!GUEST){D=demoD();applyD();}commit();},
   seg:function(v){var t=state.sub||state.tab;state.seg[t]=v;state.sel=null;commit();},
   day:function(v){state.day=v;commit();},
