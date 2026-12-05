@@ -4350,7 +4350,7 @@ var actions={
         var after=function(){try{if(tg.requestWriteAccess)tg.requestWriteAccess(function(){});}catch(e){}regPoll(10);};
         if(signedC)post('contact',{contact:signedC,name:nm}).then(after,function(){regPoll(10);});else regPoll(10);});}
       else actions.regOpen();},function(e){REG.err=errText(e);render();});},
-  regOpen:function(){var u='https://t.me/'+CONFIG.BOT_USERNAME+'?start=app';if(tg&&tg.openTelegramLink){tg.openTelegramLink(u);try{tg.close();}catch(e){}}else window.open(u,'_blank');},
+  regOpen:function(){var u='https://t.me/'+CONFIG.BOT_USERNAME+'?start=app';if(LIVE&&tg.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank');},
   reload:function(){BLOCK='loading';render();boot();},
   presence:function(v){var p=v.split('|'),list=(D.leader&&D.leader[p[0]])||[],person=null;list.forEach(function(q){if(q.id===p[1])person=q;});if(!person)return;var on=!person.present;
     optimistic(function(){person.present=on;},'presence',{key:p[0],userId:p[1],on:on});},
