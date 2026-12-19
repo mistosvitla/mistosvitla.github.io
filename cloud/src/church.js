@@ -90,7 +90,7 @@ function doGet(e) {
   var key = e && e.parameter && e.parameter.ics;
   if (key) return icsOut(String(key), String(e.parameter.l || 'uk'));
   if (e && e.parameter && e.parameter.pub) return out(publicOut());
-  return out({ ok: true, app: 'misto-svitla', release: 'welcome-1' });
+  return out({ ok: true, app: 'misto-svitla', release: 'visits-2' });
 }
 
 /* Публічні дані для сторінки гостей: розклад і контакти. Без людей і без особистого. */
@@ -330,10 +330,18 @@ function handleApi(body) {
   if (action === 'contact') return contactFromApp(tgUser, u, body);
   if (!u || u.status !== 'ok') return { error: 'NOT_REGISTERED' };
   if (action === 'room') { u.role = roleOf(u); return roomView(u, String(body.key || '')); }
-  if (action === 'ping') return { online: onlineMark(id) };
+  // Окремо рахуємо відкриття та повернення. Фонові запити не додають заходів.
+  if (action === 'load' || (action === 'ping' && body.entry === true)) {
+    try { recordVisit(id, body.entry === true); } catch (e) { log('visits', e); }
+  }
+  if (action === 'ping') {
+    var response = { online: onlineMark(id) };
+    if (body.entry === true && roleOf(u) === 'admin') response.visits = visitStats();
+    return response;
+  }
   var fn = ACTIONS[action];
   if (!fn) throw new Error('Невідома дія');
-  if (action === 'load') { try { recordVisit(id); } catch (e) { log('visits', e); } u.role = roleOf(u); var d = buildD(u); d.online = onlineMark(id); return d; }
+  if (action === 'load') { u.role = roleOf(u); var d = buildD(u); d.online = onlineMark(id); return d; }
   var lock = LockService.getScriptLock();
   lock.waitLock(25000);
   try {
@@ -482,8 +490,16 @@ function trimVisits(day) {
   if (keep.length !== days.length) p.setProperty('visitDays', JSON.stringify(keep));
   return keep;
 }
-function recordVisit(id) {
+function recordVisit(id, entry) {
   var p = PropertiesService.getScriptProperties(), day = visitDay(0), key = 'visits:' + day;
+  if (entry) {
+    var counts = parseJ(p.getProperty('entryCounts'), { start: day, total: 0, days: {} });
+    counts.total++;
+    counts.days[day] = (counts.days[day] || 0) + 1;
+    var cutoff = visitDay(6, day);
+    Object.keys(counts.days).forEach(function (d) { if (d < cutoff) delete counts.days[d]; });
+    p.setProperty('entryCounts', JSON.stringify(counts));
+  }
   var list = parseJ(p.getProperty(key), []);
   if (list.indexOf(String(id)) >= 0) return;
   if (!list.length) {
@@ -502,7 +518,10 @@ function visitStats() {
     ids.forEach(function (id) { (i < 7 ? week : prev)[id] = true; });
   }
   var start = p.getProperty('visitStart');
-  return { start: start, today: today, week: Object.keys(week).length,
+  var counts = parseJ(p.getProperty('entryCounts'), { start: '', total: 0, days: {} });
+  var sum = 0;
+  for (var j = 0; j < 7; j++) sum += counts.days[visitDay(j, base)] || 0;
+  return { entries: { start: counts.start, today: counts.days[base] || 0, week: sum, total: counts.total }, start: start, today: today, week: Object.keys(week).length,
     returning: start && start <= visitDay(13, base) ? Object.keys(week).filter(function (id) { return prev[id]; }).length : null };
 }
 
@@ -1407,9 +1426,11 @@ function weekDigestJob(now) {
   var pend = rows('Tests').filter(function (t2) { return t2.status === 'pending'; }).length + rows('Ads').filter(function (a) { return a.status === 'pending'; }).length;
   var reqs = rows('Requests').filter(function (r) { return r.status === 'new'; }).length;
   var g = Object.keys(going).map(function (k) { return '• ' + k + ': ' + going[k]; }).join('\n');
+  var visits = visitStats();
   var text = '📊 Тиждень у застосунку\n\n' +
     '👋 Нових учасників: ' + fresh.length + (fresh.length ? ' (' + fresh.slice(0, 8).map(function (x) { return first(x.name); }).join(', ') + (fresh.length > 8 ? '…' : '') + ')' : '') + '\n' +
     (fresh.length ? '🧭 Звідки: ' + srcCount(fresh) + '\n' : '') +
+    '📲 За 7 днів: ' + visits.entries.week + ' заходів з повторами, унікальних відвідувачів: ' + visits.week + '\n' +
     '👥 Усього учасників: ' + users.length + '\n' +
     '🙏 Молитов: ' + (prayers + quietLit(now.getTime())) + ', нових потреб: ' + needs + (answered ? ', свідчень про відповідь: ' + answered : '') + '\n' +
     (g ? '\n✋ Відмітили «Я буду»:\n' + g + '\n' : '') +

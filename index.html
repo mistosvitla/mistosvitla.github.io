@@ -1515,6 +1515,7 @@ body.spl-on .peek{display:none}
 .meet-step[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent)}
 .meet-b:active,.meet-step:active{opacity:.78}
 .meet-stats{grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;font-size:13px;overflow-wrap:anywhere}
+.entry-stats{background:var(--paper);padding:14px 4px;border-radius:16px}
 .meet-stats b{display:block;font:800 26px var(--font-display)}
 .meet-grid .meet-b{padding:10px 6px;font-size:14px}
 .sheet .note,.sheet .sub,.sheet h2,.sheet form{flex-shrink:0}
@@ -1866,7 +1867,7 @@ function demoD(){if(!DS)demoInit();var lang=state.lang,tx=function(t){return t&&
       requests:DS.requests.slice().sort(function(a,b){return (a.status==='new'?0:1)-(b.status==='new'?0:1)||b.created-a.created;}),
       users:[{id:'me',name:meName+' ('+x('демо','демо')+')',phone:DS.me.phone,username:'',role:DS.me.role,created:Date.now(),skills:Object.keys(state.skills||{}),serve:Object.keys(state.serve||{})}]
         .concat(DS.users.map(function(u){return {id:u.id,name:lang==='ru'?u.name_ru:u.name,phone:u.phone,username:u.username,role:u.role,created:u.created,skills:u.skills,serve:u.serve,src:u.src||''};})),
-      stats:{visits:{today:7,week:10,returning:6,start:'DEMO'},waiting:needs.filter(function(n){return !n.n&&!n.answered;}).length,welcome:DS.requests.filter(function(r){return r.kind==='hello'&&r.status==='new';}).length,users:DS.users.length+1,week:lit,newRequests:DS.requests.filter(function(r){return r.status==='new';}).length}}};}
+      stats:{visits:{today:7,week:10,returning:6,start:'DEMO',entries:{today:23,week:96,total:281,start:'DEMO'}},waiting:needs.filter(function(n){return !n.n&&!n.answered;}).length,welcome:DS.requests.filter(function(r){return r.kind==='hello'&&r.status==='new';}).length,users:DS.users.length+1,week:lit,newRequests:DS.requests.filter(function(r){return r.status==='new';}).length}}};}
 function demoErr(m){throw new Error(m);}
 function demoSermons(){var sun=nextSundayIso(),prev=iso(addDays(fromIso(sun),-7));
   return [{id:'sm2',date:sun,time:'11:00',title:{uk:'Що з нами буде?',ru:'Что с нами будет?'},speaker:'',verse:'Ісаї 43:19',ask:'Ким ми стаємо, поки чекаємо, що все зміниться?\nЧи зможемо ми ще мріяти, любити, чути Бога й відгукуватися на Його поклик?',text:'',status:'announce'},
@@ -1957,7 +1958,23 @@ function openDeepLink(){var spm=String((tg&&tg.initDataUnsafe&&tg.initDataUnsafe
   var hr=(location.hash||'').replace('#','');if(hr.indexOf('room=')===0){openRoom(decodeURIComponent(hr.slice(5)));return;}var m=String(location.search).match(/[?&]v=(\d+):(\d+):(\d+)/);if(m){openBible([+m[1],+m[2],+m[3]]);render();}}
 var lastLoad=0,deepDone=false;
 /* Refresh shared data when the person comes back to the app (Telegram keeps it alive in the background). */
-document.addEventListener('visibilitychange',function(){if(!LIVE||document.hidden||BLOCK||busy||state.sheet||document.querySelector('textarea:focus,input:focus')||Date.now()-lastLoad<30000)return;lastLoad=Date.now();post('load').then(function(nd){D=nd;applyD();cacheD();render();}).catch(function(){});});
+var wasAway=false;
+document.addEventListener('visibilitychange',function(){
+  if(!LIVE)return;
+  if(document.hidden){wasAway=!!D&&!BLOCK;return;}
+  if(!wasAway||BLOCK||!D)return;
+  wasAway=false;
+  if(busy||state.sheet||document.querySelector('textarea:focus,input:focus')||Date.now()-lastLoad<30000){
+    post('ping',{entry:true}).then(function(res){
+      if(!res.visits||!D||!D.admin)return;
+      D.admin.stats.visits=res.visits;
+      if(state.sub==='admin'&&state.aseg==='visits'&&!state.sheet&&!busy)render();
+    }).catch(function(){});
+    return;
+  }
+  lastLoad=Date.now();
+  post('load',{entry:true}).then(function(nd){D=nd;applyD();cacheD();if(!state.sheet&&!busy)render();}).catch(function(){});
+});
 /* ---------- guest page: what people see outside Telegram (Instagram bio, Google, a QR on a flyer) ---------- */
 var GUEST=false;
 function guestSrc(){var m=String(location.search).match(/[?&]src=([a-z0-9]{1,20})(?:&|$)/);return m?m[1]:'site';}
@@ -2044,7 +2061,7 @@ function boot(){
   if(LIVE){try{tg.ready();tg.expand();if(tg.BackButton)tg.BackButton.onClick(goBack);if(tg.disableVerticalSwipes)tg.disableVerticalSwipes();tgTheme();state.visits=(state.visits||0)+1;save();checkHome();if(tg.onEvent)tg.onEvent('homeScreenAdded',function(){homeAdded=true;render();});if(tg.onEvent)tg.onEvent('themeChanged',function(){tgTheme();render();});}catch(e){}
     syncReady=false;
     if(D){BLOCK=null;}else BLOCK='loading';render();
-    lastLoad=Date.now();post('load').then(function(nd){D=nd;applyD();cacheD();
+    lastLoad=Date.now();post('load',{entry:true}).then(function(nd){D=nd;applyD();cacheD();
         if(D.personal&&Object.keys(D.personal).length){PERSONAL.forEach(function(k){if(D.personal[k]!==undefined&&D.personal[k]!==null)state[k]=D.personal[k];});}
         state.hello=!!D.welcome;syncReady=true;lastSync=JSON.stringify(personalObj());save();BLOCK=null;render();openDeepLink();})
       .catch(function(e){BLOCK_MSG=e&&e.message||'';if(BLOCK_MSG==='NOT_REGISTERED')BLOCK='register';else if(!D)BLOCK='error';else{BLOCK=null;toast(x('Немає зв’язку, показую збережене','Нет связи, показываю сохранённое'));}render();});
@@ -2562,9 +2579,13 @@ function stepSheet(){
 }
 function visitPanel(S){
   var a=S.visits;if(!a)return '';
-  return '<section class="meet"><h2>'+x('Спільнота','Сообщество','Community')+'</h2><div class="meet-stats">'+
+  var e=a.entries;
+  var entries=!e?'':'<h2>'+x('Усі заходи','Все заходы','All visits')+'</h2><div class="meet-stats entry-stats">'+
+    [[e.today,x('Сьогодні','Сегодня','Today')],[e.week,x('За 7 днів','За 7 дней','7 days')],[e.total,x('Усього','Всего','Total')]].map(function(c){return '<div><b>'+c[0]+'</b>'+c[1]+'</div>';}).join('')+'</div>'+
+    '<p class="note">'+x('Враховано повторні відкриття й повернення після згортання.','Учтены повторные открытия и возвраты после сворачивания.','Includes repeat opens and returns from the background.')+(e.start?' '+x('Відлік з ','Считаем с ','Since ')+esc(e.start)+'.':'')+'</p>';
+  return '<section class="meet">'+entries+'<h2>'+x('Унікальні відвідувачі','Уникальные посетители','Unique visitors')+'</h2><div class="meet-stats">'+
     [[a.today,x('Сьогодні','Сегодня','Today')],[a.week,x('За 7 днів','За 7 дней','7 days')],[a.returning==null?'—':a.returning,x('Повернулися','Вернулись','Returned')]].map(function(c){return '<div><b>'+c[0]+'</b>'+c[1]+'</div>';}).join('')+'</div><p class="note">'+
-    x('Унікальні відвідувачі з ','Уникальные посетители с ','Unique visitors since ')+esc(a.start||'')+'. '+
+    x('Відлік з ','Считаем с ','Since ')+esc(a.start||'')+'. '+
     x('Повернулися — заходили в обидва останні 7-денні періоди. Показник з’явиться на 14-й день.','Вернулись — заходили в оба последних 7-дневных периода. Показатель появится на 14-й день.','Returned means active in both 7-day periods. Available on day 14.')+'</p>'+
     meetBtn('aseg','req',x('Знайомства в очікуванні','Знакомства в ожидании','Pending introductions')+' · '+S.welcome)+
     meetBtn('careGo','needs',x('Без позначки про молитву','Без отметки о молитве','No prayers marked')+' · '+S.waiting)+'</section>';
@@ -3822,7 +3843,7 @@ function regView(){var w=REG.step==='wait',d=REG.step==='denied',nm=REG.name||((
       '<p class="reg-note">'+x('Номер бачать лише служителі церкви, щоб привітати тебе й зв’язатися, якщо знадобиться. Жодного спаму.','Номер видят только служители церкви, чтобы поприветствовать тебя и связаться, если понадобится. Никакого спама.','Only church ministers see your number, to welcome you and reach you if needed. No spam.')+'</p>')+
     '</div></div>';}
 function regPoll(n){if(n<=0){REG.step='name';REG.err=x('Номер ще не дійшов. Натисни ще раз або «Я вже поділився».','Номер ещё не пришёл. Нажми ещё раз или «Я уже поделился».','The number has not arrived yet. Tap again or «I have shared it».');render();return;}
-  setTimeout(function(){post('load').then(function(nd){D=nd;applyD();cacheD();syncReady=true;BLOCK=null;REG.step='name';render();toast(x('Вітаємо вдома, ','Добро пожаловать домой, ','Welcome home, ')+(D.me&&D.me.name||'').split(' ')[0]+'!');openDeepLink();},function(){regPoll(n-1);});},1500);}
+  setTimeout(function(){lastLoad=Date.now();post('load',{entry:true}).then(function(nd){D=nd;applyD();cacheD();syncReady=true;BLOCK=null;REG.step='name';render();toast(x('Вітаємо вдома, ','Добро пожаловать домой, ','Welcome home, ')+(D.me&&D.me.name||'').split(' ')[0]+'!');openDeepLink();},function(){regPoll(n-1);});},1500);}
 function blockView(){var b=BLOCK,inner='';if(b==='register')return regView();if(b==='guest')return guestView();
   if(b==='telegram')inner='<p class="big">'+x('Відкрий у Telegram','Открой в Telegram')+'</p><p class="when">'+x('Застосунок церкви працює всередині Telegram.','Приложение церкви работает внутри Telegram.')+'</p>'+
     '<div class="row">'+(CONFIG.BOT_USERNAME?'<a class="btn light" href="https://t.me/'+esc(CONFIG.BOT_USERNAME)+'">'+x('Відкрити бота','Открыть бота')+'</a>':'')+'<a class="btn ghost-l" href="?demo=1">'+x('Подивитися демо','Посмотреть демо')+'</a></div>';
