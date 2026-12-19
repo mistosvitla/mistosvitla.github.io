@@ -1520,6 +1520,56 @@ body.spl-on .peek{display:none}
 .meet-grid .meet-b{padding:10px 6px;font-size:14px}
 .sheet .note,.sheet .sub,.sheet h2,.sheet form{flex-shrink:0}
 
+.pf-card,.learn-item{background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden;overflow-wrap:anywhere}
+.pf-cover{height:108px;background:radial-gradient(ellipse at 69% 84%,#ffdfaa,transparent 46%),linear-gradient(157deg,#28235a 5%,#6662ae 43%,#ed9b94 85%);position:relative}
+.pf-cover svg{position:absolute;bottom:0;right:0;width:100%;height:100%}
+.pf-upload{display:block;text-align:center;border-radius:14px;padding:12px;background:var(--paper);font-weight:600;cursor:pointer;position:relative}
+.pf-upload input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.pf-upload:focus-within{outline:2px solid var(--accent)}
+.pf-mood .pf-private{margin:9px 0 0;font-weight:400;font-size:13px}
+.pf-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#10143265,transparent)}
+.pf-cover strong{position:absolute;left:20px;top:19px;color:white;z-index:1;font:700 14px var(--font-body);text-shadow:0 1px 6px #0009}
+.pf-content,.learn-body{padding:16px;display:grid;gap:12px;min-width:0}
+.pf-head{display:flex;align-items:end;justify-content:space-between;margin-top:-64px;position:relative}
+.pf-ava{display:grid;place-items:center;border-radius:50%;border:4px solid var(--surface);width:94px;height:94px;background:linear-gradient(135deg,#e9e4ff,#a9caff);color:#29245b;position:relative;font:800 32px var(--font-display);padding:0}
+.pf-ava>img,.me img,.pf-pick img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;min-height:0;min-width:0}
+.pf-ava img,.me img{position:absolute;inset:0}
+.me{position:relative;padding:0}
+.pf-ava i{position:absolute;bottom:-2px;right:0;width:29px;height:29px;display:grid;place-items:center;border:3px solid var(--surface);border-radius:50%;background:var(--ink);color:var(--surface);font:500 20px/1 var(--font-body)}
+.pf-card h1{font-size:26px;line-height:1.08;margin:0 0 5px}
+.pf-edit{border:0;border-radius:30px;padding:10px 15px;background:var(--paper);color:var(--ink);font:600 14px var(--font-body);cursor:pointer}
+.pf-mood{border-top:1px solid var(--line);padding-top:14px}
+.pf-mood p{font-size:14px;font-weight:600;line-height:1.35;margin:0 0 10px}
+.pf-strip,.pf-pick{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.pf-strip button,.pf-pick span{background:var(--paper);min-height:44px;border:0;border-radius:16px;display:grid;place-items:center;padding:0;font-size:23px;cursor:pointer;color:var(--ink)}
+.pf-strip [aria-pressed=true],.pf-pick input:checked+span{background:color-mix(in srgb,var(--accent) 16%,var(--surface));box-shadow:inset 0 0 0 2px var(--accent)}
+.pf-pick{grid-template-columns:repeat(4,1fr)}
+.pf-pick span{height:58px;position:relative}
+.pf-pick img{height:50px;width:50px}
+.pf-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pf-pick input:focus-visible+span{outline:2px solid var(--ink)}
+.learn-banner{position:relative;isolation:isolate;display:grid;gap:8px;background:radial-gradient(ellipse at 80% 38%,#574bcc,transparent 67%),linear-gradient(140deg,#191743,#302275 68%,#603c94);color:white;padding:20px;overflow:hidden;border-radius:21px;text-align:left;width:100%;border:0;font-family:var(--font-body);cursor:pointer}
+.learn-banner svg{position:absolute;right:-15px;top:50%;transform:translateY(-50%);width:44%;max-width:180px;z-index:-1}
+.learn-banner strong{font:800 clamp(23px,6.5vw,31px)/1.08 var(--font-display);letter-spacing:-.025em;max-width:72%;overflow-wrap:anywhere}
+.learn-banner small,.learn-kicker{font:600 13px/1.3 var(--font-body);color:#e3dfff;max-width:76%}
+.learn-banner em{justify-self:start;background:#fdfaff;color:#2a214b;padding:10px 15px;font:600 14px/1.25 var(--font-body);border-radius:14px;margin-top:7px;max-width:76%}
+.learn-lesson{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.learn-lesson>i{flex:none;font:700 15px/34px var(--font-display);background:var(--paper);width:34px;height:34px;text-align:center;border-radius:50%}
+.learn-lesson strong,.learn-lesson small{display:block;margin-bottom:5px}
+.learn-lesson small{font-size:14px;color:var(--muted)}
+.learn-box{border-radius:18px;background:var(--paper);padding:14px;overflow-wrap:anywhere;line-height:1.45}
+.learn-group{flex:none;min-width:0;overflow-wrap:anywhere}
+.learn-fields{display:grid;gap:12px;min-width:0;border:1px solid var(--line);border-radius:18px;padding:14px}
+.learn-fields input,.learn-fields label{max-width:100%;min-width:0}
+.learn-fields .grid2{grid-template-columns: minmax(0,1.3fr) minmax(0,1fr)}
+.learn-fields input[type=date],.learn-fields input[type=time]{padding:6px;font-size:14px}
+.sheet .learn-btn,.learn-btn{min-height:48px;height:auto;white-space:normal;padding:12px 14px;text-align:center;flex-shrink:0}
+.learn-body .row{flex-wrap:wrap}
+.learn-box .opt{display:flex;gap:9px}
+.learn-box .opt input{flex:none}
+.learn-group .learn-banner{cursor:default}
+@media(max-width:355px){.learn-fields .grid2{grid-template-columns:1fr}.learn-banner{padding:16px}.pf-strip{gap:4px}.pf-pick img{width:42px;height:42px}}
+
 </style>
 </head>
 <body>
@@ -1855,7 +1905,7 @@ function demoD(){if(!DS)demoInit();var lang=state.lang,tx=function(t){return t&&
   var pendT=DS.tests.filter(function(t){return t.status==='pending';}),pendA=DS.ads.filter(function(a){return a.status==='pending';});
   if(!DS.verses){DS.verses={};Object.keys(SEED_VERSES).forEach(function(k){DS.verses[k]=SEED_VERSES[k].map(function(v,i){return Object.assign({id:'sv'+k+'_'+i},v);});});demoSave();}
   if(!DS.sermons){DS.sermons=demoSermons();demoSave();}
-  return {welcome:DS.requests.find(function(r){return r.kind==='hello'&&r.status==='new'&&r.who===meName;})||null,bingo:demoMission(),sermons:clone(DS.sermons),way:demoWay(),verses:clone(DS.verses),rooms:demoRoomsList(),me:{id:'me',name:DS.me.name,role:DS.me.role,phone:DS.me.phone},settings:Object.assign({},DS.settings),events:clone(DS.events),att:att,needs:needs,lit:lit,
+  return {study:DS.study||{},courses:studyDemo('load',{},meName),welcome:DS.requests.find(function(r){return r.kind==='hello'&&r.status==='new'&&r.who===meName;})||null,bingo:demoMission(),sermons:clone(DS.sermons),way:demoWay(),verses:clone(DS.verses),rooms:demoRoomsList(),me:{id:'me',name:DS.me.name,role:DS.me.role,phone:DS.me.phone},settings:Object.assign({},DS.settings),events:clone(DS.events),att:att,needs:needs,lit:lit,
     tests:DS.tests.filter(function(t){return t.status==='approved';}).map(function(t){return {id:t.id,text:tx(t.text),who:t.sign==='anon'?'':(t.mine?(DS.me.name||''):tx(t.who)),created:t.created,sample:!!t.sample};}),
     myTests:DS.tests.filter(function(t){return t.mine;}).map(function(t){return {id:t.id,text:tx(t.text),sign:t.sign,status:t.status};}),
     ads:DS.ads.filter(function(a){return a.status==='active'&&!a.mine;}).map(function(a){return {id:a.id,type:a.type,text:tx(a.text),area:a.area,who:tx(a.who),username:'',uid:'',sample:!!a.sample,created:a.created};}),
@@ -1907,6 +1957,7 @@ function demoApi(a,d){if(!DS)demoInit();if(a==='roleInvite')return {role:d.role,
   if(a==='request')DS.requests.unshift({id:'r'+now,kind:d.kind,topic:d.topic||'',contact:d.contact||'',status:'new',created:now,who:me,phone:DS.me.phone,username:''});
   if(a==='requestCancel')DS.requests=DS.requests.filter(function(r){return !(r.who===me&&r.kind===d.kind&&r.status==='new'&&(!d.topic||r.topic===d.topic));});
   if(a==='presence'){var pk=d.key+'|'+d.userId;if(d.on)DS.present[pk]=1;else delete DS.present[pk];}
+  if(a==='studySave'||a==='courseSave'||a==='courseJoin')studyDemo(a,d,me);
   if(a==='profile'){if(!String(d.name||'').trim())demoErr(x('Заповніть поле «Ім’я»','Заполните поле «Имя»'));DS.me.name=String(d.name).trim().slice(0,60);}
   if(a==='eventSave'){var e=d.event||{};
     if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time||''))demoErr(x('Вкажіть час у форматі 18:00','Укажите время в формате 18:00'));
@@ -1953,7 +2004,10 @@ function parseDates(str){var out=[],bad=false,now=new Date();String(str).split(/
     var dt=new Date(y,mo-1,d);if(dt.getMonth()!==mo-1||dt.getDate()!==d){bad=true;return;}var k=iso(dt);if(out.indexOf(k)<0)out.push(k);});
   return bad?null:out.sort();}
 function goBack(){if(PR){prClose();return;}if(state.sheet){state.sheet=null;render();return;}if(state.sub==='room'){leaveRoom();return;}if(state.sub){var to=state.sub==='admin'||state.sub==='leader'||state.sub==='cabinet'?'more':'more';go(to);commit();}}
-function openDeepLink(){var spm=String((tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||'').match(/^ev_([A-Za-z0-9]+)_(\d{4})(\d{2})(\d{2})$/);
+function openDeepLink(){
+  var courseParam=String((tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||'').match(/^course_([a-zA-Z0-9]+)$/);
+  if(!BLOCK&&!deepDone&&courseParam&&courseBy(courseParam[1])){deepDone=true;nav('cabinet');studyScreen('course',courseParam[1]);return;}
+  var spm=String((tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||'').match(/^ev_([A-Za-z0-9]+)_(\d{4})(\d{2})(\d{2})$/);
   if(spm&&!deepDone){deepDone=true;var ek=spm[1]+'@'+spm[2]+'-'+spm[3]+'-'+spm[4];if(byId(spm[1])&&occDate(ek.split('@')[1],byId(spm[1]).time).getTime()>Date.now()-4*36e5){state.tab='today';state.sub=null;state.sheet='meet';state.sheetData=ek;render();return;}}
   var hr=(location.hash||'').replace('#','');if(hr.indexOf('room=')===0){openRoom(decodeURIComponent(hr.slice(5)));return;}var m=String(location.search).match(/[?&]v=(\d+):(\d+):(\d+)/);if(m){openBible([+m[1],+m[2],+m[3]]);render();}}
 var lastLoad=0,deepDone=false;
@@ -2603,7 +2657,8 @@ function vToday(){var now=new Date(),t0=day0(now),sel=state.day?fromIso(state.da
       (it.who||it.where?'<p class="when">'+(it.who?L(it.who):L(it.where))+'</p>':'')+'<div class="row">'+goingBtn(key)+'<button class="btn tint small" data-act="meet" data-v="'+key+'">'+x('Хто буде','Кто будет')+'</button></div>';}
   var items=dayItems(sel),v=verseOfDay(now),cn=weekCard(),open=cardOpen();
   var soon=SPECIALS.filter(function(s){return occDate(s.dates[s.dates.length-1],s.time)>now;});
-  return hero2(now,nx)+meetCard()+homeDay()+
+  var course=(D.courses||[]).find(function(c){return c.mine&&cNext(c);})||(D.courses||[]).find(function(c){return c.id==='ai'&&c.open&&!c.mine;});
+  return hero2(now,nx)+meetCard()+homeDay()+(course?cBanner(course,false):'')+
    '<section class="stack"><div class="between"><h2>'+x('Цей тиждень','Эта неделя')+'</h2><button class="link" data-act="go" data-v="events">'+x('Увесь місяць','Весь месяц')+'</button></div>'+
      '<div class="week">'+week+'</div><ul class="mts">'+items.map(function(q){return mtRow(q,sel);}).join('')+'</ul></section>'+
    (soon.length?'<section class="stack"><h2>'+x('Не пропусти','Не пропусти')+'</h2><ul class="list">'+soon.map(specialRow).join('')+'</ul></section>':'')+
@@ -3359,8 +3414,7 @@ function jesusArt(){var rays='',dust='';for(var i=0;i<12;i++)rays+='<path d="M50
 function vPlay(){var cn=weekCard(),open=cardOpen(),cd=CARDS[cn-1],dn=0;try{dn=dvCount();}catch(e){}
   var hv='<button class="pj pj-heaven" data-act="go" data-v="heaven"><img src="cards/'+pad2(cn)+'.jpg" alt=""><span class="pj-in"><small>'+x('Домашні групи','Домашние группы')+'</small><strong>HeavenOS</strong><span>'+x('Одна картка на тиждень і живі зустрічі групи, також онлайн.','Одна карточка на неделю и живые встречи группы, также онлайн.')+'</span><em>'+(open?x('Картка тижня: ','Карточка недели: ')+esc(cd[0].charAt(0)+cd[0].slice(1).toLowerCase()):x('Картка тижня чекає','Карточка недели ждёт'))+'</em></span></button>';
   var dv='<button class="pj pj-devs" data-act="go" data-v="devs"><span class="pj-mark pj-jesus" aria-hidden="true">'+jesusArt()+'</span><span class="pj-in"><small>'+x('Система розвитку свідомості','Система развития сознания')+'</small><strong>Mind <b>DEVS</b></strong><span>'+x('Слова Ісуса стають ділом. Рівні відкриваються по черзі, і кожен змінює погляд на життя.','Слова Иисуса становятся делом. Уровни открываются по очереди, и каждый меняет взгляд на жизнь.','The words of Jesus become deeds. Levels open one by one, and each changes how you see life.')+'</span><em>'+dvLevelLabel()+(wayData().devs.count?' · '+x('у дорозі ','в пути ','on the way ')+wayData().devs.count:'')+'</em></span></button>';
-  var soon='<div class="pj pj-soon"><span class="pj-in"><small>'+x('Незабаром','Скоро')+'</small><strong>'+x('Нові ігри','Новые игры')+'</strong><span>'+x('Тут з’являтимуться ігри та інтерактивні вивчення Біблії для себе, для групи й для всієї церкви.','Здесь будут появляться игры и интерактивные изучения Библии для себя, для группы и для всей церкви.')+'</span></span></div>';
-  return '<h1>'+x('Зростання','Рост','Grow')+'</h1><p class="sub">'+x('Домашні групи, ігри та живе вивчення Біблії. Кожен проєкт окремий, обирай свій.','Домашние группы, игры и живое изучение Библии. Каждый проект отдельный, выбирай свой.','Home groups, games and living Bible study. Each project is separate — pick yours.')+'</p>'+(liveRooms().length?heavenLive():'')+'<div class="pjs">'+msTile()+hv+dv+soon+'</div>';}
+  return '<h1>'+x('Зростання','Рост','Grow')+'</h1><p class="sub">'+x('Домашні групи, ігри та живе вивчення Біблії. Кожен проєкт окремий, обирай свій.','Домашние группы, игры и живое изучение Библии. Каждый проект отдельный, выбирай свой.','Home groups, games and living Bible study. Each project is separate — pick yours.')+'</p>'+(liveRooms().length?heavenLive():'')+cShelf()+'<div class="pjs">'+msTile()+hv+dv+'</div>';}
 function msTile(){var M=msNow(),S=msData(),n=bgCount(S.on);return '<button class="pj pj-ms" data-act="go" data-v="mission"><span class="pj-mark" aria-hidden="true">'+bgFlameMini()+'</span><span class="pj-in"><small>'+x('Церква в дії · вся церква','Церковь в действии · вся церковь','Church in action · the whole church')+'</small><strong>'+esc(rL(M.t))+'</strong><span>'+x('Бінго добрих справ: картка на тиждень із простих справ. Три в ряд — бінго.','Бинго добрых дел: карточка на неделю из простых дел. Три в ряд — бинго.','Good deeds bingo: a weekly card of simple deeds. Three in a row is a bingo.')+'</span><em>'+(n?x('Зроблено ','Сделано ','Done ')+n+x(' із 8',' из 8',' of 8'):x('Відкрити картку','Открыть карточку','Open the card'))+(S.deeds?' · '+x('у церкві ','в церкви ','church: ')+S.deeds:'')+'</em></span></button>';}
 function vHeaven(){var head=back()+'<h1>HeavenOS</h1>';
   var cn=weekCard(),gc=myGroupCard(),open=cardOpen(),cd=CARDS[cn-1],dn=!!state.done[cn];
@@ -3539,6 +3593,153 @@ function mpPaint(){var el=document.querySelector('.mp');if(!el)return;var t=docu
 function langSwitch(){return '<div class="lang" role="group" aria-label="'+x('Мова','Язык','Language')+'"><button data-act="lang" data-v="uk" aria-pressed="'+(state.lang==='uk')+'">UA</button><button data-act="lang" data-v="ru" aria-pressed="'+(state.lang==='ru')+'">RU</button><button data-act="lang" data-v="en" aria-pressed="'+(state.lang==='en')+'">EN</button></div>';}
 /* Мій кабінет: you first (initial, name, role), then your places, your things, settings as one quiet list */
 function cabList(rows){return '<div class="hub-list">'+rows.map(function(q){return '<button class="hub-row" data-act="'+q[0]+'" data-v="'+q[1]+'"><span class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true">'+(HUB_IC[q[3]]||'')+'</svg></span><strong>'+q[2]+'</strong>'+(q[4]?'<span class="badge">'+q[4]+'</span>':'')+CHEV+'</button>';}).join('')+'</div>';}
+/* Особистий простір та навчання */
+var BENYA_FACES=['happy','wink','wow','joy','cosmos','xmas'];
+var LEV={new:['Починаю з нуля','Начинаю с нуля','Just starting'],some:['Вже пробую','Уже пробую','Tried a few times'],often:['Користуюся регулярно','Пользуюсь регулярно','Regular user']};
+var GOAL={life:['Щоденні справи','Повседневные дела','Daily tasks'],work:['Робота й навчання','Работа и учёба','Work and study'],church:['Служіння в церкві','Служение в церкви','Church ministry'],creative:['Творчість','Творчество','Creative projects']};
+var faceKey='ms-face:'+accountKey, moodKey='ms-mood:'+accountKey;
+function pfRead(key){try{return localStorage.getItem(key)||'';}catch(e){return '';}}
+function pfStore(key,v){try{if(v)localStorage.setItem(key,v);else localStorage.removeItem(key);return true;}catch(e){return false;}}
+function pfImage(a){
+  if(a==='photo'){var photo=pfRead(faceKey);if(/^data:image\/jpeg;base64,/.test(photo))return '<img alt="" src="'+esc(photo)+'">';}
+  return BENYA_FACES.indexOf(a)>=0?'<img alt="" src="img/benya/'+a+'.webp">':esc(initial());
+}
+function pfReady(){var p=D.study||{};return !!(D.me.name&&D.me.name.trim().length>1&&p.level&&p.goal);}
+function pfHero(me,rl){
+  var p=D.study||{},m=pfRead(moodKey).split('|'),i=m[0]===iso(new Date())?+m[1]:-1;
+  if(m[0]&&m[0]!==iso(new Date()))pfStore(moodKey,'');
+  var moods=[['😔',x('Нелегко','Нелегко','Struggling')],['😴',x('Втома','Усталость','Tired')],['😌',x('Спокій','Спокойствие','Calm')],['😊',x('Радість','Радость','Happy')],['🤩',x('Натхнення','Вдохновение','Inspired')]];
+  return '<section class="pf-card"><div class="pf-cover"><svg viewBox="0 0 360 108" preserveAspectRatio="none" aria-hidden="true"><g fill="#fffbdc"><circle cx="247" cy="72" r="21"/><circle cx="189" cy="31" r="1.4"/><circle cx="312" cy="15" r="1"/><circle cx="148" cy="48" r="1"/><path d="m223 12 2 6 5 2-5 2-2 6-2-6-5-2 5-2zM281 29l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/></g><path fill="#78649f" d="M0 75Q68 47 132 74T243 86Q299 47 360 57V108H0Z"/><path fill="#4d467f" d="M0 83Q80 51 179 89Q217 102 258 86Q310 66 360 75V108H0Z"/><path fill="#282951" d="M0 75Q75 66 131 90Q216 125 304 76Q335 63 360 67V108H0Z"/><path fill="#29274f" d="M283 85V62l13-12 13 12v18z"/><path stroke="#29274f" stroke-width="3" d="M296 53V36m-6 6h12"/><g fill="#ffdf9c"><rect x="293" y="65" width="6" height="13" rx="3"/><circle cx="324" cy="79" r="1.5"/><circle cx="260" cy="96" r="2"/><circle cx="339" cy="72" r="1.5"/></g></svg><strong>'+x('Мій кабінет','Мой кабинет','My profile')+'</strong></div><div class="pf-content">'+
+    '<div class="pf-head"><button class="pf-ava" data-act="pfOpen" aria-label="'+x('Змінити аватар','Изменить аватар','Change avatar')+'">'+pfImage(p.avatar)+'<i>+</i></button>'+
+    '<button class="pf-edit" data-act="pfOpen">'+x('Редагувати','Редактировать','Edit profile')+'</button></div>'+
+    '<div><h1>'+esc(me.name||x('Мій профіль','Мой профиль','My profile'))+'</h1><p class="note">'+esc(nm(ROLE_NAMES[rl]))+(p.goal?' · '+esc(nm(GOAL[p.goal])):'')+'</p></div>'+
+    '<div class="pf-mood"><p>'+(moods[i]?x('Сьогодні','Сегодня','Today')+' · '+moods[i][1]:x('Як ти сьогодні?','Как ты сегодня?','How are you today?'))+'</p><div class="pf-strip">'+moods.map(function(m,j){
+      return '<button aria-label="'+m[1]+'" data-act="pfMood" data-v="'+j+'" aria-pressed="'+(i===j)+'">'+m[0]+'</button>';
+    }).join('')+'</div><p class="note pf-private">'+x('Тільки для тебе, до кінця дня','Только для тебя, до конца дня','Only for you, until tonight')+'</p></div>'+
+    (i===0?meetBtn('sheet','care',x('Мені потрібна підтримка','Мне нужна поддержка','I need support')):'')+'</div></section>';
+}
+function pfSelect(key,label,opts,required){
+  return '<label class="f">'+label+'<select name="'+key+'" '+(required?'required':'')+'><option value="">'+x('Обрати','Выбрать','Choose')+'</option>'+
+    Object.keys(opts).map(function(k){return '<option value="'+k+'" '+((D.study||{})[key]===k?'selected':'')+'>'+nm(opts[k])+'</option>';}).join('')+'</select></label>';
+}
+function pfSheet(){
+  var a=(D.study||{}).avatar||'',to=state.sheetData,req=!!to||(D.courses||[]).some(function(c){return c.mine;});
+  if(a==='photo'&&!pfRead(faceKey))a='';
+  return '<h2>'+ (to?x('Профіль для курсу','Профиль для курса','Course profile'):x('Мій профіль','Мой профиль','My profile'))+'</h2>'+
+   '<form data-form="study" class="learn-group">'+
+   '<label class="f">'+x('Ім’я в церкві','Имя в церкви','Name in church')+'<input type="text" required minlength="2" maxlength="60" name="name" autocomplete="name" value="'+esc(D.me.name||'')+'"></label>'+
+   '<p class="note">'+(req?x('Для запису потрібні ім’я, досвід і мета.','Для записи нужны имя, опыт и цель.','Name, experience and goal are required to enroll.'):x('Для курсів · можна заповнити пізніше','Для курсов · можно заполнить позже','For courses · complete later'))+'</p>'+
+   pfSelect('level',x('Досвід із ШІ','Опыт работы с ИИ','AI experience'),LEV,req)+pfSelect('goal',x('Для чого тобі ШІ?','Для чего тебе ИИ?','What will you use AI for?'),GOAL,req)+
+   '<strong>'+x('Аватар · за бажанням','Аватар · по желанию','Avatar · optional')+'</strong><div class="pf-pick">'+[''].concat(BENYA_FACES,['photo']).map(function(k,i){
+     var label=k==='photo'?x('Фото','Фото','Photo'):k?'Беня '+i:x('Ініціал','Инициал','Initial');
+     return '<label><input type="radio" name="avatar" aria-label="'+label+'" value="'+k+'" '+(k===a?'checked':'')+'><span>'+(k==='photo'&&!pfRead(faceKey)?'📷':pfImage(k))+'</span></label>';
+   }).join('')+'</div><div><label class="pf-upload">'+x('Вибрати своє фото','Выбрать своё фото','Choose my photo')+'<input id="pf-file" type="file" accept="image/jpeg,image/png,image/webp,image/heic"></label></div>'+
+   '<p class="note">'+x('Фото й настрій залишаються на цьому пристрої. Зміни аватар, щоб прибрати фото.','Фото и настроение остаются на этом устройстве. Смени аватар, чтобы убрать фото.','Photo and mood stay on this device. Pick another avatar to remove the photo.')+'</p>'+
+   '<button type="submit" class="btn accent learn-btn">'+(to?x('Зберегти й продовжити','Сохранить и продолжить','Save and continue'):x('Зберегти','Сохранить','Save'))+'</button></form>';
+}
+document.addEventListener('change',function(e){
+  if(e.target.name==='avatar'&&e.target.value==='photo'&&!e.target.form._photo&&!pfRead(faceKey))document.getElementById('pf-file').click();
+  if(e.target.id!=='pf-file')return;
+  var f=e.target.files[0],form=e.target.form;if(!f)return;
+  var send=form.querySelector('[type=submit]'),label=form.querySelector('[value="photo"]'),preview=label.nextElementSibling;
+  var im=new Image(),url=URL.createObjectURL(f);send.disabled=true;e.target.disabled=true;
+  function cleanup(){URL.revokeObjectURL(url);send.disabled=false;e.target.disabled=false;}
+  function fail(){cleanup();toast(x('Обери інше фото','Выбери другое фото','Choose another photo'),1);}
+  im.onload=function(){try{
+    var c=document.createElement('canvas'),s=Math.min(im.width,im.height);c.width=c.height=256;
+    c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,256,256);
+    form._photo=c.toDataURL('image/jpeg',.85);preview.innerHTML='<img alt="" src="'+form._photo+'">';label.checked=true;cleanup();
+  }catch(err){fail();}};
+  im.onerror=fail;im.src=url;
+});
+function courseBy(id){return (D.courses||[]).find(function(c){return c.id===id;});}
+function cTitle(c){return c.id==='ai'&&c.title==='ШІ для життя'?x('ШІ для життя','ИИ для жизни','AI for everyday life'):c.title;}
+function cLabel(){return x('Онлайн-курси','Онлайн-курсы','Online courses');}
+function cFree(){return x('Онлайн · Безкоштовно','Онлайн · Бесплатно','Online · Free');}
+function cDate(l){return l.date?l.date.slice(8)+'.'+l.date.slice(5,7)+'.'+l.date.slice(0,4)+' · '+l.time+' '+x('Київ','Киев','Kyiv'):x('Дату оголосимо пізніше','Дату объявим позже','Date to be announced');}
+function cNext(c){return c.plan.find(function(l){return l.date&&l.date>=(D.today||iso(new Date()));});}
+function cArt(){
+  return '<svg viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke="#b8c7ff" opacity=".6"><ellipse cx="90" cy="90" rx="89" ry="38" transform="rotate(-32 90 90)"/><ellipse cx="90" cy="90" rx="89" ry="38" transform="rotate(38 90 90)"/><circle cx="90" cy="90" r="68" opacity=".5"/></g><g transform="rotate(12 90 90)"><path fill="#dffaff" d="M90 16Q92 86 160 90Q94 94 90 164Q86 94 20 90Q86 86 90 16"/><path fill="#73dcff" d="M90 16Q86 86 20 90H90Z"/><path fill="#ffb2dd" d="M90 164Q94 94 160 90H90Z"/><path fill="#be9bff" d="M90 164Q86 94 20 90H90Z"/></g><circle cx="39" cy="42" r="7" fill="#ffd18b"/><circle cx="45" cy="140" r="4" fill="#8cf5ff"/><path fill="#fff6b8" d="m133 27 4 11 10 4-10 4-4 11-4-11-10-4 10-4Z"/></svg>';
+}
+function cBanner(c,detail){
+  var el=detail?'div':'button',first=cNext(c),label=c.mine?x('Мої уроки','Мои уроки','My lessons'):x('Переглянути курс','Открыть курс','View course');
+  return '<'+el+' class="learn-banner" '+(detail?'':'data-act="course" data-v="'+esc(c.id)+'"')+'>'+cArt()+'<small>'+cFree()+'</small><strong>'+esc(cTitle(c))+'</strong><small>'+
+    (c.mine?'✓ '+x('Запис підтверджено','Запись подтверждена','Enrolled'):(!c.open||(c.capacity&&c.count>=c.capacity))?x('Запис закрито','Запись закрыта','Enrollment closed'):!first?x('Попередній запис','Предварительная запись','Pre-registration'):x('Запис відкрито','Запись открыта','Enrollment open'))+'</small>'+
+    (first?'<small>'+esc(cDate(first))+'</small>':'')+(detail?'':'<em>'+label+' →</em>')+'</'+el+'>';
+}
+function cShelf(){
+  var list=(D.courses||[]).filter(function(c){return c.mine||c.open;}).sort(function(a,b){return +b.mine-+a.mine;});
+  return list.length?'<section class="stack"><h2>'+cLabel()+'</h2>'+list.map(function(c){return cBanner(c,false);}).join('')+'</section>':'';
+}
+function cOverview(){
+  var c=courseBy(state.sheetData);if(!c)return '';
+  var full=c.capacity&&c.count>=c.capacity,ready=pfReady(),joining=c.open&&!full,plan=c.plan;
+  var about=c.about;
+  if(c.id==='ai'&&about==='Від першого запиту до власного мініпроєкту. Можна з телефона, без досвіду та платних підписок.')about=x(about,'От первого запроса до своего мини-проекта. Можно с телефона, без опыта и платных подписок.','From your first prompt to a small project. A phone is enough. No experience or paid subscriptions required.');
+  var labels={'Перший запит і перевірка відповіді':['Первый запрос и проверка ответа','First prompt and fact checking'],'Тексти та зображення для спільноти':['Тексты и изображения для сообщества','Text and images for your community'],'Власний помічник для щоденних справ':['Свой помощник для ежедневных дел','A personal assistant for daily tasks']};
+  var lessons=plan.map(function(l,i){
+    var alt=Object.prototype.hasOwnProperty.call(labels,l.title)&&labels[l.title];
+    return '<div class="learn-lesson"><i>'+(i+1)+'</i><div><strong>'+esc(alt?x(l.title,alt[0],alt[1]):l.title)+'</strong><small>'+esc(cDate(l))+'</small>'+
+      (c.mine&&l.link?'<a class="btn tint small learn-btn" target="_blank" rel="noopener noreferrer" href="'+esc(l.link)+'">'+x('Увійти на урок','Войти на урок','Join lesson')+' ↗</a>':c.mine&&l.date?'<small>'+x('Посилання з’явиться тут','Ссылка появится здесь','The link will appear here')+'</small>':'')+'</div></div>';
+  }).join('');
+  var next=c.mine?'<p class="note">'+x('Розклад і посилання будуть тут, у твоєму кабінеті.','Расписание и ссылки будут здесь, в твоём кабинете.','Find the schedule and links here in your profile.')+'</p>'+
+    (c.alert?'<p class="note">'+x('Нагадування ввімкнено','Напоминания включены','Reminders on')+'</p>':'')+meetBtn('cCancel',c.id,x('Скасувати запис','Отменить запись','Cancel enrollment'),'plain'):
+    !joining?'<strong>'+x('Запис закрито','Запись закрыта','Enrollment closed')+'</strong>':
+    !ready?'<p class="note">'+x('Залишилося заповнити ім’я, досвід і мету. Потім підтвердь запис.','Заполни имя, опыт и цель. Затем подтверди запись.','Complete your name, experience and goal, then confirm enrollment.')+'</p>'+meetBtn('pfOpen',c.id,x('Заповнити профіль','Заполнить профиль','Complete profile'),'primary'):
+    '<form class="learn-group" data-form="enroll"><div class="learn-box"><strong>'+esc(D.me.name)+'</strong><p>'+nm(LEV[D.study.level])+' · '+nm(GOAL[D.study.goal])+'</p>'+
+    meetBtn('pfOpen',c.id,x('Змінити','Изменить','Edit'),'plain')+'</div>'+
+    '<p class="note">'+x('Адміністратори бачитимуть ім’я, телефон, нік Telegram, досвід і мету. Список закритий для інших учасників.','Администраторы увидят имя, телефон, ник Telegram, опыт и цель. Список закрыт для других участников.','Admins see your name, phone, Telegram username, experience and goal. Other students cannot see the list.')+'</p>'+
+    '<label class="opt"><input type="checkbox" name="alert">'+x('Нагадати в Telegram за 30 хв до уроку','Напомнить в Telegram за 30 мин до урока','Remind me in Telegram 30 minutes before class')+'</label><button class="btn accent learn-btn" type="submit">'+x('Записатися безкоштовно','Записаться бесплатно','Enroll for free')+'</button></form>';
+  return '<div class="learn-group">'+cBanner(c,true)+'</div>'+(DEMO?'<p class="note">'+x('Демо · запис лише на цьому пристрої','Демо · запись только на этом устройстве','Demo · enrollment on this device only')+'</p>':'')+'<p class="sub">'+esc(about)+'</p><div class="learn-group">'+lessons+'</div>'+
+    (c.capacity&&!c.mine?'<p class="note">'+x('Вільних місць','Свободных мест','Seats left')+' · '+Math.max(0,c.capacity-c.count)+'</p>':'')+next;
+}
+
+function adminCourses(){
+  return '<section class="stack"><h2>'+cLabel()+'</h2>'+meetBtn('cEdit','',x('Додати курс','Добавить курс','Add course'),'primary')+
+    (D.courses||[]).map(function(c){return '<section class="learn-item"><div class="learn-body"><h2>'+esc(c.title)+'</h2><p class="sub">'+(c.open?x('Запис відкрито','Запись открыта','Enrollment open'):x('Запис закрито','Запись закрыта','Enrollment closed'))+' · '+c.plan.length+' '+x('зан.','зан.','lessons')+'</p>'+
+      meetBtn('cEdit',c.id,x('Програма й посилання','Программа и ссылки','Schedule and links'))+
+      meetBtn('cCopy',c.id,x('Скопіювати запрошення','Скопировать приглашение','Copy invite link'))+meetBtn('cRoster',c.id,x('Учасники','Участники','Students')+' · '+c.count+(c.capacity?' / '+c.capacity:''))+'</div></section>';}).join('')+'</section>';
+}
+function cRoster(c){
+  return '<h2>'+esc(c.title)+' · '+c.count+'</h2>'+(!c.people.length?'<p class="sub">'+x('Записів ще немає','Записей пока нет','No enrollments yet')+'</p>':
+    '<ul class="list learn-group">'+c.people.map(function(p){return '<li><strong>'+esc(p.name)+'</strong><p>'+esc(nm(LEV[p.level]))+' · '+esc(nm(GOAL[p.goal]))+'</p><p class="note">'+contactBits(p)+'</p></li>';}).join('')+'</ul>');
+}
+function cFields(l){
+  return '<div class="learn-fields"><label class="f">'+x('Урок','Урок','Lesson')+'<input type="text" name="lesson" required maxlength="100" value="'+esc(l.title||'')+'"></label><div class="grid2">'+
+    '<label class="f">'+x('Дата','Дата','Date')+'<input name="date" type="date" value="'+esc(l.date||'')+'"></label>'+
+    '<label class="f">'+x('Час · Київ','Время · Киев','Kyiv time')+'<input name="time" type="time" value="'+esc(l.time||'')+'"></label></div>'+
+    '<label class="f">Google Meet / Zoom / Teams<input name="link" type="url" maxlength="1000" placeholder="https://" value="'+esc(l.link||'')+'"></label>'+
+    meetBtn('cDrop','',x('Прибрати урок','Убрать урок','Remove lesson'),'plain')+'</div>';
+}
+function cEditor(){
+  var c=courseBy(state.sheetData)||{title:'',about:'',capacity:0,open:true,plan:[{}]};
+  return '<h2>'+x('Онлайн-курс','Онлайн-курс','Online course')+'</h2><form class="learn-group" data-form="cSave">'+
+    '<label class="f">'+x('Назва','Название','Title')+'<input name="title" type="text" required maxlength="80" value="'+esc(c.title)+'"></label>'+
+    '<label class="f">'+x('Опис','Описание','Description')+'<textarea name="about" maxlength="400">'+esc(c.about)+'</textarea></label>'+
+    '<label class="f">'+x('Місця · 0 без обмежень','Места · 0 без ограничений','Seats · 0 for unlimited')+'<input name="capacity" type="number" min="0" max="9999" value="'+c.capacity+'"></label>'+
+    '<label class="opt"><input type="checkbox" name="open" '+(c.open?'checked':'')+'>'+x('Відкрити запис','Открыть запись','Open enrollment')+'</label>'+
+    '<p class="note">'+x('Дату, час і посилання можна додати пізніше. Посилання бачать записані учасники й адміністратори.','Дату, время и ссылку можно добавить позже. Ссылки видят записанные участники и администраторы.','Add dates, times and links later. Only admins and enrolled students can see links.')+'</p>'+
+    c.plan.map(cFields).join('')+meetBtn('cAdd','',x('Додати урок','Добавить урок','Add lesson'))+
+    '<button type="submit" class="btn accent learn-btn">'+x('Зберегти','Сохранить','Save')+'</button></form>';
+}
+function studyScreen(s,id){state.sheet=s;state.sheetData=id||null;render();}
+function studyDemo(a,b,me){
+  if(!DS.classes)DS.classes=[{id:'ai',title:'ШІ для життя',about:'Від першого запиту до власного мініпроєкту. Можна з телефона, без досвіду та платних підписок.',capacity:0,open:true,plan:['Перший запит і перевірка відповіді','Тексти та зображення для спільноти','Власний помічник для щоденних справ'].map(function(t){return {title:t};})}];
+  var c=DS.classes.find(function(v){return v.id===b.id;});
+  if(a==='studySave'){
+    if(b.name.length<2)demoErr(x('Перевір ім’я','Проверь имя','Check your name'));
+    DS.me.name=b.name;DS.study={level:b.level,goal:b.goal,avatar:b.avatar};
+  }
+  if(a==='courseSave'){
+    if(!c){c={id:'c'+Date.now()};DS.classes.push(c);}
+    c.title=b.title;c.about=b.about;c.open=b.open;c.capacity=b.capacity;c.plan=b.plan;
+  }
+  if(a==='courseJoin'&&c){c.mine=b.on;c.alert=b.on&&b.alert;}
+  return DS.classes.map(function(v){
+    var out=clone(v);out.people=v.mine?[{name:me,phone:DS.me.phone,level:DS.study.level,goal:DS.study.goal}]:[];out.count=out.people.length;return out;
+  });
+}
+
 function vCabinet(){var myNeeds=((D&&D.needs)||[]).filter(function(n){return n.mine;}),nNotes=Object.keys(state.notes).length+Object.keys(state.marks).length,mm=myMeetings(),teams=TEAMS.filter(function(t){return state.serve[t[0]];}).map(function(t){return L(t[1]);}),me=(D&&D.me)||{},rl=role();
   var nmine=((D&&D.needs)||[]).filter(function(n){return n.mine;}).length,A=D&&D.admin,badge=A?(A.tests||[]).length+(A.ads||[]).length+((A.stats||{}).newRequests||0):0;
   var places=[];
@@ -3547,8 +3748,7 @@ function vCabinet(){var myNeeds=((D&&D.needs)||[]).filter(function(n){return n.m
   var sets=[['sheet','theme',x('Мова, тема і звук','Язык, тема и звук','Language, theme and sound'),'theme']];
   if(canHome())sets.push(['homeIcon','',x('Іконка на головний екран','Иконка на главный экран','Home screen icon'),'homeicon']);
   sets.push(['shareApp','',x('Поділитися з близьким','Поделиться с близким','Share with someone close'),'share']);
-  return back()+'<section class="cab-me"><span class="cab-av" aria-hidden="true">'+esc(initial())+'</span><div><h1>'+(me.name?esc(me.name):x('Мій кабінет','Мой кабинет','My profile'))+'</h1>'+
-      '<p>'+(rl!=='member'?nm(ROLE_NAMES[rl]):x('Учасник','Участник','Member'))+(me.phone?' · '+esc(me.phone):'')+'</p></div></section>'+
+  return back()+pfHero(me,rl)+cShelf()+
     (places.length?cabList(places):'')+
     /* only what you act on: where you're going, what you asked prayer for, your notes, where you serve */
     '<section class="stack cab-sec"><div class="between"><h2>'+x('Мої зустрічі','Мои встречи','My meetings')+'</h2><button class="link" data-act="go" data-v="events">'+x('Розклад','Расписание','Schedule')+'</button></div>'+
@@ -3562,7 +3762,6 @@ function vCabinet(){var myNeeds=((D&&D.needs)||[]).filter(function(n){return n.m
     (nNotes?'<button class="cab-row" data-act="cabNotes"><span>'+x('Мої нотатки й закладки в Біблії','Мои заметки и закладки в Библии','My Bible notes and bookmarks')+'</span><b>'+nNotes+'</b>'+CHEV+'</button>':'')+
     '<button class="cab-row" data-act="go" data-v="community"><span>'+x('Служіння','Служение','Serving')+'</span><em>'+(teams.length?esc(teams.join(', ')):x('обрати, де допомагати','выбрать, где помогать','choose where to help'))+'</em>'+CHEV+'</button>'+
     '<section class="stack"><h2>'+x('Налаштування','Настройки','Settings')+'</h2><div class="hub-list cab-set">'+verseRow()+'</div>'+cabList(sets)+'</section>'+
-    '<form data-form="name" class="stack"><label class="f" for="me-name">'+x('Ім’я в церкві','Имя в церкви')+'<span class="inline"><input type="text" id="me-name" name="name" maxlength="60" value="'+esc(me.name||'')+'" placeholder="'+x('Ім’я та прізвище','Имя и фамилия')+'"><button class="btn" type="submit">'+x('Зберегти','Сохранить')+'</button></span></label></form>'+
     (DEMO?'<section class="card"><p class="sub">'+x('Це демо. Дані зберігаються лише в цьому браузері, повідомлення не надсилаються. Ти тут адміністратор, щоб можна було подивитися адмінку. Імена, номери й приклади вигадані, розклад і картки справжні.','Это демо. Данные хранятся только в этом браузере, сообщения не отправляются. Ты здесь администратор, чтобы можно было посмотреть админку. Имена, номера и примеры вымышлены, расписание и карточки настоящие.')+'</p>'+
      '<div class="row"><button class="btn tint small" data-act="reset">'+x('Скинути демо','Сбросить демо')+'</button></div></section>':'');}
 var HUB_IC={theme:'<path d="M12 3l1.8 4.6L18.5 9l-4.7 1.6L12 15l-1.8-4.4L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',homeicon:'<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 8.5v6M9 11.5h6"/>',share:'<path d="M12 20s-7-4.4-7-9.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.4c0 .6-.1 1.2-.3 1.8"/><path d="M16 16h6M19 13l3 3-3 3"/>',admin:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
@@ -3775,9 +3974,10 @@ function adminQr(){var cur=state.qrSrc||'instagram',U=(D.admin&&D.admin.users)||
     (stat?'<section class="stack"><h2>'+x('Звідки прийшли учасники','Откуда пришли участники','Where members came from')+'</h2><div class="kv">'+stat+'</div></section>':'');}
 function vAdmin(){if(!isAdmin())return back()+'<h1>'+x('Адмінка','Админка')+'</h1><p class="sub">'+x('Лише для адміністраторів.','Только для администраторов.')+'</p>';
   var A=D.admin||{},s=state.aseg||'events',S=A.stats||{},pend=(A.tests||[]).length+(A.ads||[]).length;
-  var tabs=[['visits',x('Огляд','Обзор','Overview')],['sermons',x('Проповіді','Проповеди')],['events',x('Події','События')],['mod',x('Модерація','Модерация'),pend],['req',x('Заявки','Заявки'),S.newRequests||0],['people',x('Люди','Люди')],['settings',x('Налаштування','Настройки')],['send',x('Розсилка','Рассылка')],['qr',x('Посилання і QR','Ссылки и QR','Links & QR')],['bingo',x('Бінго','Бинго','Bingo')]];
+  var tabs=[['visits',x('Огляд','Обзор','Overview')],['courses',x('Курси','Курсы','Courses')],['sermons',x('Проповіді','Проповеди')],['events',x('Події','События')],['mod',x('Модерація','Модерация'),pend],['req',x('Заявки','Заявки'),S.newRequests||0],['people',x('Люди','Люди')],['settings',x('Налаштування','Настройки')],['send',x('Розсилка','Рассылка')],['qr',x('Посилання і QR','Ссылки и QR','Links & QR')],['bingo',x('Бінго','Бинго','Bingo')]];
   var body='';
   if(s==='visits')body=visitPanel(S);
+  else if(s==='courses')body=adminCourses();
   else if(s==='sermons')body=adminSermons();
   else if(s==='events'){var evs=D.events||[];
     var row=function(e){return '<li class="ev-row'+(e.active===false?' off':'')+'"><i class="bar b-'+e.kind+'"></i><button class="mt-main cell-row" data-act="evEdit" data-v="'+esc(e.id)+'"><strong>'+esc(L(lv(e.title)||{uk:''}))+'</strong><span>'+esc(schedText(e))+', '+e.time+(lv(e.who)?', '+esc(L(lv(e.who))):'')+(e.active===false?', '+x('приховано','скрыто'):'')+'</span></button>'+
@@ -4252,6 +4452,11 @@ function homeDay(){var now=new Date(),l=state.log[iso(now)]||{},nx=nextChapter()
 
 /* ---------- sheets ---------- */
 function sheet(){var s=state.sheet,inner='';if(s!=='verseAt')WH.fresh=false;if(!s)return '';
+  if(s==='pf')inner=pfSheet();
+  if(s==='course')inner=cOverview();
+  if(s==='cEdit'&&isAdmin())inner=cEditor();
+  if(s==='cRoster'&&isAdmin())inner=cRoster(courseBy(state.sheetData));
+  if(s==='cCancel')inner='<h2>'+x('Скасувати запис?','Отменить запись?','Cancel enrollment?')+'</h2><p class="sub">'+x('Місце звільниться. Посилання й нагадування стануть недоступними.','Место освободится. Ссылки и напоминания станут недоступны.','This frees your seat and removes lesson links and reminders.')+'</p>'+meetBtn('course',state.sheetData,x('Залишитись','Остаться','Stay enrolled'),'primary')+meetBtn('cLeave',state.sheetData,x('Скасувати запис','Отменить запись','Cancel enrollment'));
   if(s==='welcome')inner=meetSheet();
   if(s==='care')inner=careSheet();
   if(s==='steps')inner=stepSheet();
@@ -4387,7 +4592,7 @@ function render(){var root=document.getElementById('app'),m=root.querySelector('
     '<div class="top-r">'+
     '<button class="icon-btn sv-btn" data-act="go" data-v="more" aria-label="'+x('Розділи','Разделы','Sections')+'"'+(state.tab==='more'&&!state.sub?' aria-current="page"':'')+'>'+SV_GRID+'</button>'+
     '<button class="icon-btn theme-btn" data-act="sheet" data-v="theme" aria-label="'+x('Мова, тема і звук','Язык, тема и звук','Language, theme and sound')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.900 5.200L19 10l-5.100 1.800L12 17l-1.900-5.200L5 10l5.100-1.800z"/><path d="M19 15l.7 1.800 1.800.7-1.800.7L19 20l-.7-1.800-1.800-.7 1.800-.7z"/></svg><span>'+{uk:'UA',ru:'RU',en:'EN'}[state.lang]+'</span>'+(musicOn?'<svg class="th-note" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/></svg>':'')+'</button>'+
-    '<button class="me" data-act="go" data-v="cabinet" aria-label="'+x('Мій кабінет','Мой кабинет')+'">'+esc(initial())+'</button></div></header>'+
+    '<button class="me" data-act="go" data-v="cabinet" aria-label="'+x('Мій кабінет','Мой кабинет')+'">'+pfImage((D.study||{}).avatar)+'</button></div></header>'+
     '<main id="main">'+view+'</main>'+cxBackBar()+verseBar()+
     '<nav class="tabs" id="nav" aria-label="'+x('Розділи','Разделы')+'">'+NAVT.map(function(t){if(t==='guide')return '<button class="g-tab" data-act="go" data-v="guide"'+(state.tab===t?' aria-current="page"':'')+'><span class="g-orb" aria-hidden="true"><svg viewBox="0 0 24 24">'+ICON.guide+'</svg></span>'+tabName(t)+'</button>';
       return '<button data-act="go" data-v="'+t+'"'+(state.tab===t?' aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[t]+'</svg>'+tabName(t)+'</button>';}).join('')+'</nav>'+
@@ -4481,6 +4686,23 @@ function tog(o,k){if(o[k])delete o[k];else o[k]=true;return !!o[k];}
 function copyText(v){var ok=function(){toast(x('Скопійовано','Скопировано'));},no=function(){toast(x('Не вдалося скопіювати. Виділи текст вручну','Не удалось скопировать. Выдели текст вручную'));};
   try{navigator.clipboard.writeText(v).then(ok,no);}catch(e){no();}}
 var actions={
+  pfOpen:function(v){studyScreen('pf',v);},
+  pfMood:function(v){
+    var value=iso(new Date())+'|'+v;
+    if(!pfStore(moodKey,pfRead(moodKey)===value?'':value))toast(x('Не збережено','Не сохранено','Could not save'),1);render();
+  },
+  course:function(v){studyScreen('course',v);},
+  cCopy:function(v){copyText('https://t.me/'+CONFIG.BOT_USERNAME+'?startapp=course_'+v);},
+  cEdit:function(v){studyScreen('cEdit',v);},
+  cRoster:function(v){studyScreen('cRoster',v);},
+  cAdd:function(v,el){
+    if(el.form.querySelectorAll('.learn-fields').length>=12)return toast(x('До 12 уроків','До 12 уроков','Up to 12 lessons'));
+    el.insertAdjacentHTML('beforebegin',cFields({}));el.previousElementSibling.querySelector('input').focus();
+  },
+  cDrop:function(v,el){if(el.form.querySelectorAll('.learn-fields').length>1)el.closest('.learn-fields').remove();else toast(x('Залиш один урок','Оставь один урок','Keep one lesson'));},
+  cCancel:function(v){studyScreen('cCancel',v);},
+  cLeave:function(v){run('courseJoin',{id:v,on:false},x('Запис скасовано','Запись отменена','Enrollment canceled')).then(function(ok){if(ok&&state.sheet==='cCancel')studyScreen(null);});},
+
   pathStep:function(v){tog(state.path,v);commit();},
   going:function(v){var on=!isGoing(v);if(!D.att[v]){var p=v.split('@'),s0=DEMO?sampleAtt(v,byId(p[0])||{}):{n:0,names:[]};D.att[v]={n:s0.n,names:s0.names,mine:false};}var a=D.att[v];
     optimistic(function(){a.mine=on;},'going',{key:v,on:on},on?x('Позначено. Лідер побачить тебе у списку','Отмечено. Лидер увидит тебя в списке'):'');},
@@ -4698,10 +4920,35 @@ var actions={
   mpStep:function(v){var playing=musicOn;mpIdx=(mpIdx+(+v)+TRACKS.length)%TRACKS.length;if(playing){startMusic(mpTrack()[0]);mpArm();}mpPaint();},
   mpSleep:function(v){mpSleep=+v;if(musicOn)mpArm();mpPaint();if(mpSleep)toast(x('Музика стихне через ','Музыка стихнет через ')+mpSleep+x(' хв',' мин'));},
   music:function(){if(musicOn){stopMusic();render();}else{var ok=startMusic();render();if(!ok)toast(x('Браузер не дозволив увімкнути звук','Браузер не разрешил включить звук'));}},
-  reset:function(){var l=state.lang,sk=state.skin;state=defaults();state.lang=l;state.skin=sk;state.tab='more';state.sub='cabinet';try{localStorage.removeItem('misto-svitla-demo');}catch(e){}DS=null;D=demoApi('load',{});applyD();commit(x('Демо скинуто','Демо сброшено'));},
+  reset:function(){if(DEMO){pfStore(faceKey,'');pfStore(moodKey,'');}var l=state.lang,sk=state.skin;state=defaults();state.lang=l;state.skin=sk;state.tab='more';state.sub='cabinet';try{localStorage.removeItem('misto-svitla-demo');}catch(e){}DS=null;D=demoApi('load',{});applyD();commit(x('Демо скинуто','Демо сброшено'));},
   copy:function(v){copyText(/^[\d ]+$/.test(v)?v.replace(/ /g,''):v);}
 };
 var forms={
+  study:function(fd){
+    var form=document.querySelector('form[data-form="study"]'),photo=form._photo,avatar=fd.get('avatar')||'',to=state.sheetData;
+    if(avatar==='photo'&&!photo&&!pfRead(faceKey)){form.querySelector('#pf-file').click();return;}
+    var data={name:fd.get('name').trim(),avatar:avatar,level:fd.get('level'),goal:fd.get('goal')};
+    run('studySave',data,x('Профіль збережено','Профиль сохранён','Profile saved')).then(function(ok){
+      if(!ok)return;
+      if(avatar!=='photo')pfStore(faceKey,'');
+      else if(photo&&!pfStore(faceKey,photo))toast(x('Немає місця для фото','Нет места для фото','No space for photo'),1);
+      if(state.sheet==='pf')studyScreen(to?'course':null,to);else render();
+    });
+  },
+  enroll:function(fd){
+    var id=state.sheetData;
+    run('courseJoin',{id:id,on:true,consent:true,alert:!!fd.get('alert')},x('Ти у списку учасників!','Ты в списке участников!','You’re enrolled!')).then(function(ok){
+      if(ok&&state.sheet==='course'){var sh=document.querySelector('.sheet');if(sh)sh.scrollTop=0;}
+    });
+  },
+  cSave:function(fd){
+    var dates=fd.getAll('date'),times=fd.getAll('time'),links=fd.getAll('link');
+    var plan=fd.getAll('lesson').map(function(t,i){return {title:t.trim(),date:dates[i],time:times[i],link:links[i].trim()};});
+    if(plan.some(function(l){return !l.title||!!l.date!==!!l.time;}))return toast(x('Перевір назви, дати й час','Проверь названия, даты и время','Check titles, dates and times'),1);
+    if(plan.some(function(l){return l.link&&!/^https:\/\/(meet\.google\.com|([a-z0-9-]+\.)*zoom\.(us|com)|teams\.microsoft\.com|teams\.live\.com)\/[^\s<>"']+$/i.test(l.link);}))return toast(x('Потрібне посилання Meet, Zoom або Teams','Нужна ссылка Meet, Zoom или Teams','Use a Meet, Zoom or Teams link'),1);
+    run('courseSave',{id:state.sheetData||'',title:fd.get('title').trim(),about:fd.get('about').trim(),capacity:+fd.get('capacity'),open:!!fd.get('open'),plan:plan},x('Курс збережено','Курс сохранён','Course saved')).then(function(ok){if(ok&&state.sheet==='cEdit')studyScreen(null);});
+  },
+
   sermon:function(fd){var o={};['id','date','time','title_uk','title_ru','speaker','verse','ask','text','status','video','vfrom','vto'].forEach(function(k){o[k]=String(fd.get(k)||'').trim();});
     run('sermonSave',{sermon:o},o.status==='published'?x('Підсумок опубліковано','Итог опубликован'):x('Анонс збережено','Анонс сохранён')).then(function(ok){if(ok){smEdit=null;render();}});},
   thanks:function(fd){var l=[0,1,2].map(function(i){return String(fd.get('t'+i)||'').trim().slice(0,120);});if(!l.some(function(q){return q;})){toast(x('Напиши хоча б одну подяку','Напиши хотя бы одну благодарность'),1);return;}
@@ -4721,7 +4968,6 @@ var forms={
   roomClose:function(fd){var t=String(fd.get('summary')||'').trim();if(state.confirm!=='roomClose'){state.confirm='roomClose';roomSumDraft=t;toast(x('Натисни ще раз, щоб завершити зустріч','Нажми ещё раз, чтобы завершить встречу'));return;}
     state.confirm=null;roomSumDraft='';run('roomClose',{key:state.roomKey,summary:t},x('Зустріч завершено. Підсумок бачать усі','Встреча завершена. Итог видят все')).then(function(ok){if(ok)roomCall('room',{});});},
   guide:function(fd){gSendText(fd.get('q'));var i=document.getElementById('g-in');if(i)i.focus();},
-  name:function(fd){var t=(fd.get('name')||'').trim();if(!t)return;run('profile',{name:t},x('Ім’я збережено','Имя сохранено'));},
   need:function(fd){var t=(fd.get('text')||'').trim();if(!t)return;run('needNew',{text:t,vis:fd.get('vis')||'team'},x('Прохання надіслано','Просьба отправлена','Prayer request sent')).then(function(ok){if(ok){state.sheet=null;render();}});},
   testimony:function(fd){var t=(fd.get('text')||'').trim();if(!t||!fd.get('consent'))return;
     run('testNew',{text:t,sign:fd.get('sign')||'anon',consent:true,needId:state.sheetData||''},x('Дякуємо! Свідчення з’явиться на стіні після перевірки','Спасибо! Свидетельство появится на стене после проверки')).then(function(ok){if(ok){state.sheet=null;state.sheetData=null;state.seg.prayer='wall';save();render();}});},

@@ -25,6 +25,9 @@ var TZ = 'Europe/Kiev';
 var ROLES = ['member', 'prayer', 'leader', 'minister', 'admin'];
 var KINDS = ['sunday', 'heaven', 'prayer', 'daily', 'leaders', 'teens', 'evenings'];
 var SHEETS = {
+  StudyProfiles: ['id','level','goal','avatar'],
+  Courses: ['id','title','about','capacity','open','plan'],
+  Enrollments: ['course','userId','at','alert','sent'],
   Users: ['id', 'name', 'phone', 'username', 'role', 'status', 'lang', 'created', 'seen', 'personal', 'src'],
   Events: ['id', 'type', 'dow', 'dates', 'time', 'kind', 'title_uk', 'title_ru', 'who_uk', 'who_ru', 'where_uk', 'where_ru', 'desc_uk', 'desc_ru', 'link', 'active', 'order'],
   Going: ['key', 'userId', 'at', 'present', 'reminded'],
@@ -90,7 +93,7 @@ function doGet(e) {
   var key = e && e.parameter && e.parameter.ics;
   if (key) return icsOut(String(key), String(e.parameter.l || 'uk'));
   if (e && e.parameter && e.parameter.pub) return out(publicOut());
-  return out({ ok: true, app: 'misto-svitla', release: 'visits-2' });
+  return out({ ok: true, app: 'misto-svitla', release: 'academy-1' });
 }
 
 /* Публічні дані для сторінки гостей: розклад і контакти. Без людей і без особистого. */
@@ -525,6 +528,114 @@ function visitStats() {
     returning: start && start <= visitDay(13, base) ? Object.keys(week).filter(function (id) { return prev[id]; }).length : null };
 }
 
+/* Безкоштовні онлайн-курси. Профіль навчання не перезаписується під час синхронізації нотаток. */
+function aiStarter() {
+  return { id:'ai', title:'ШІ для життя', about:'Від першого запиту до власного мініпроєкту. Можна з телефона, без досвіду та платних підписок.',
+    open:'1', capacity:'0', plan:JSON.stringify([
+      {title:'Перший запит і перевірка відповіді'},
+      {title:'Тексти та зображення для спільноти'},
+      {title:'Власний помічник для щоденних справ'}
+    ]) };
+}
+function courseList() {
+  var list = rows('Courses').slice();
+  if (!list.some(function (c) { return c.id === 'ai'; })) list.unshift(aiStarter());
+  return list;
+}
+function studyProfile(id) {
+  var p = findBy('StudyProfiles', id) || {};
+  return { level:p.level || '', goal:p.goal || '', avatar:p.avatar || '' };
+}
+function enrollments(id) {
+  return rows('Enrollments').filter(function (e) { return String(e.course) === String(id); });
+}
+function courseViews(id, admin, users) {
+  return courseList().map(function (c) {
+    var all = enrollments(c.id), mine = all.find(function (e) { return String(e.userId) === id; });
+    var plan = parseJ(c.plan, []).map(function (l) {
+      return { title:l.title, date:l.date || '', time:l.time || '', link:admin || mine ? l.link || '' : '' };
+    });
+    var out = { id:String(c.id), title:c.title, about:c.about, open:String(c.open)==='1', capacity:Number(c.capacity)||0,
+      plan:plan, mine:!!mine, alert:!!mine && mine.alert==='1', count:all.length };
+    if (admin) out.people = all.map(function (e) {
+      var u = users[String(e.userId)] || {}, p = studyProfile(e.userId);
+      return { name:u.name || '—', username:u.username || '', phone:String(u.phone || ''), level:p.level, goal:p.goal, at:Number(e.at) };
+    });
+    return out;
+  });
+}
+function saveStudy(u, b) {
+  var name = needText(b.name,60,'Ім’я').replace(/\s+/g,' ');
+  if (name.length < 2 || /^[=+@-]/.test(name)) throw new Error('Перевір ім’я');
+  var p = findBy('StudyProfiles',u.id) || {id:u.id};
+  if (['','new','some','often'].indexOf(b.level)<0 || ['','life','work','church','creative'].indexOf(b.goal)<0 ||
+      ['','happy','wink','wow','joy','cosmos','xmas','photo'].indexOf(b.avatar)<0) throw new Error('Перевір профіль');
+  if ((!b.level || !b.goal) && rows('Enrollments').some(function (e) { return String(e.userId) === String(u.id); })) throw new Error('Для курсу потрібні досвід і мета');
+  p.level=b.level; p.goal=b.goal; p.avatar=b.avatar;
+  if (p._r) setRow('StudyProfiles',p); else addRow('StudyProfiles',p);
+  if (u.name !== name) { u.name=name; setRow('Users',u); }
+}
+function courseJoin(u,b) {
+  var c = courseList().find(function (item) { return String(item.id) === String(b.id); });
+  if (!c) throw new Error('Курс не знайдено');
+  var all = enrollments(c.id), mine = all.filter(function(e){ return String(e.userId) === String(u.id); });
+  if (b.on === false) { if (mine.length) delRows('Enrollments',mine); return; }
+  if (b.on !== true || b.consent !== true) throw new Error('Підтвердь запис');
+  var p = studyProfile(u.id);
+  if (!p.level || !p.goal || txt(u.name,60).length < 2) throw new Error('Заповни профіль для навчання');
+  if (mine.length) return;
+  if (String(c.open)!=='1') throw new Error('Запис закрито');
+  if (+c.capacity && all.length >= +c.capacity) throw new Error('Вільних місць більше немає');
+  addRow('Enrollments',{course:c.id,userId:u.id,at:Date.now(),alert:b.alert===true?'1':'0',sent:'[]'});
+}
+function courseSave(u,b) {
+  var c = b.id && findBy('Courses',b.id);
+  if (b.id && !c && b.id!=='ai') throw new Error('Курс не знайдено');
+  c = c || {id:b.id || newId()};
+  var cap=Number(b.capacity || 0);
+  if (!Number.isInteger(cap) || cap<0 || cap>9999 || (cap && cap<enrollments(c.id).length)) throw new Error('Перевір кількість місць');
+  if (!Array.isArray(b.plan) || !b.plan.length || b.plan.length>12) throw new Error('Додай від 1 до 12 уроків');
+  var prev=0;
+  var plan=b.plan.map(function(l){
+    var date=txt(l.date,10), time=txt(l.time,5), url=txt(l.link,1000);
+    if (date || time) {
+      if (!/^\d{4}-\d\d-\d\d$/.test(date) || !/^\d\d:\d\d$/.test(time)) throw new Error('Вкажи дату й час разом');
+      var d=startOf(date,time);
+      if (!isFinite(d.getTime()) || Utilities.formatDate(d,TZ,'yyyy-MM-dd HH:mm')!==date+' '+time || d.getTime()<=prev) throw new Error('Перевір дати та порядок уроків');
+      prev=d.getTime();
+    }
+    if (url && !/^https:\/\/(meet\.google\.com|([a-z0-9-]+\.)*zoom\.(us|com)|teams\.microsoft\.com|teams\.live\.com)\/[^\s<>"']+$/i.test(url)) throw new Error('Потрібне посилання Google Meet, Zoom або Teams');
+    return {title:needText(l.title,100,'Урок'),date:date,time:time,link:url};
+  });
+  c.title=needText(b.title,80,'Назва'); c.about=txt(b.about,400);
+  if (/^=/.test(c.title)||/^=/.test(c.about)) throw new Error('Перевір текст');
+  c.open=b.open===true?'1':'0'; c.capacity=String(cap); c.plan=JSON.stringify(plan);
+  if (c._r) setRow('Courses',c); else addRow('Courses',c);
+}
+// Нагадування тільки за окремою згодою. Посилання доступне в кабінеті.
+function courseReminders(now) {
+  var queue=[];
+  courseList().forEach(function(c){
+    var plan=parseJ(c.plan,[]);
+    plan.forEach(function(l){
+      if (!l.date || !l.time) return;
+      var until=startOf(l.date,l.time).getTime()-now;
+      if (until<=0 || until>1800000) return;
+      var key=l.date+' '+l.time;
+      enrollments(c.id).forEach(function(e){
+        var sent=parseJ(e.sent,[]);
+        if (e.alert!=='1'||sent.indexOf(key)>=0) return;
+        var u=findUser(e.userId);
+        if (!u||u.status!=='ok') return;
+        var msg={uk:'Урок о '+l.time+' за Києвом',ru:'Урок в '+l.time+' по Киеву',en:'Lesson at '+l.time+' Kyiv time'};
+        queue.push({chat_id:String(u.id),text:msg[langOf(u)]+'\n'+c.title+' · '+l.title,reply_markup:appButton(T[langOf(u)].open,prop('APP_URL')+'#cabinet')});
+        e.sent=JSON.stringify(sent.concat(key).slice(-24));setRow('Enrollments',e);
+      });
+    });
+  });
+  if (queue.length) sendMany(queue);
+}
+
 function buildD(u) {
   var now = Date.now(), today = kyivDate(), myId = String(u.id), role = u.role;
   var isAdmin = role === 'admin', isLeader = has(role, ['leader', 'minister', 'admin']), isPrayer = has(role, ['prayer', 'minister', 'admin']);
@@ -591,6 +702,8 @@ function buildD(u) {
   D.verses = versesMap();
   var myRequests = rows('Requests').filter(function (r) { return String(r.userId) === myId && r.status === 'new'; });
   var welcome = myRequests.find(function (r) { return r.kind === 'hello'; });
+  D.study = studyProfile(myId);
+  D.courses = courseViews(myId,isAdmin,byId);
   D.welcome = welcome ? { topic: welcome.topic, created: Number(welcome.created) } : null;
   D.sermons = sermonsOut();
   D.way = wayBuild(users, myId);
@@ -621,6 +734,9 @@ function buildD(u) {
 }
 
 var ACTIONS = {
+  studySave: saveStudy,
+  courseJoin: courseJoin,
+  courseSave: courseSave,
   load: function () {},
 
   personal: function (u, b) {
@@ -1118,7 +1234,7 @@ ACTIONS.roomClose = function (u, b) {
   return { flash: { roomClosed: st.key } };
 };
 ACTIONS.roomClose.leader = true;
-['sermonSave', 'sermonDel', 'eventSave', 'eventDel', 'settingsSave', 'moderate', 'role', 'requestDone', 'broadcast'].forEach(function (k) { ACTIONS[k].admin = true; });
+['courseSave', 'sermonSave', 'sermonDel', 'eventSave', 'eventDel', 'settingsSave', 'moderate', 'role', 'requestDone', 'broadcast'].forEach(function (k) { ACTIONS[k].admin = true; });
 ACTIONS.presence.leader = true;
 ACTIONS.verseAdd.leader = true;
 ACTIONS.verseDel.leader = true;
@@ -1287,6 +1403,7 @@ function tick() {
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(20000)) return;
   try { trimVisits(kyivDate()); } catch (e) { log('visits', e); }
+  try { courseReminders(Date.now()); } catch (e) { log('course',e); }
   try { verseJob(); } catch (e) { log('verse', e); }
   try { remindJob(); } catch (e) { log('remind', e); }
   try { prayDigestJob(); } catch (e) { log('prayDigest', e); }
@@ -1548,5 +1665,5 @@ function connectBot() {
 /** Перевірка: показує стан вебхука (помилки доставки від Telegram). */
 function checkBot() { Logger.log(JSON.stringify(tgCall('getWebhookInfo', {}))); }
 
-;return { doGet, publicOut, icsOut, doPost, out, prop, ss, sheet, rows, cell, rowValues, addRow, setRow, delRows, findUser, findBy, newId, parseJ, first, kyivDate, startOf, log, roleOf, has, srcOf, srcName, langOf, settingsAll, verifySigned, checkInit, claimJoin, contactFromApp, registerFromApp, handleApi, txt, needText, eventOut, eventByKey, occursOn, versesMap, clockTxt, clockSecs, sermonsOut, wayBuild, weekKey, bgMarks, bgHasLine, bingoOut, visitDay, trimVisits, recordVisit, visitStats, buildD, roomRow, roomCache, roomBuild, roomState, roomPut, roomOnline, roomView, roomsList, roomLive, roomAdd, roomSaveRow, roomSlow, callOf, callSave, callLinks, roomNotify, botName, takeInvite, applyInvite, onUpdate, contactKb, appButton, welcome, tgCall, send, sendMany, notifyRoles, minutesOf, verseOfDay, tick, verseJob, remindJob, onlineMark, quietLit, answeredNotify, prayDigestJob, srcCount, weekDigestJob, hookSecret, connectHook, cloudOn, cloudCall, cloudSheets, cloudProps, cloudIn, cloudCopy, cloudStart, cloudBack, cloudWrite, setup, connectBot, checkBot };
+;return { doGet, publicOut, icsOut, doPost, out, prop, ss, sheet, rows, cell, rowValues, addRow, setRow, delRows, findUser, findBy, newId, parseJ, first, kyivDate, startOf, log, roleOf, has, srcOf, srcName, langOf, settingsAll, verifySigned, checkInit, claimJoin, contactFromApp, registerFromApp, handleApi, txt, needText, eventOut, eventByKey, occursOn, versesMap, clockTxt, clockSecs, sermonsOut, wayBuild, weekKey, bgMarks, bgHasLine, bingoOut, visitDay, trimVisits, recordVisit, visitStats, aiStarter, courseList, studyProfile, enrollments, courseViews, saveStudy, courseJoin, courseSave, courseReminders, buildD, roomRow, roomCache, roomBuild, roomState, roomPut, roomOnline, roomView, roomsList, roomLive, roomAdd, roomSaveRow, roomSlow, callOf, callSave, callLinks, roomNotify, botName, takeInvite, applyInvite, onUpdate, contactKb, appButton, welcome, tgCall, send, sendMany, notifyRoles, minutesOf, verseOfDay, tick, verseJob, remindJob, onlineMark, quietLit, answeredNotify, prayDigestJob, srcCount, weekDigestJob, hookSecret, connectHook, cloudOn, cloudCall, cloudSheets, cloudProps, cloudIn, cloudCopy, cloudStart, cloudBack, cloudWrite, setup, connectBot, checkBot };
 }

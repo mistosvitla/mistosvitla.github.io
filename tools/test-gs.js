@@ -73,7 +73,7 @@ if (globalThis.__CLOUD) {
   sheets = new Proxy({}, { get: (_, n) => wb.sheets.has(n) ? { name: n, data: wb.sheets.get(n).rows } : undefined });
   globalThis.__CLOUD.wb = wb;
 }
-const fn = new Function(...Object.keys(G), src + '\nreturn {doPost, doGet, setup, tick, hookSecret, connectHook, verseOfDay, prayDigestJob, weekDigestJob, rows:function(n){_cache={};return rows(n);}, resetCache:function(){_cache={};}};');
+const fn = new Function(...Object.keys(G), src + '\nreturn {doPost, doGet, setup, tick, courseReminders, hookSecret, connectHook, verseOfDay, prayDigestJob, weekDigestJob, rows:function(n){_cache={};return rows(n);}, resetCache:function(){_cache={};}};');
 const S = fn(...Object.values(G));
 
 function initData(user, sp) {
@@ -510,5 +510,38 @@ assert.strictEqual(call(petro, 'load').me.name, 'Петро Іваненко', '
   assert.strictEqual(call(admin,'load').admin.tests.find(n=>n.text==='Подяка без підпису').who,'');
 }
 
+// Онлайн-курси та профіль учасника.
+{
+  const join = {id:'ai',on:true,consent:true,alert:true};
+  const profile = {name:'Тест',level:'new',goal:'church',avatar:'wink'};
+  assert.ok(call(petro,'courseJoin',join).error);
+  assert.strictEqual(call(petro,'studySave',profile).study.goal,'church');
+  assert.ok(call(petro,'courseJoin',{...join,consent:false}).error);
+  const when = new Date(Date.now()+86400000);
+  const lesson = {title:'Практика',date:fmt(when,'','yyyy-MM-dd'),time:'15:30',link:'https://meet.google.com/abc-defg-hij'};
+  const course = {id:'ai',title:'ШІ',about:'Для всіх',capacity:1,open:true,plan:[lesson]};
+  assert.ok(call(petro,'courseSave',course).error);
+  assert.ok(call(admin,'courseSave',{...course,plan:[{...lesson,link:'http://invalid.test/'}]}).error);
+  assert.strictEqual(call(admin,'courseSave',course).courses[0].capacity,1);
+  assert.strictEqual(call(petro,'load').courses[0].plan[0].link,'');
+  let c = call(petro,'courseJoin',join).courses[0];
+  assert.ok(c.mine && c.plan[0].link===lesson.link && !c.people);
+  assert.strictEqual(call(petro,'courseJoin',join).courses[0].count,1);
+  assert.ok(call(petro,'studySave',{...profile,goal:''}).error);
+  assert.strictEqual(call(admin,'load').courses[0].people[0].level,'new');
+  call(anna,'studySave',profile);
+  assert.ok(call(anna,'courseJoin',join).error);
+  const n=sent.length,at=parseDate(lesson.date+' 15:05','Europe/Kyiv','yyyy-MM-dd HH:mm').getTime();
+  S.resetCache(); S.courseReminders(at); S.resetCache(); S.courseReminders(at);
+  assert.strictEqual(sent.length,n+1);
+  assert.strictEqual(call(petro,'courseJoin',{id:'ai',on:false}).courses[0].plan[0].link,'');
+  assert.strictEqual(call(anna,'courseJoin',{...join,alert:false}).courses[0].mine,true);
+  S.resetCache(); S.courseReminders(at);
+  assert.strictEqual(sent.length,n+1);
+  call(admin,'courseSave',{...course,open:false});
+  assert.strictEqual(call(anna,'courseJoin',{id:'ai',on:false}).courses[0].count,0);
+  assert.ok(call(petro,'courseJoin',join).error);
+  assert.strictEqual(call(admin,'courseSave',{...course,id:''}).courses.length,2);
+}
 console.log('ALL GOOD. messages sent:', sent.length, '| log rows:', (sheets.Log ? sheets.Log.data.length - 1 : 0));
 if (sheets.Log && sheets.Log.data.length > 1) console.log(sheets.Log.data.slice(1));
