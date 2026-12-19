@@ -451,5 +451,48 @@ assert.strictEqual(call(petro, 'load').me.name, 'Петро Іваненко', '
   assert.ok(/NOT_REGISTERED/.test(JSON.stringify(call({ id: 999111, first_name: 'Гість' }, 'ping'))), 'strangers are not counted');
 }
 
+// Знайомства, конфіденційність та огляд для адміністраторів.
+{
+  const a = call(admin, 'load').admin.stats.visits;
+  assert.ok(a.today >= 2 && a.week >= a.today && a.returning === null);
+  assert.strictEqual(call(admin, 'load').admin.stats.visits.today, a.today);
+  const initialStart = props.visitStart;
+  const day = n => new Date(Date.parse(initialStart + 'T00:00:00Z') - n * 86400000).toISOString().slice(0,10);
+  props.visitStart = day(13);
+  props['visits:' + day(8)] = JSON.stringify(['1001', '998899']);
+  assert.strictEqual(call(admin,'load').admin.stats.visits.returning, 1);
+  props.visitStart = initialStart;
+  delete props['visits:' + day(8)];
+  const start = sent.length;
+  let out = call(petro, 'request', { kind: 'hello', choice: 'group' });
+  assert.strictEqual(out.welcome.topic, 'Допомогти знайти домашню групу');
+  const count = sent.length;
+  assert.ok(count > start);
+  call(petro, 'request', { kind: 'hello', choice: 'chat' });
+  assert.strictEqual(sent.length, count);
+  assert.strictEqual(call(admin, 'load').welcome, null);
+  assert.strictEqual(call(petro, 'requestCancel', {kind:'hello'}).welcome, null);
+  call(petro, 'request', {kind:'hello', choice:'host'});
+  const entry = call(admin, 'load').admin.requests.find(r => r.kind === 'hello' && r.status === 'new');
+  assert.ok(entry.topic.includes('Готовність'));
+  call(admin, 'requestDone', {id:entry.id});
+  assert.strictEqual(call(petro, 'load').welcome, null);
+  const since = sent.length;
+  const need = call(anna, 'needNew', {text:'Тестова приватна потреба'}).needs.find(n => n.text === 'Тестова приватна потреба');
+  assert.strictEqual(need.vis, 'team');
+  assert.ok(!call(petro,'load').needs.some(n => n.id === need.id));
+  assert.ok(call(petro, 'pray', {id:need.id,on:true}).error);
+  assert.ok(call(admin, 'load').admin.stats.waiting > 0);
+  call(admin,'pray',{id:need.id,on:true});
+  call(anna,'needAnswered',{id:need.id});
+  assert.ok(!JSON.stringify(sent.slice(since)).includes(need.text));
+  call(anna,'needDel',{id:need.id});
+  const an = call(anna,'needNew',{text:'Без підпису',vis:'anon'}).needs.find(n => n.text==='Без підпису');
+  assert.strictEqual(call(petro,'load').needs.find(n=>n.id===an.id).who,'');
+  assert.strictEqual(call(admin,'load').admin.needs.find(n=>n.id===an.id).who,'');
+  call(anna,'testNew',{text:'Подяка без підпису',sign:'anon',consent:true});
+  assert.strictEqual(call(admin,'load').admin.tests.find(n=>n.text==='Подяка без підпису').who,'');
+}
+
 console.log('ALL GOOD. messages sent:', sent.length, '| log rows:', (sheets.Log ? sheets.Log.data.length - 1 : 0));
 if (sheets.Log && sheets.Log.data.length > 1) console.log(sheets.Log.data.slice(1));

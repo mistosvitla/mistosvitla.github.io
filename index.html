@@ -395,7 +395,7 @@ legend{font-weight:500;font-size:14px;padding:0;margin-bottom:8px}
 /* Benya on the home hill: says «baa» now and then, tap opens the comic tour */
 .h-lamb{position:absolute;right:14px;top:-50px;width:74px;height:74px;padding:0;border:0;background:none;z-index:2;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .h-lamb .cx-lamb{width:74px;height:74px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
-.h-say{position:absolute;right:50px;top:-16px;font:800 13px/1 'Nunito',var(--font-body);color:#fff;letter-spacing:.02em;white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,.35);opacity:0;transform-origin:100% 100%}
+.h-say{position:absolute;right:38px;top:-29px;font:800 13px/1 'Nunito',var(--font-body);color:#fff;letter-spacing:.02em;white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,.35);opacity:0;transform-origin:100% 100%}
 .h-waves{position:absolute;right:40px;top:6px;width:24px;height:24px;pointer-events:none}
 .h-waves i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.75);border-right-color:transparent;border-bottom-color:transparent;transform:rotate(-20deg) scale(.4);opacity:0}
 .h-lamb:active .cx-lamb{transform:scale(1.08,.9)}
@@ -1166,10 +1166,6 @@ i.add{font-style:italic;color:var(--muted)}
 .pr-spark{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:#FFF3D1;box-shadow:0 0 14px 6px rgba(255,210,122,.75);animation:prUp 2.4s cubic-bezier(.3,.6,.4,1) forwards}
 @keyframes prUp{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(0,-46vh) scale(.3);opacity:0}}
 @media (prefers-reduced-motion:reduce){.pr-orb,.pr-orb i{transition:none!important;transform:none!important}.pr-stage.in{animation:none}.pr-spark{animation-duration:.01s}}
-.nc-card{display:grid;grid-template-columns:78px 1fr;gap:14px;align-items:center;background:linear-gradient(135deg,#4B3BC9,#7B5CFF);color:#fff;border-radius:24px;padding:16px 18px 16px 12px;box-shadow:0 10px 28px rgba(75,59,201,.28)}
-.nc-art .cx-lamb{width:78px;height:78px}.nc-tx h2{font:800 20px/1.1 var(--font-display);letter-spacing:-.02em;margin:0 0 4px}.nc-tx p{margin:0 0 10px;font-size:14.5px;line-height:1.4;color:rgba(255,255,255,.88)}
-.nc-tx .row{align-items:center;gap:14px}.nc-tx .btn.accent{background:#fff;color:#3A2DB0;box-shadow:none}.nc-tx .link{color:rgba(255,255,255,.85)}
-:root[data-theme="dark"] .nc-card,:root:not([data-theme="light"]) .nc-card{box-shadow:none}
 .h-hint{position:absolute;right:62px;top:-10px;background:#fff;color:#17120A;font:700 12.5px/1 var(--font-body);padding:8px 11px;border-radius:14px 14px 4px 14px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.28);pointer-events:none}
 @media (prefers-reduced-motion:no-preference){.h-hint{animation:hintPulse 2.6s ease-in-out infinite}@keyframes hintPulse{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}}
 .nc-brief{background:var(--surface);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px}.nc-brief h2{margin:0}.nc-brief p{margin:0;font-size:16px;line-height:1.5}
@@ -1249,7 +1245,7 @@ i.add{font-style:italic;color:var(--muted)}
 }
 @media (max-width:360px){.myday{grid-template-columns:112px 1fr}}
 /* home hero: living sky */
-.sky{position:relative;margin:-2px -10px 0;height:min(66vh,520px);min-height:440px;border-radius:34px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:space-between;touch-action:pan-y;background:#0B1026;user-select:none;-webkit-user-select:none}
+.sky{position:relative;margin:-2px -10px 0;height:min(56vh,456px);min-height:418px;border-radius:34px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:space-between;touch-action:pan-y;background:#0B1026;user-select:none;-webkit-user-select:none}
 .sky canvas.scene{position:absolute;inset:0;width:100%;height:100%;margin:0}
 .sky-top{position:relative;padding:22px 22px 0;pointer-events:none;display:flex;flex-direction:column;align-items:flex-start}
 .sky-date{font:500 14.5px/1.2 var(--font-body);opacity:.86}
@@ -1265,7 +1261,8 @@ i.add{font-style:italic;color:var(--muted)}
 @media (prefers-reduced-motion:no-preference){.sky-wx .wt{animation:wxFloat 6s ease-in-out infinite}.sky-wx .wi{animation:wxFloat2 6s ease-in-out infinite}
  @keyframes wxFloat{0%,100%{transform:translateY(0) rotateX(8deg) rotateY(-10deg)}50%{transform:translateY(-4px) rotateX(2deg) rotateY(-4deg)}}
  @keyframes wxFloat2{0%,100%{transform:translate(0,-2px) scale(1)}50%{transform:translate(-3px,3px) scale(1.06)}}}
-.sky-top:has(.sky-wx) .sky-hi,.sky-top:has(.sky-wx) .sky-date{max-width:calc(100% - 130px)}
+.sky-top:has(.sky-wx) .sky-hi{max-width:100%;margin-top:14px;font-size:clamp(26px,8.4vw,36px);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;padding-bottom:4px}
+.sky-top:has(.sky-wx) .sky-date{max-width:calc(100% - 130px)}
 .sky-wxh{margin-top:10px;font:500 14px/1.35 var(--font-body);opacity:.9;max-width:78%;text-shadow:0 1px 12px rgba(0,0,0,.45)}
 .sky-wxs{display:inline-flex;align-items:center;gap:3px;margin-left:6px;white-space:nowrap}
 .sky-wxs svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -1498,6 +1495,30 @@ body.spl-on .peek{display:none}
 .cab-row{width:100%;display:flex;align-items:center;gap:10px;min-height:54px;padding:0 16px;border:0;border-radius:18px;background:var(--surface);color:var(--ink);font:inherit;text-align:left}
 .cab-row span{flex:1;font-weight:600}.cab-row b{font:800 15px/1 var(--font-display)}.cab-row em{font-style:normal;color:var(--muted);font-size:13.5px;max-width:50%;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cab-row>svg{width:16px;height:16px;fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none;opacity:.55}
+.h-lamb:has(.h-hint) .h-say{display:none}
+@media(max-width:350px){.sky-wx .wt{font-size:34px}.sky-top:has(.sky-wx) .sky-date{max-width:calc(100% - 100px)}.sky-wxh{font-size:12px}.meet-head h2{font-size:19px}}
+#app.is-busy .meet-b{pointer-events:none;opacity:.65}
+.meet{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px;display:grid;gap:12px}
+.meet-head,.meet-foot{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.meet-head{justify-content:flex-start}
+.meet-art{width:clamp(56px,18vw,80px);flex:none}
+.meet-head p{margin:4px 0 0;font-size:14px;line-height:1.4;color:var(--muted)}
+.meet-grid,.meet-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.meet-b,.meet-step{display:block;flex:none;min-height:48px;border:0;border-radius:15px;color:var(--ink);background:var(--paper);font:600 15px/1.3 var(--font-body);padding:12px;text-align:center;cursor:pointer;overflow-wrap:anywhere}
+.meet-b.primary,.meet-step[aria-pressed=true] span{color:var(--accent-ink);background:var(--accent)}
+.meet-b.plain{min-height:44px;background:transparent;padding:6px 0;color:var(--ink);font-size:14px}
+.meet-b.plain:last-child:not(:only-child){color:var(--muted)}
+.meet-foot{border-top:1px solid var(--line);margin-bottom:-8px;padding-top:3px}
+.meet-step{display:grid;grid-template-columns:30px 1fr;gap:6px 10px;align-items:center;text-align:left}
+.meet-step span{display:grid;place-items:center;border-radius:50%;width:30px;height:30px;background:var(--surface)}
+.meet-step em{grid-column:2;font:400 15px/1.5 var(--font-word);color:var(--muted)}
+.meet-step[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent)}
+.meet-b:active,.meet-step:active{opacity:.78}
+.meet-stats{grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;font-size:13px;overflow-wrap:anywhere}
+.meet-stats b{display:block;font:800 26px var(--font-display)}
+.meet-grid .meet-b{padding:10px 6px;font-size:14px}
+.sheet .note,.sheet .sub,.sheet h2,.sheet form{flex-shrink:0}
+
 </style>
 </head>
 <body>
@@ -1510,6 +1531,9 @@ var CONFIG={API_URL:'https://misto-svitla-api.gavanka.workers.dev',BOT_USERNAME:
 /* ======================================================================================================= */
 var tg=window.Telegram&&window.Telegram.WebApp;
 var LIVE=!!(tg&&tg.initData&&CONFIG.API_URL), DEMO=!LIVE;
+try{localStorage.removeItem('ms-cache');}catch(e){}
+var accountKey=LIVE?(tg.initDataUnsafe&&tg.initDataUnsafe.user?String(tg.initDataUnsafe.user.id):'telegram'):'demo';
+var stateKey='misto-svitla-v3:'+accountKey;
 var BLOCK=null, BLOCK_MSG='', D=null, busy=false;
 var TG='https://t.me/mistosvitlachurchkyiv', IG='https://www.instagram.com/mistosvitlachurch/',
     YT='https://www.youtube.com/user/infogorodsveta', FB='https://www.facebook.com/mistosvitlachurch/',
@@ -1606,16 +1630,22 @@ var PARENT={heaven:'play',devs:'play',room:'play',mission:'play'};
 function nav(v){if(TABS.indexOf(v)>-1){state.tab=v;state.sub=null;return true;}if(SUBS.indexOf(v)>-1){state.sub=v;state.tab=PARENT[v]||'more';return true;}return false;}
 var BASE_LIT=48, TRANSIENT=['bookOpen','sheet','sheetData','sel','pickBook','jump','cardAnim','confirm','bcText','img','dvNew','dvMirror','roomKey','roomPick','invites','wayAll'];
 
-function defaults(){return {bookPos:{},bookOpen:null,log:{},path:{},aseg:'events',confirm:null,bcText:'',img:null,q:'',lang:'uk',skin:'',sfx:true,tab:'today',sub:null,seg:{bible:'read',prayer:'needs',community:'serve',heaven:'os'},devs:{p:{},all:false},dvCard:null,day:null,name:'',
+function defaults(){return {bookPos:{},bookOpen:null,log:{},path:{},aseg:'visits',confirm:null,bcText:'',img:null,q:'',lang:'uk',skin:'',sfx:true,tab:'today',sub:null,seg:{bible:'read',prayer:'needs',community:'serve',heaven:'os'},devs:{p:{},all:false},dvCard:null,day:null,name:'',
   going:{},verseOn:false,verseAt:'',prayed:{},needs:[],testimonies:[],pastoral:null,step:{text:'',done:false},read:{},openBook:null,
-  bible:{b:0,c:5},hl:{},notes:{},marks:{},fs:1,cardDay:null,done:{},serve:{},skills:{},ads:[],hello:false,prSnd:true,ncSeen:false,ncHide:false,splHi:0,splLast:-1,bgLocal:null,visits:0,hsHide:0,hsNo:0,sermon:false,
+  bible:{b:0,c:5},hl:{},notes:{},marks:{},fs:1,cardDay:null,done:{},serve:{},skills:{},ads:[],meet:null,hello:false,prSnd:true,ncSeen:false,ncHide:false,splHi:0,splLast:-1,bgLocal:null,visits:0,hsHide:0,hsNo:0,sermon:false,
   thanks:{},wxLoc:null,sermSaved:{},
   sheet:null,sheetData:null,sel:null,pickBook:null,jump:null,cardAnim:false};}
 var state=defaults();
 function merge(s){var d=defaults();for(var k in d){if(TRANSIENT.indexOf(k)>-1)continue;if(s&&k in s&&s[k]!==undefined&&(s[k]!==null||d[k]===null))state[k]=s[k];}
   for(var q in d.seg)if(!state.seg[q])state.seg[q]=d.seg[q];}
-function load(){try{var s=JSON.parse(localStorage.getItem('misto-svitla-v3')||'null');if(s)merge(s);}catch(e){}}
-function save(){try{var o={};for(var k in state)if(TRANSIENT.indexOf(k)<0)o[k]=state[k];localStorage.setItem('misto-svitla-v3',JSON.stringify(o));}catch(e){}syncPersonal();}
+function load(){try{
+  var old=localStorage.getItem('misto-svitla-v3');
+  if(LIVE&&old&&!localStorage.getItem(stateKey)){
+    localStorage.setItem(stateKey,old);localStorage.removeItem('misto-svitla-v3');
+  }
+  var s=JSON.parse(localStorage.getItem(stateKey)||'null');if(s)merge(s);
+}catch(e){}}
+function save(){try{var o={};for(var k in state)if(TRANSIENT.indexOf(k)<0)o[k]=state[k];localStorage.setItem(stateKey,JSON.stringify(o));}catch(e){}syncPersonal();}
 
 function enT(uk){var E=window.EN;return (E&&E[uk])||uk;}
 /* English: the interface dictionary loads on demand; HeavenOS card texts and their references switch with the language */
@@ -1694,7 +1724,7 @@ var KINDS=['sunday','heaven','prayer','daily','leaders','teens','evenings'];
 var KIND_NAMES={sunday:['Синій','Синий'],heaven:['Помаранчевий','Оранжевый'],prayer:['Чорний','Чёрный'],daily:['Сірий','Серый'],leaders:['Рожевий','Розовый'],teens:['Жовтий','Жёлтый'],evenings:['Зелений','Зелёный']};
 var ROLES=['member','prayer','leader','minister','admin'];
 var ROLE_NAMES={member:['Учасник','Участник'],prayer:['Молитовна команда','Молитвенная команда'],leader:['Лідер групи','Лидер группы'],minister:['Служитель','Служитель'],admin:['Адміністратор','Администратор']};
-var REQ_NAMES={pastoral:['Розмова з пастором','Разговор с пастором'],serve:['Хоче служити','Хочет служить'],hello:['Хоче познайомитися','Хочет познакомиться']};
+var REQ_NAMES={pastoral:['Розмова з пастором','Разговор с пастором'],serve:['Хоче служити','Хочет служить'],hello:['Знайомство','Знакомство','Introduction']};
 var PERSONAL=['bookPos','log','path','read','notes','hl','marks','step','done','cardDay','skills','serve','verseOn','verseAt','fs','skin','sfx','lang','hello','pastoral','openBook','bible','devs','thanks','wxLoc','sermSaved','ncSeen','ncHide','prSnd'];
 var DEFAULT_SETTINGS={playlist:'',ytChannel:'UCmK9YFNcVwyrPgj060EM3-g',address_uk:'Київ, пр. Степана Бандери, 23, метро «Почайна»',address_ru:'Киев, пр. Степана Бандеры, 23, метро «Почайна»',map:'проспект Степана Бандери 23 Київ',
   mono:'4441 1110 4143 8320',monoJar:'',iban:'UA783052990000026005030102192',recipient:'РО РГ ХМЦ МІСТО СВІТЛА',edrpou:'19261358',purpose:'добровільні пожертвування',paypal:'centreofdm@gmail.com',
@@ -1740,7 +1770,7 @@ function roleCard(){var r=role();if(r==='member')return '';var can=(ROLE_CAN[r]|
     '<div class="row">'+(isLeaderRole()?'<button class="btn tint small" data-act="go" data-v="leader">'+x('Кабінет лідера','Кабинет лидера')+'</button><button class="btn tint small" data-act="go" data-v="heaven">'+x('Кімната групи','Комната группы')+'</button>':'')+(isAdmin()?'<button class="btn tint small" data-act="go" data-v="admin">'+x('Адмінка','Админка')+'</button>':'')+'</div></section>';}
 function isAdmin(){return role()==='admin';}
 function isLeaderRole(){return ['leader','minister','admin'].indexOf(role())>-1;}
-function applyD(){if(!D)return;if(D.bingo&&!bgBusy&&bgDirty())bgSync();if(D.online)ONLINE=D.online;
+function applyD(){if(!D)return;D.lit=Number(D.lit)||0;state.hello=!!D.welcome;if(D.bingo&&!bgBusy&&bgDirty())bgSync();if(D.online)ONLINE=D.online;
   D.settings=Object.assign({},DEFAULT_SETTINGS,D.settings||{});D.att=D.att||{};D.needs=D.needs||[];D.tests=D.tests||[];D.myTests=D.myTests||[];D.ads=D.ads||[];D.myAds=D.myAds||[];
   var ev=(D.events||[]).filter(function(e){return e.active!==false;});
   RULES=ev.filter(function(e){return e.type!=='dates'&&e.dow&&e.dow.length;}).map(function(e){return {id:e.id,dow:e.dow,time:e.time,kind:e.kind,title:lv(e.title)||{uk:'',ru:''},who:lv(e.who),where:lv(e.where),desc:lv(e.desc),link:e.link||''};});
@@ -1755,14 +1785,34 @@ function findNeed(id){var l=(D&&D.needs)||[];for(var i=0;i<l.length;i++)if(l[i].
 function attOf(key,it){var a=D&&D.att&&D.att[key];if(!a&&DEMO){var s=sampleAtt(key,it);return {n:s.n,names:s.names,mine:false};}return a?{n:a.n||0,names:a.names||[],mine:!!a.mine}:{n:0,names:[],mine:false};}
 function isGoing(key){var a=D&&D.att&&D.att[key];return !!(a&&a.mine);}
 function personalObj(){var o={};PERSONAL.forEach(function(k){o[k]=state[k];});return o;}
-var syncT=0,lastSync='';
-function syncPersonal(){if(!LIVE)return;clearTimeout(syncT);syncT=setTimeout(function(){var o=personalObj(),j=JSON.stringify(o);if(j===lastSync)return;
-  post('personal',{personal:o}).then(function(){lastSync=j;},function(e){toast(e.message||x('Не вдалося зберегти на сервері','Не удалось сохранить на сервере'));});},1200);}
-function cacheD(){if(!LIVE)return;try{localStorage.setItem('ms-cache',JSON.stringify(D));}catch(e){}}
+var syncT=0,lastSync='',syncReady=false;
+var syncing=false;
+function syncPersonal(){
+  if(!LIVE||!syncReady)return;
+  clearTimeout(syncT);syncT=setTimeout(flushPersonal,800);
+}
+function flushPersonal(){
+  if(!LIVE||!syncReady||syncing)return;
+  clearTimeout(syncT);
+  var o=personalObj(),j=JSON.stringify(o);
+  if(j===lastSync)return;
+  syncing=true;
+  post('personal',{personal:o}).then(function(){
+    lastSync=j;syncing=false;
+    if(JSON.stringify(personalObj())!==j)flushPersonal();
+  },function(e){syncing=false;toast(errText(e),1);});
+}
+document.addEventListener('visibilitychange',function(){if(document.hidden)flushPersonal();});
+window.addEventListener('pagehide',flushPersonal);
+function cacheD(){
+  if(!LIVE||!D)return;
+  // Лише опубліковані події.
+  try{localStorage.setItem('ms-events',JSON.stringify((D.events||[]).filter(function(e){return e.active!==false;}).map(function(e){return {title:e.title,time:e.time,kind:e.kind,dow:e.dow,dates:e.dates,type:e.type};})));}catch(e){}
+}
 
 function post(action,data){
   if(DEMO){try{return Promise.resolve(demoApi(action,data||{}));}catch(e){return Promise.reject(e);}}
-  return fetch(CONFIG.API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:action,initData:tg.initData},data||{}))})
+  return fetch(CONFIG.API_URL,{method:'POST',keepalive:action==='personal'&&document.hidden&&new Blob([JSON.stringify(data)]).size<58000,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:action,initData:tg.initData},data||{}))})
     .then(function(r){if(!r.ok)throw new Error(x('Сервер не відповідає. Спробуй ще раз','Сервер не отвечает. Попробуй ещё раз'));return r.json();})
     .then(function(j){if(j&&j.error)throw new Error(j.error);return j;});}
 function errText(e){var m=e&&e.message||'';if(/Failed to fetch|NetworkError|Load failed/i.test(m))return x('Немає зв’язку з сервером. Перевір інтернет','Нет связи с сервером. Проверь интернет');return m||x('Помилка, спробуй ще раз','Ошибка, попробуй ещё раз');}
@@ -1804,19 +1854,19 @@ function demoD(){if(!DS)demoInit();var lang=state.lang,tx=function(t){return t&&
   var pendT=DS.tests.filter(function(t){return t.status==='pending';}),pendA=DS.ads.filter(function(a){return a.status==='pending';});
   if(!DS.verses){DS.verses={};Object.keys(SEED_VERSES).forEach(function(k){DS.verses[k]=SEED_VERSES[k].map(function(v,i){return Object.assign({id:'sv'+k+'_'+i},v);});});demoSave();}
   if(!DS.sermons){DS.sermons=demoSermons();demoSave();}
-  return {bingo:demoMission(),sermons:clone(DS.sermons),way:demoWay(),verses:clone(DS.verses),rooms:demoRoomsList(),me:{id:'me',name:DS.me.name,role:DS.me.role,phone:DS.me.phone},settings:Object.assign({},DS.settings),events:clone(DS.events),att:att,needs:needs,lit:lit,
+  return {welcome:DS.requests.find(function(r){return r.kind==='hello'&&r.status==='new'&&r.who===meName;})||null,bingo:demoMission(),sermons:clone(DS.sermons),way:demoWay(),verses:clone(DS.verses),rooms:demoRoomsList(),me:{id:'me',name:DS.me.name,role:DS.me.role,phone:DS.me.phone},settings:Object.assign({},DS.settings),events:clone(DS.events),att:att,needs:needs,lit:lit,
     tests:DS.tests.filter(function(t){return t.status==='approved';}).map(function(t){return {id:t.id,text:tx(t.text),who:t.sign==='anon'?'':(t.mine?(DS.me.name||''):tx(t.who)),created:t.created,sample:!!t.sample};}),
     myTests:DS.tests.filter(function(t){return t.mine;}).map(function(t){return {id:t.id,text:tx(t.text),sign:t.sign,status:t.status};}),
     ads:DS.ads.filter(function(a){return a.status==='active'&&!a.mine;}).map(function(a){return {id:a.id,type:a.type,text:tx(a.text),area:a.area,who:tx(a.who),username:'',uid:'',sample:!!a.sample,created:a.created};}),
     myAds:DS.ads.filter(function(a){return a.mine;}).map(function(a){return {id:a.id,type:a.type,text:tx(a.text),area:a.area,status:a.status};}),
     personal:null,leader:leader,calls:DS.calls||{},today:iso(new Date()),
-    admin:{tests:pendT.map(function(t){return {id:t.id,text:tx(t.text),sign:t.sign,who:t.mine?meName:tx(t.who),created:t.created};}),
+    admin:{tests:pendT.map(function(t){return {id:t.id,text:tx(t.text),sign:t.sign,who:t.sign==='anon'?'':t.mine?meName:tx(t.who),created:t.created};}),
       ads:pendA.map(function(a){return {id:a.id,type:a.type,text:tx(a.text),area:a.area,who:a.mine?meName:tx(a.who),created:a.created};}),
-      needs:needs.slice(0,40).map(function(n){return {id:n.id,text:n.text,vis:n.vis,who:n.mine?meName:(n.who||x('Анонімно','Анонимно')),created:n.created};}),
+      needs:needs.slice(0,40).map(function(n){return {id:n.id,text:n.text,vis:n.vis,who:n.vis==='anon'?'':n.mine?meName:(n.who||x('Анонімно','Анонимно')),created:n.created};}),
       requests:DS.requests.slice().sort(function(a,b){return (a.status==='new'?0:1)-(b.status==='new'?0:1)||b.created-a.created;}),
       users:[{id:'me',name:meName+' ('+x('демо','демо')+')',phone:DS.me.phone,username:'',role:DS.me.role,created:Date.now(),skills:Object.keys(state.skills||{}),serve:Object.keys(state.serve||{})}]
         .concat(DS.users.map(function(u){return {id:u.id,name:lang==='ru'?u.name_ru:u.name,phone:u.phone,username:u.username,role:u.role,created:u.created,skills:u.skills,serve:u.serve,src:u.src||''};})),
-      stats:{users:DS.users.length+1,week:lit,newRequests:DS.requests.filter(function(r){return r.status==='new';}).length}}};}
+      stats:{visits:{today:7,week:10,returning:6,start:'DEMO'},waiting:needs.filter(function(n){return !n.n&&!n.answered;}).length,welcome:DS.requests.filter(function(r){return r.kind==='hello'&&r.status==='new';}).length,users:DS.users.length+1,week:lit,newRequests:DS.requests.filter(function(r){return r.status==='new';}).length}}};}
 function demoErr(m){throw new Error(m);}
 function demoSermons(){var sun=nextSundayIso(),prev=iso(addDays(fromIso(sun),-7));
   return [{id:'sm2',date:sun,time:'11:00',title:{uk:'Що з нами буде?',ru:'Что с нами будет?'},speaker:'',verse:'Ісаї 43:19',ask:'Ким ми стаємо, поки чекаємо, що все зміниться?\nЧи зможемо ми ще мріяти, любити, чути Бога й відгукуватися на Його поклик?',text:'',status:'announce'},
@@ -1844,7 +1894,7 @@ function demoApi(a,d){if(!DS)demoInit();if(a==='roleInvite')return {role:d.role,
   if(a==='verseDel'){Object.keys(DS.verses||{}).forEach(function(k){DS.verses[k]=DS.verses[k].filter(function(v){return v.id!==d.id;});});}
   if(a==='going'){if(d.on)DS.going[d.key]=1;else delete DS.going[d.key];}
   if(a==='pray'){var n=by(DS.needs,d.id);if(n&&!!n.prayed!==!!d.on){n.prayed=!!d.on;n.n+=d.on?1:-1;}}
-  if(a==='needNew'){if(!String(d.text||'').trim())demoErr(x('Заповніть поле «Про що молитися»','Заполните поле «О чём молиться»'));DS.needs.unshift({id:'n'+now,text:String(d.text).trim(),who:me,vis:d.vis||'all',n:0,prayed:false,mine:true,created:now});}
+  if(a==='needNew'){if(!String(d.text||'').trim())demoErr(x('Заповніть поле «Про що молитися»','Заполните поле «О чём молиться»'));DS.needs.unshift({id:'n'+now,text:String(d.text).trim(),who:me,vis:d.vis||'team',n:0,prayed:false,mine:true,created:now});}
   if(a==='needAnswered'){var n2=by(DS.needs,d.id);if(n2)n2.answered=true;}
   if(a==='needDel')DS.needs=DS.needs.filter(function(q){return q.id!==d.id;});
   if(a==='testNew'){if(!d.consent)demoErr(x('Потрібна згода на публікацію','Нужно согласие на публикацию'));DS.tests.unshift({id:'t'+now,text:String(d.text||'').trim(),sign:d.sign,status:'pending',mine:true,created:now});
@@ -1852,6 +1902,7 @@ function demoApi(a,d){if(!DS)demoInit();if(a==='roleInvite')return {role:d.role,
   if(a==='testDel')DS.tests=DS.tests.filter(function(q){return q.id!==d.id;});
   if(a==='adNew')DS.ads.unshift({id:'a'+now,type:d.type,text:String(d.text||'').trim(),area:d.area||'',status:DS.me.role==='admin'?'active':'pending',mine:true,created:now});
   if(a==='adDel')DS.ads=DS.ads.filter(function(q){return q.id!==d.id;});
+  if(a==='request'&&d.kind==='hello'){d.topic=MEET[d.choice||'door'][0];d.contact='Telegram';}
   if(a==='request')DS.requests.unshift({id:'r'+now,kind:d.kind,topic:d.topic||'',contact:d.contact||'',status:'new',created:now,who:me,phone:DS.me.phone,username:''});
   if(a==='requestCancel')DS.requests=DS.requests.filter(function(r){return !(r.who===me&&r.kind===d.kind&&r.status==='new'&&(!d.topic||r.topic===d.topic));});
   if(a==='presence'){var pk=d.key+'|'+d.userId;if(d.on)DS.present[pk]=1;else delete DS.present[pk];}
@@ -1906,7 +1957,7 @@ function openDeepLink(){var spm=String((tg&&tg.initDataUnsafe&&tg.initDataUnsafe
   var hr=(location.hash||'').replace('#','');if(hr.indexOf('room=')===0){openRoom(decodeURIComponent(hr.slice(5)));return;}var m=String(location.search).match(/[?&]v=(\d+):(\d+):(\d+)/);if(m){openBible([+m[1],+m[2],+m[3]]);render();}}
 var lastLoad=0,deepDone=false;
 /* Refresh shared data when the person comes back to the app (Telegram keeps it alive in the background). */
-document.addEventListener('visibilitychange',function(){if(!LIVE||document.hidden||BLOCK||busy||Date.now()-lastLoad<30000)return;lastLoad=Date.now();post('load').then(function(nd){D=nd;applyD();cacheD();render();}).catch(function(){});});
+document.addEventListener('visibilitychange',function(){if(!LIVE||document.hidden||BLOCK||busy||state.sheet||document.querySelector('textarea:focus,input:focus')||Date.now()-lastLoad<30000)return;lastLoad=Date.now();post('load').then(function(nd){D=nd;applyD();cacheD();render();}).catch(function(){});});
 /* ---------- guest page: what people see outside Telegram (Instagram bio, Google, a QR on a flyer) ---------- */
 var GUEST=false;
 function guestSrc(){var m=String(location.search).match(/[?&]src=([a-z0-9]{1,20})(?:&|$)/);return m?m[1]:'site';}
@@ -1925,7 +1976,7 @@ function guestView(){var now=new Date(),up=[],sun=null;
   var rows=up.map(function(o){var it=o.it,d=o.d;return '<li class="ev"><span class="date-big">'+d.getDate()+'.'+pad2(d.getMonth()+1)+'<small>'+it.time+'</small></span><div><h3>'+esc(L(it.title))+'</h3>'+
     '<p class="sub">'+WD[state.lang][d.getDay()]+(it.link?', '+x('онлайн','онлайн','online'):it.who?', '+esc(L(it.who)):'')+'</p>'+(it.desc?'<p class="sub">'+esc(L(it.desc))+'</p>':'')+'</div></li>';}).join('');
   var first=[[x('Приходь таким, як є','Приходи таким, как есть','Come as you are'),x('Костюм не обов’язковий, усмішка бажана.','Костюм не обязателен, улыбка желательна.','No dress code, smiles welcome.')],
-    [x('Тебе зустрінуть','Тебя встретят','Someone will meet you'),x('У застосунку в розділі «Я тут новий» натисни «Хочу, щоб мене зустріли». Служитель напише тобі й зустріне в неділю.','В приложении в разделе «Я здесь новый» нажми «Хочу, чтобы меня встретили». Служитель напишет тебе и встретит в воскресенье.','In the app, open «I am new here» and tap «I want to be met». A minister will message you and meet you on Sunday.')],
+    [x('Мій запит','Мой запрос','My request'),x('У застосунку в розділі «Я тут новий» натисни «Хочу, щоб мене зустріли». Служитель напише тобі й зустріне в неділю.','В приложении в разделе «Я здесь новый» нажми «Хочу, чтобы меня встретили». Служитель напишет тебе и встретит в воскресенье.','In the app, open «I am new here» and tap «I want to be met». A minister will message you and meet you on Sunday.')],
     [x('Не з Києва?','Не из Киева?','Not in Kyiv?'),x('Служіння можна дивитися наживо на YouTube, а молитися разом — з будь-якого міста.','Служение можно смотреть вживую на YouTube, а молиться вместе — из любого города.','Watch the service live on YouTube and pray with us from any city.')]];
   return '<main id="main" class="guest">'+
    '<div class="g-top"><span class="mark">Місто <b>Світла</b></span>'+langSwitch()+'</div>'+
@@ -1991,11 +2042,11 @@ document.addEventListener('visibilitychange',function(){if(document.hidden)splAw
 function boot(){
   splShow();
   if(LIVE){try{tg.ready();tg.expand();if(tg.BackButton)tg.BackButton.onClick(goBack);if(tg.disableVerticalSwipes)tg.disableVerticalSwipes();tgTheme();state.visits=(state.visits||0)+1;save();checkHome();if(tg.onEvent)tg.onEvent('homeScreenAdded',function(){homeAdded=true;render();});if(tg.onEvent)tg.onEvent('themeChanged',function(){tgTheme();render();});}catch(e){}
-    if(!D){try{var c=JSON.parse(localStorage.getItem('ms-cache')||'null');if(c&&c.me){D=c;applyD();}}catch(e){}}
+    syncReady=false;
     if(D){BLOCK=null;}else BLOCK='loading';render();
     lastLoad=Date.now();post('load').then(function(nd){D=nd;applyD();cacheD();
         if(D.personal&&Object.keys(D.personal).length){PERSONAL.forEach(function(k){if(D.personal[k]!==undefined&&D.personal[k]!==null)state[k]=D.personal[k];});}
-        lastSync=JSON.stringify(personalObj());save();BLOCK=null;render();openDeepLink();})
+        state.hello=!!D.welcome;syncReady=true;lastSync=JSON.stringify(personalObj());save();BLOCK=null;render();openDeepLink();})
       .catch(function(e){BLOCK_MSG=e&&e.message||'';if(BLOCK_MSG==='NOT_REGISTERED')BLOCK='register';else if(!D)BLOCK='error';else{BLOCK=null;toast(x('Немає зв’язку, показую збережене','Нет связи, показываю сохранённое'));}render();});
     return;}
   if(CONFIG.API_URL&&!/[?&]demo=1/.test(location.search)){guestStart();return;}
@@ -2434,6 +2485,91 @@ function weekKey(){return iso(monday(new Date()));}
 function todayCard(){var n=Math.round((monday(new Date())-monday(fromIso(CARD_START)))/6048e5);return ((n%36)+36)%36+1;}
 function cardOpen(){return state.cardDay===weekKey();}
 
+/* Знайомства: прохання бачать адміністратори, позначки лишаються на пристрої. */
+var MEET={
+  chat:['Спершу листування','Сначала переписка','Start with a message'],
+  door:['Зустріти біля входу','Встретить у входа','Meet me at the entrance'],
+  group:['Допомогти знайти домашню групу','Помочь найти домашнюю группу','Help me find a small group'],
+  host:['Готовність зустрічати людей','Готовность встречать людей','I can welcome others']
+};
+function meetTopic(t){
+  var k=Object.keys(MEET).filter(function(k){return MEET[k][0]===t;})[0];
+  return nm(MEET[k||'door']);
+}
+function meetTitle(){return x('Познайомимось?','Познакомимся?','Let’s meet');}
+function meetArt(){
+  return '<svg class="meet-art" viewBox="0 0 92 72" aria-hidden="true"><g transform="rotate(-10 32 32)"><path fill="#5365dc" d="M3 28C3 1 58-1 58 28c0 16-16 22-32 20L10 56l4-13Q3 39 3 28Z"/><path d="M20 27q9 12 19 0" stroke="white" fill="none" stroke-linecap="round" stroke-width="3"/></g><g transform="rotate(8 65 45)"><path fill="#ffbe65" d="M36 44c0-25 53-26 53 0q0 11-11 16l4 10-15-7Q36 66 36 44Z"/><path d="M54 43q8 11 17 0" stroke="#522618" fill="none" stroke-linecap="round" stroke-width="3"/></g><path d="m68 1 2.5 8L78 12l-7.5 2.5L68 22l-3-7.5-7-2.5 7-3Z" fill="#f99c44"/></svg>';
+}
+function meetBtn(a,v,label,style){
+  return '<button type="button" class="meet-b '+(style||'')+'" data-act="'+a+'" data-v="'+v+'">'+label+'</button>';
+}
+function meetProgress(){return state.meet&&state.meet.week===msWeek()?state.meet:{week:msWeek(),marks:[false,false,false]};}
+function meetCard(){
+  var m=meetProgress(),w=D.welcome,n=m.marks.filter(Boolean).length;
+  if(m.hide&&!w)return meetBtn('sheet','care',x('Мені потрібна підтримка','Мне нужна поддержка','I need support'),'plain');
+  return '<section class="meet"><div class="meet-head">'+meetArt()+'<div><h2>'+(w?x('Запит надіслано','Запрос отправлен','Request sent'):meetTitle())+'</h2><p>'+(w?meetTopic(w.topic):x('Попроси зустріти тебе або обери слова для першої розмови.','Попроси встретить тебя или подбери слова для первой беседы.','Ask someone to meet you or find the words for a first conversation.'))+'</p></div></div>'+
+    '<div class="meet-grid">'+meetBtn('sheet','welcome',w?x('Мій запит','Мой запрос','My request'):x('Як познайомитись','Как познакомиться','Ways to meet'),'primary')+
+    meetBtn('sheet','steps',x('Кроки на тиждень','Шаги на неделю','Weekly steps')+(n?' · '+n+'/3':''))+'</div>'+
+    '<div class="meet-foot">'+meetBtn('sheet','care',x('Мені потрібна підтримка','Мне нужна поддержка','I need support'),'plain')+
+    (w?'':meetBtn('meetHide','',x('Не зараз','Не сейчас','Not now'),'plain'))+'</div></section>';
+}
+function meetSheet(){
+  var w=D.welcome;
+  if(w)return '<h2>'+x('Запит надіслано','Запрос отправлен','Request sent')+'</h2><strong>'+meetTopic(w.topic)+'</strong><p class="sub">'+
+    x('Адміністратори бачать запит. Домовтеся про деталі в Telegram. Зустріч ще не підтверджена.','Администраторы видят запрос. Договоритесь о деталях в Telegram. Встреча ещё не подтверждена.','Admins can see your request. Agree on the details in Telegram. A meeting is not confirmed yet.')+'</p>'+
+    meetBtn('close','',x('Зрозуміло','Понятно','Got it'),'primary')+meetBtn('meetCancel','',x('Відкликати запит','Отозвать запрос','Withdraw request'));
+  return '<h2>'+meetTitle()+'</h2><p class="sub">'+x('Обери, як тобі комфортно почати.','Выбери, как тебе комфортно начать.','Choose a comfortable way to start.')+'</p>'+
+    meetBtn('meetPick','chat',nm(MEET.chat))+meetBtn('meetPick','door',x('Хочу, щоб мене зустріли біля входу','Хочу, чтобы меня встретили у входа','Meet me at the entrance'))+
+    meetBtn('meetPick','group',x('Шукаю домашню групу','Ищу домашнюю группу','Find a small group'))+
+    meetBtn('meetPick','host',x('Можу зустрічати інших','Могу встречать других','I can welcome others'))+
+    meetBtn('sheet','steps',x('Спробую самостійно · підказки','Попробую самостоятельно · подсказки','I’ll try on my own · tips'),'plain');
+}
+function meetConfirm(){
+  return '<h2>'+nm(MEET[state.sheetData])+'</h2><p class="sub">'+x('Адміністратори побачать вибір, твоє ім’я, телефон і нік у Telegram, щоб зв’язатися з тобою. У спільній стрічці нічого не з’явиться.','Администраторы увидят выбор, твоё имя, телефон и ник в Telegram, чтобы связаться с тобой. В общей ленте ничего не появится.','Admins will see your choice, name, phone number and Telegram username to contact you. Nothing will appear in the public feed.')+'</p>'+
+    (DEMO?'<p class="note">'+x('Демо. Запит залишиться на пристрої.','Демо. Запрос останется на устройстве.','Demo. The request stays on this device.')+'</p>':'')+
+    meetBtn('meetSend','',x('Надіслати запит','Отправить запрос','Send request'),'primary')+meetBtn('sheet','welcome',x('Обрати інше','Выбрать другое','Change choice'));
+}
+function careSheet(){
+  return '<h2>'+x('Як тебе підтримати?','Как тебя поддержать?','How can we help?')+'</h2>'+
+    meetBtn('sheet','need',x('Попросити про молитву','Попросить о молитве','Ask for prayer'))+
+    meetBtn('careGo','pastor',x('Поговорити з пастором','Поговорить с пастором','Talk to a pastor'))+
+    meetBtn('sheet','welcome',x('Знайти групу або познайомитися','Найти группу или познакомиться','Find a group or meet someone'))+
+    meetBtn('go','newcomer',x('Я вперше тут · екскурсія з Бенею','Я впервые здесь · экскурсия с Беней','First visit · tour with Benya'));
+}
+function stepSheet(){
+  var m=meetProgress(),n=m.marks.filter(Boolean).length;
+  var choices=[
+    [x('Привітайся з кимось поруч','Поздоровайся с кем-то рядом','Say hello to someone nearby'),
+     x('Привіт! Я тут ще мало кого знаю. Як тебе звати?','Привет! Я здесь ещё мало кого знаю. Как тебя зовут?','Hi! I don’t know many people here yet. What’s your name?')],
+    [x('Запропонуй місце поруч','Предложи место рядом','Offer a seat'),
+     x('Тут вільно. Хочеш сісти разом?','Здесь свободно. Хочешь сесть вместе?','This seat is free. Want to sit together?')],
+    [x('Запроси на чай після служіння','Пригласи на чай после служения','Invite someone for tea'),
+     x('Я йду на чай. Хочеш зі мною?','Я иду на чай. Хочешь со мной?','I’m getting tea. Would you like to join me?')],
+    [x('Напиши знайомій людині','Напиши знакомому человеку','Send a message'),
+     x('Як добре, що ми познайомились! Як твій тиждень?','Как хорошо, что мы познакомились! Как твоя неделя?','It was lovely meeting you! How is your week going?')],
+    [x('Подякуй за маленьку річ','Поблагодари за мелочь','Thank someone'),
+     x('Дякую за усмішку на вході. Мені стало спокійніше.','Спасибо за улыбку у входа. Мне стало спокойнее.','Thanks for smiling at the door. It helped me feel at home.')],
+    [x('Запитай про неділю','Спроси о воскресенье','Ask about Sunday'),
+     x('Що тобі найбільше запам’яталося з проповіді?','Что тебе больше всего запомнилось из проповеди?','What stayed with you from the sermon?')]
+  ];
+  var week=Math.floor(Date.parse(m.week)/604800000), extra=[2,4,5][week%3];
+  return '<h2>'+x('Кроки назустріч','Шаги навстречу','Reaching out')+' · '+n+'/3</h2><p class="sub">'+
+    x('Обери хоча б один, коли будеш готовий. Якщо людина хоче тиші, просто усміхнись.','Выбери хотя бы один, когда будешь готов. Если человек хочет тишины, просто улыбнись.','Try one when you feel ready. If someone prefers quiet, a smile is enough.')+'</p>'+
+    [choices[0],choices[week%2?3:1],choices[extra]].map(function(c,i){
+      return '<button class="meet-step" data-act="meetMark" data-v="'+i+'" aria-pressed="'+m.marks[i]+'"><span aria-hidden="true">'+(m.marks[i]?'✓':i+1)+'</span><strong>'+c[0]+'</strong><em>«'+c[1]+'»</em></button>';
+    }).join('')+'<p class="note">'+x('Торкнись після розмови. Позначки лише на цьому пристрої, до понеділка.','Нажми после разговора. Отметки только на этом устройстве, до понедельника.','Tap after a conversation. Marks stay on this device until Monday.')+'</p>'+
+    meetBtn('sheet','welcome',x('Хочу, щоб мені написали','Хочу, чтобы мне написали','I’d like someone to contact me'),'plain');
+}
+function visitPanel(S){
+  var a=S.visits;if(!a)return '';
+  return '<section class="meet"><h2>'+x('Спільнота','Сообщество','Community')+'</h2><div class="meet-stats">'+
+    [[a.today,x('Сьогодні','Сегодня','Today')],[a.week,x('За 7 днів','За 7 дней','7 days')],[a.returning==null?'—':a.returning,x('Повернулися','Вернулись','Returned')]].map(function(c){return '<div><b>'+c[0]+'</b>'+c[1]+'</div>';}).join('')+'</div><p class="note">'+
+    x('Унікальні відвідувачі з ','Уникальные посетители с ','Unique visitors since ')+esc(a.start||'')+'. '+
+    x('Повернулися — заходили в обидва останні 7-денні періоди. Показник з’явиться на 14-й день.','Вернулись — заходили в оба последних 7-дневных периода. Показатель появится на 14-й день.','Returned means active in both 7-day periods. Available on day 14.')+'</p>'+
+    meetBtn('aseg','req',x('Знайомства в очікуванні','Знакомства в ожидании','Pending introductions')+' · '+S.welcome)+
+    meetBtn('careGo','needs',x('Без позначки про молитву','Без отметки о молитве','No prayers marked')+' · '+S.waiting)+'</section>';
+}
+
 function vToday(){var now=new Date(),t0=day0(now),sel=state.day?fromIso(state.day):t0;
   var mon=addDays(t0,-((t0.getDay()+6)%7)),week='';
   if(sel<mon||sel>addDays(mon,6))sel=t0;
@@ -2446,14 +2582,14 @@ function vToday(){var now=new Date(),t0=day0(now),sel=state.day?fromIso(state.da
       (it.who||it.where?'<p class="when">'+(it.who?L(it.who):L(it.where))+'</p>':'')+'<div class="row">'+goingBtn(key)+'<button class="btn tint small" data-act="meet" data-v="'+key+'">'+x('Хто буде','Кто будет')+'</button></div>';}
   var items=dayItems(sel),v=verseOfDay(now),cn=weekCard(),open=cardOpen();
   var soon=SPECIALS.filter(function(s){return occDate(s.dates[s.dates.length-1],s.time)>now;});
-  var nc=ncCard();return hero2(now,nx)+(nc||hsCard())+shareCard()+homeDay()+
+  return hero2(now,nx)+meetCard()+homeDay()+
    '<section class="stack"><div class="between"><h2>'+x('Цей тиждень','Эта неделя')+'</h2><button class="link" data-act="go" data-v="events">'+x('Увесь місяць','Весь месяц')+'</button></div>'+
      '<div class="week">'+week+'</div><ul class="mts">'+items.map(function(q){return mtRow(q,sel);}).join('')+'</ul></section>'+
    (soon.length?'<section class="stack"><h2>'+x('Не пропусти','Не пропусти')+'</h2><ul class="list">'+soon.map(specialRow).join('')+'</ul></section>':'')+
    missionToday()+sermonToday()+
    '<section class="word"><p class="scripture">'+L(v.t)+'</p><p class="ref">'+L(v.ref)+'</p>'+
      '<div class="row"><button class="btn tint small" data-act="bible" data-v="'+v.loc.join(':')+'">'+x('Читати розділ','Читать главу')+'</button><button class="btn tint small" data-act="verseImg">'+x('Картинка для сторіс','Картинка для сторис')+'</button></div>'+
-     verseRow()+'</section>'+thanksCard();}
+     verseRow()+'</section>'+thanksCard()+hsCard()+shareCard();}
 
 function specialRow(s){var now=new Date(),btns=s.link?'<a class="going" href="'+esc(s.link)+'" target="_blank" rel="noopener">'+x('Відкрити','Открыть')+'</a>':s.dates.filter(function(dt){return occDate(dt,s.time)>now;}).map(function(dt){var key=s.id+'@'+dt,on=isGoing(key);
     if(s.dates.length===1)return goingBtn(key);
@@ -2938,8 +3074,10 @@ function leaveRoom(){clearTimeout(roomTimer);state.roomKey=null;nav('heaven');se
 /* ---------- Провідник: offline companion (no AI). Recognises topics by word stems, answers from guide.js,
    always backs advice with a verse taken from the app's own Bible files, and switches to a crisis mode with
    real phone numbers when a message suggests danger. The conversation stays on this device only. ---------- */
-var GKEY='misto-guide-v1',gLoad='',G={m:[],topic:null,mode:null,seen:{},n:0},gTyping=false,gScroll=false;
-try{var gs=JSON.parse(localStorage.getItem(GKEY)||'null');if(gs&&gs.m)G=gs;}catch(e){}
+var GKEY='misto-guide-v1:'+accountKey,gLoad='',G={m:[],topic:null,mode:null,seen:{},n:0},gTyping=false,gScroll=false;
+try{if(LIVE&&localStorage.getItem('misto-guide-v1')&&!localStorage.getItem(GKEY)){
+  localStorage.setItem(GKEY,localStorage.getItem('misto-guide-v1'));localStorage.removeItem('misto-guide-v1');
+}var gs=JSON.parse(localStorage.getItem(GKEY)||'null');if(gs&&gs.m)G=gs;}catch(e){}
 function gSave(){try{if(G.m.length>80)G.m=G.m.slice(-80);localStorage.setItem(GKEY,JSON.stringify(G));}catch(e){}}
 function loadGuide(){if(window.GUIDE||gLoad)return;gLoad='loading';var sc=document.createElement('script');sc.src='guide.js';
   sc.onload=function(){gLoad='ok';gCompile();if(state.tab==='guide'&&!state.sub)render();};sc.onerror=function(){gLoad='error';render();};document.head.appendChild(sc);}
@@ -3228,7 +3366,7 @@ function stepCard(){var s=state.step;
     '<div class="row"><button class="going" data-act="stepDone" aria-pressed="'+s.done+'">'+(s.done?CHECK:'')+x('Зроблено','Сделано')+'</button>'+
     '<button class="link" data-act="stepEdit">'+x('Новий крок','Новый шаг')+'</button></div></section>';}
 
-function visLabel(v){return v==='team'?x('Лише молитовна команда','Только молитвенная команда'):v==='anon'?x('Вся церква, анонімно','Вся церковь, анонимно'):x('Вся церква, з ім’ям','Вся церковь, с именем');}
+function visLabel(v){return v==='team'?x('Команда, служителі й адміністратори','Команда, служители и администраторы','Prayer team, ministers and admins'):v==='anon'?x('Усі учасники · без імені','Все участники · без имени','All members · unnamed'):x('Вся церква, з ім’ям','Вся церковь, с именем');}
 /* ---------- «A minute of stillness»: full-screen prayer. Breathe with the light (4 s in, 6 s out), then pray for each request. ---------- */
 var PR=null;
 function prVerse(ref){for(var i=0;i<VERSES.length;i++)if(VERSES[i].ref.uk===ref)return '<p class="pr-word">«'+esc(L(VERSES[i].t))+'»</p><p class="pr-ref">'+esc(L(VERSES[i].ref))+'</p>';return '';}
@@ -3289,7 +3427,7 @@ function vPrayer(){var s=state.seg.prayer,body='',needs=(D&&D.needs)||[],bk=stat
   if(s==='needs'){
     var mine=needs.filter(function(n){return n.mine;}).map(function(n){return '<li><div class="head"><p>'+esc(n.text)+'</p>'+(n.answered?'<span class="tag t-give">'+x('Бог відповів','Бог ответил')+'</span>':'')+'</div><p class="note">'+visLabel(n.vis)+', '+x('молилися ','молились ')+n.n+'</p>'+
       '<div class="row">'+(n.answered?'':'<button class="btn tint small" data-act="answered" data-v="'+n.id+'">'+x('Бог відповів','Бог ответил')+'</button>')+'<button class="link" data-act="delNeed" data-v="'+n.id+'">'+x('Видалити','Удалить')+'</button></div></li>';}).join('');
-    var all=needs.filter(function(n){return !n.mine;}).map(function(n){
+    var all=needs.filter(function(n){return !n.mine;}).sort(function(a,b){return Number(a.answered)-Number(b.answered)||a.n-b.n||a.created-b.created;}).map(function(n){
       return '<li><div class="head"><p>'+esc(n.text)+'</p>'+(n.sample?'<span class="tag">'+x('Приклад','Пример')+'</span>':n.answered?'<span class="tag t-give">'+x('Бог відповів','Бог ответил')+'</span>':n.vis==='team'?'<span class="tag">'+x('Для команди','Для команды')+'</span>':'')+'</div><p class="note">'+(n.who?esc(n.who):x('Анонімно','Анонимно'))+', '+x('молилися ','молились ')+n.n+'</p>'+
       '<div class="row"><button class="going" data-act="pray" data-v="'+n.id+'" aria-pressed="'+n.prayed+'">'+(n.prayed?CHECK:'')+x('Я помолився','Я помолился')+'</button>'+(isAdmin()?'<button class="link mod-x" data-act="modDel" data-v="need:'+n.id+'">'+(state.confirm==='md:need:'+n.id?x('Точно прибрати?','Точно убрать?'):x('Прибрати','Убрать'))+'</button>':'')+'</div></li>';}).join('');
     body='<button class="btn accent wide" data-act="sheet" data-v="need">'+x('Написати молитовну потребу','Написать молитвенную нужду')+'</button>'+
@@ -3305,9 +3443,9 @@ function vPrayer(){var s=state.seg.prayer,body='',needs=(D&&D.needs)||[],bk=stat
       '<p class="note">'+x('Свідчення публікується лише після модерації та зі згоди автора. Автор може забрати його будь-коли.','Свидетельство публикуется только после модерации и с согласия автора. Автор может забрать его в любой момент.')+'</p></section>';
   }else{
     body=state.pastoral?'<section class="card"><span class="tag t-give">'+x('Заявку надіслано','Заявка отправлена')+'</span><h2>'+esc(state.pastoral.topic)+'</h2>'+
-      '<p class="sub">'+x('Зв’язок: ','Связь: ')+esc(state.pastoral.contact)+'. '+x('Заявку бачать лише служителі. Тобі напишуть або подзвонять.','Заявку видят только служители. Тебе напишут или позвонят.')+'</p>'+
+      '<p class="sub">'+x('Зв’язок: ','Связь: ')+esc(state.pastoral.contact)+'. '+x('Запит бачать служителі й адміністратори.','Запрос видят служители и администраторы.','Ministers and admins can see your request.')+'</p>'+
       '<div class="row"><button class="btn tint small" data-act="delPastoral">'+x('Скасувати заявку','Отменить заявку')+'</button></div></section>':
-      '<section class="card"><h2>'+x('Поговорити з пастором','Поговорить с пастором')+'</h2><p class="sub">'+x('Заявку бачать лише служителі. Деталі не потрібні: про все поговорите особисто.','Заявку видят только служители. Детали не нужны: обо всём поговорите лично.')+'</p>'+
+      '<section class="card"><h2>'+x('Поговорити з пастором','Поговорить с пастором')+'</h2><p class="sub">'+x('Тему й контакти отримають служителі та адміністратори. Деталі обговорите особисто.','Тему и контакты получат служители и администраторы. Детали обсудите лично.','Ministers and admins will receive your topic and contact details. Discuss the details in private.')+'</p>'+
       '<form data-form="pastoral" class="stack"><label class="f" for="p-topic">'+x('Про що','О чём')+'<select id="p-topic" name="topic"><option>'+x('Особиста зустріч з пастором','Личная встреча с пастором')+'</option><option>'+x('Духовна підтримка','Духовная поддержка')+'</option><option>'+x('Сімейне питання','Семейный вопрос')+'</option></select></label>'+
       '<label class="f" for="p-contact">'+x('Як з тобою зв’язатися','Как с тобой связаться')+'<select id="p-contact" name="contact"><option>Telegram</option><option>'+x('Дзвінок','Звонок')+'</option></select></label>'+
       '<button class="btn" type="submit">'+x('Залишити заявку','Оставить заявку')+'</button></form></section>';
@@ -3429,6 +3567,8 @@ function vMore(){var A=D&&D.admin,badge=A?(A.tests||[]).length+(A.ads||[]).lengt
   return '<h1 class="hub-h">'+x('Розділи','Разделы','Sections')+'</h1>'+
     '<label class="svs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="svq" id="svq" type="search" autocomplete="off" placeholder="'+x('Знайти розділ','Найти раздел','Find a section')+'" aria-label="'+x('Знайти розділ','Найти раздел','Find a section')+'"></label>'+
     svGrp(x('Церква','Церковь','Church'),[
+      svT(meetTitle(),HUB_IC.community,'pi','sheet','welcome',{k:'знайомство знакомство група группа meet'}),
+      svT(x('Підтримка','Поддержка','Support'),HUB_IC.share,'bl','sheet','care',{k:'допомога помощь молитва help'}),
       svT(x('Події','События','Events'),HUB_IC.events,'bl','go','events',{k:'календар розклад календарь расписание зустрічі'}),
       svT(x('Проповіді','Проповеди','Sermons'),HUB_IC.media,'re','go','media',{k:'трансляція відео youtube эфир'}),
       svT(x('Спільнота','Сообщество','Community'),HUB_IC.community,'pi','go','community',{k:'служіння служение молодь взаємодопомога'}),
@@ -3477,9 +3617,6 @@ var LAMB_COS={
     face:'<circle cx="51.5" cy="49.5" r="4.2" fill="#E4312B"/><circle cx="50.2" cy="48.2" r="1.3" fill="#fff" opacity=".7"/>',post:'<path d="M32 58q20 9 40 0l-2 6q-18 7-36 0z" fill="#C8302C"/><path d="M62 62l5 12h-7z" fill="#C8302C"/>'},
   cosmos:{post:'<circle cx="51.5" cy="43" r="25" fill="rgba(190,225,255,.22)" stroke="#E8EEF8" stroke-width="3"/><path d="M36 30a20 20 0 0 1 14-9" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".85"/><rect x="33" y="64" width="37" height="7" rx="3.5" fill="#DDE5F2" stroke="#9AA7BD" stroke-width="1.5"/><path d="M68 22l6-8" stroke="#DDE5F2" stroke-width="2.5" stroke-linecap="round"/><circle cx="75" cy="13" r="3" fill="#FF6F5B"/>'},
   joy:{post:'<g transform="translate(62 25)"><g fill="#FFC2DD"><circle cx="0" cy="-5" r="3.6"/><circle cx="4.8" cy="-1.5" r="3.6"/><circle cx="3" cy="4" r="3.6"/><circle cx="-3" cy="4" r="3.6"/><circle cx="-4.8" cy="-1.5" r="3.6"/></g><circle r="2.6" fill="#FFC94D"/></g>'}};
-function ncCard(){if(state.ncSeen||state.ncHide)return '';
-  return '<section class="nc-card"><div class="nc-art" aria-hidden="true">'+cxLamb('happy','',LAMB_COS[state.skin||''])+'</div><div class="nc-tx"><h2>'+x('Вперше тут?','Впервые здесь?','First time here?')+'</h2><p>'+x('Беня за дві хвилини покаже, що де лежить і навіщо воно потрібне. Без обов’язків.','Беня за две минуты покажет, что где лежит и зачем это нужно. Без обязательств.','Benya will show you in two minutes what is where and what it is for. No strings.')+'</p>'+
-    '<div class="row"><button class="btn accent small" data-act="go" data-v="newcomer">'+x('Показати','Показать','Show me')+'</button><button class="link" data-act="ncHide">'+x('Не зараз','Не сейчас','Not now')+'</button></div></div></section>';}
 function heroLamb(){var sk=state.skin||'';
   return '<button class="h-lamb" data-act="lambTap" aria-label="'+x('Беня: комікс-путівник по застосунку','Беня: комикс-путеводитель по приложению','Benya: a comic tour of the app')+'"><span class="h-waves" aria-hidden="true"><i></i><i></i><i></i></span><span class="h-say" aria-hidden="true">'+x('бе-е-е','бе-е-е','baa-a')+'</span>'+(state.ncSeen?'':'<span class="h-hint" aria-hidden="true">'+x('Вперше тут? Торкнись','Впервые здесь? Коснись','New here? Tap me')+'</span>')+cxLamb('happy','',LAMB_COS[sk])+'</button>';}
 function bleat(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();var t=AC.currentTime,o=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();
@@ -3499,6 +3636,7 @@ function cxObserve(){var els=document.querySelectorAll('.cx-p:not(.in)');if(!els
 function faqItems(){var st=(D&&D.settings)||{},addr=st['address_'+(state.lang==='ru'?'ru':'uk')]||'';
   return [
    [x('Це безкоштовно?','Это бесплатно?','Is it free?'),x('Застосунок безкоштовний. Пожертви церкви добровільні, реквізити лежать окремо в розділі «Пожертви».','Приложение бесплатное. Пожертвования церкви добровольные, реквизиты лежат отдельно в разделе «Пожертвования».','The app is free. Donations to the church are voluntary; the details are in their own section.')],
+   [x('Як рахуються відвідування?','Как учитываются посещения?','How are visits counted?'),x('Для підрахунку повернень сервер зберігає ідентифікатор Telegram за днями відвідування за останні 14 днів. В огляді видно лише кількість людей. Позначки «Кроків назустріч» залишаються на пристрої.','Для подсчёта возвращений сервер хранит идентификатор Telegram по дням посещений за последние 14 дней. В обзоре видно только число людей. Отметки «Шагов навстречу» остаются на устройстве.','To count returns, the server keeps Telegram IDs by visit day for the last 14 days. The overview only shows totals. Your conversation checklist stays on your device.')],
    [x('Мені будуть писати?','Мне будут писать?','Will you message me?'),x('Бот пише лише про те, що ти сам обрав: нагадування про зустрічі, на які ти відмітився, вірш дня (якщо ввімкнеш) і відповіді на молитви, за які ти молився або які записав. Інколи адміністратор може надіслати оголошення всій церкві.','Бот пишет только о том, что ты сам выбрал: напоминания о встречах, куда ты отметился, стих дня (если включишь) и ответы на молитвы, за которые ты молился или которые записал. Иногда администратор может отправить объявление всей церкви.','The bot writes only about what you chose: reminders for meetings you marked, the verse of the day (if you turn it on) and answers to prayers you prayed for or wrote. Sometimes an admin sends one announcement to the whole church.')],
    [x('Що буде в неділю?','Что будет в воскресенье?','What happens on Sunday?'),x('Служіння об 11:00'+(addr?', '+addr:'')+'. Приходь таким, як є, костюм не обов’язковий. Можна дивитися наживо з телефону.','Служение в 11:00'+(addr?', '+addr:'')+'. Приходи таким, как есть, костюм не обязателен. Можно смотреть онлайн с телефона.','Service at 11:00'+(addr?', '+addr:'')+'. Come as you are, no dress code. You can also watch live on your phone.')],
    [x('Хто за цим стоїть?','Кто за этим стоит?','Who is behind this?'),x('Церкву заснував у 1992 році пастор Дмитро Масон. Вона входить до всесвітньої родини церков Foursquare.','Церковь основал в 1992 году пастор Дмитрий Масон. Она входит во всемирную семью церквей Foursquare.','Pastor Dmytro Mason founded the church in 1992. It belongs to the worldwide Foursquare family of churches.')],
@@ -3616,9 +3754,10 @@ function adminQr(){var cur=state.qrSrc||'instagram',U=(D.admin&&D.admin.users)||
     (stat?'<section class="stack"><h2>'+x('Звідки прийшли учасники','Откуда пришли участники','Where members came from')+'</h2><div class="kv">'+stat+'</div></section>':'');}
 function vAdmin(){if(!isAdmin())return back()+'<h1>'+x('Адмінка','Админка')+'</h1><p class="sub">'+x('Лише для адміністраторів.','Только для администраторов.')+'</p>';
   var A=D.admin||{},s=state.aseg||'events',S=A.stats||{},pend=(A.tests||[]).length+(A.ads||[]).length;
-  var tabs=[['sermons',x('Проповіді','Проповеди')],['events',x('Події','События')],['mod',x('Модерація','Модерация'),pend],['req',x('Заявки','Заявки'),S.newRequests||0],['people',x('Люди','Люди')],['settings',x('Налаштування','Настройки')],['send',x('Розсилка','Рассылка')],['qr',x('Посилання і QR','Ссылки и QR','Links & QR')],['bingo',x('Бінго','Бинго','Bingo')]];
+  var tabs=[['visits',x('Огляд','Обзор','Overview')],['sermons',x('Проповіді','Проповеди')],['events',x('Події','События')],['mod',x('Модерація','Модерация'),pend],['req',x('Заявки','Заявки'),S.newRequests||0],['people',x('Люди','Люди')],['settings',x('Налаштування','Настройки')],['send',x('Розсилка','Рассылка')],['qr',x('Посилання і QR','Ссылки и QR','Links & QR')],['bingo',x('Бінго','Бинго','Bingo')]];
   var body='';
-  if(s==='sermons')body=adminSermons();
+  if(s==='visits')body=visitPanel(S);
+  else if(s==='sermons')body=adminSermons();
   else if(s==='events'){var evs=D.events||[];
     var row=function(e){return '<li class="ev-row'+(e.active===false?' off':'')+'"><i class="bar b-'+e.kind+'"></i><button class="mt-main cell-row" data-act="evEdit" data-v="'+esc(e.id)+'"><strong>'+esc(L(lv(e.title)||{uk:''}))+'</strong><span>'+esc(schedText(e))+', '+e.time+(lv(e.who)?', '+esc(L(lv(e.who))):'')+(e.active===false?', '+x('приховано','скрыто'):'')+'</span></button>'+
       '<button class="switch tiny" role="switch" aria-checked="'+(e.active!==false)+'" aria-label="'+x('Показувати в розкладі','Показывать в расписании')+'" data-act="evToggle" data-v="'+esc(e.id)+'"><i></i></button></li>';};
@@ -3627,14 +3766,14 @@ function vAdmin(){if(!isAdmin())return back()+'<h1>'+x('Адмінка','Адм�
      '<section class="stack"><h2>'+x('Щотижня','Еженедельно')+'</h2><ul class="list">'+wk.map(row).join('')+'</ul></section>'+
      '<section class="stack"><h2>'+x('Окремі дати','Отдельные даты')+'</h2>'+(dt.length?'<ul class="list">'+dt.map(row).join('')+'</ul>':'<p class="sub">'+x('Поки немає.','Пока нет.')+'</p>')+
      '<p class="note">'+x('Вимикач ховає подію з розкладу, не видаляючи її. Торкнись події, щоб змінити назву, дні, час чи опис.','Переключатель скрывает событие из расписания, не удаляя его. Нажми на событие, чтобы изменить название, дни, время или описание.')+'</p></section>';}
-  else if(s==='mod'){var item=function(kind,o,okSt,noSt,okL,noL,extra){return '<li><p>'+esc(o.text)+'</p><p class="note">'+esc(o.who||'?')+(extra||'')+', '+fmtWhen(o.created)+'</p><div class="row"><button class="btn small accent" data-act="mod" data-v="'+kind+':'+o.id+':'+okSt+'">'+okL+'</button>'+
+  else if(s==='mod'){var item=function(kind,o,okSt,noSt,okL,noL,extra){return '<li><p>'+esc(o.text)+'</p><p class="note">'+esc(o.sign==='anon'||o.vis==='anon'?x('Без імені','Без имени','Anonymous'):(o.who||'?'))+(extra||'')+', '+fmtWhen(o.created)+'</p><div class="row"><button class="btn small accent" data-act="mod" data-v="'+kind+':'+o.id+':'+okSt+'">'+okL+'</button>'+
       (noSt?'<button class="btn small tint" data-act="mod" data-v="'+kind+':'+o.id+':'+noSt+'">'+noL+'</button>':'')+'</div></li>';};
     body='<section class="stack"><h2>'+x('Свідчення','Свидетельства')+'</h2>'+((A.tests||[]).length?'<ul class="list">'+A.tests.map(function(o){return item('test',o,'approved','rejected',x('Опублікувати','Опубликовать'),x('Відхилити','Отклонить'),o.sign==='anon'?x(', просить без імені',', просит без имени'):'');}).join('')+'</ul>':'<p class="sub">'+x('Нових немає.','Новых нет.')+'</p>')+'</section>'+
      '<section class="stack"><h2>'+x('Оголошення','Объявления')+'</h2>'+((A.ads||[]).length?'<ul class="list">'+A.ads.map(function(o){return item('ad',o,'active','rejected',x('Опублікувати','Опубликовать'),x('Відхилити','Отклонить'),', '+L(AD_TYPES[o.type]).toLowerCase()+(o.area?', '+esc(o.area):''));}).join('')+'</ul>':'<p class="sub">'+x('Нових немає.','Новых нет.')+'</p>')+'</section>'+
      '<section class="stack"><h2>'+x('Молитовні потреби','Молитвенные нужды')+'</h2><p class="note">'+x('Потреби публікуються одразу. Сховай запис, якщо він недоречний.','Нужды публикуются сразу. Скрой запись, если она неуместна.')+'</p>'+((A.needs||[]).length?'<ul class="list">'+A.needs.map(function(o){return item('need',o,'hidden','',x('Сховати','Скрыть'),'',o.vis==='team'?x(', для команди',', для команды'):o.vis==='anon'?x(', анонімно',', анонимно'):'');}).join('')+'</ul>':'<p class="sub">'+x('Немає.','Нет.')+'</p>')+'</section>';}
-  else if(s==='req'){var R=A.requests||[];
-    body=R.length?'<ul class="list">'+R.map(function(r){return '<li class="'+(r.status==='done'?'muted':'')+'"><div class="head"><strong>'+nm(REQ_NAMES[r.kind]||['',''])+'</strong><span class="note">'+fmtWhen(r.created)+'</span></div><p>'+esc(r.who)+(r.topic?', '+esc(r.topic):'')+(r.contact?', '+x('зв’язок: ','связь: ')+esc(r.contact):'')+'</p>'+
-      '<p class="note">'+contactBits(r)+'</p><div class="row"><button class="going" data-act="reqDone" data-v="'+r.id+'" aria-pressed="'+(r.status==='done')+'">'+(r.status==='done'?CHECK:'')+x('Опрацьовано','Обработано')+'</button></div></li>';}).join('')+'</ul>':'<p class="sub">'+x('Заявок немає.','Заявок нет.')+'</p>';}
+  else if(s==='req'){var R=(A.requests||[]).slice().sort(function(a,b){return (a.status==='new'?0:1)-(b.status==='new'?0:1)||(a.status==='new'?a.created-b.created:b.created-a.created);});
+    body=R.length?'<p class="note">'+x('Спочатку найдавніші відкриті заявки. Для знайомства спершу напиши людині, потім підтвердь контакт.','Сначала самые старые открытые заявки. Для знакомства сначала напиши человеку, затем подтверди контакт.','Oldest open requests first. For introductions, message the person before marking them contacted.')+'</p><ul class="list">'+R.map(function(r){return '<li class="'+(r.status==='done'?'muted':'')+'"><div class="head"><strong>'+nm(REQ_NAMES[r.kind]||['',''])+'</strong><span class="note">'+fmtWhen(r.created)+'</span></div><p>'+esc(r.who)+(r.topic?', '+esc(r.kind==='hello'?meetTopic(r.topic):r.topic):'')+(r.contact?', '+x('зв’язок: ','связь: ')+esc(r.contact):'')+'</p>'+
+      '<p class="note">'+contactBits(r)+'</p><div class="row"><button class="going" data-act="reqDone" data-v="'+r.id+'" aria-pressed="'+(r.status==='done')+'">'+(r.status==='done'?CHECK:'')+(r.kind==='hello'&&r.status==='new'?x('Підтвердити контакт','Подтвердить контакт','Mark contacted'):x('Опрацьовано','Обработано','Handled'))+'</button></div></li>';}).join('')+'</ul>':'<p class="sub">'+x('Заявок немає.','Заявок нет.')+'</p>';}
   else if(s==='people'){var U=A.users||[],INV=state.invites||{};
     body='<section class="card inv"><h2 class="t3">'+x('Запросити з роллю','Пригласить с ролью')+'</h2><p class="sub">'+x('Людина відкриває посилання, реєструється в боті (ім’я і контакт) і одразу отримує роль. Роль лише підвищується. Адмінів призначай вручну нижче.','Человек открывает ссылку, регистрируется в боте (имя и контакт) и сразу получает роль. Роль только повышается. Админов назначай вручную ниже.')+'</p>'+
       ['leader','minister','prayer'].map(function(r){return '<div class="stack" style="gap:8px"><div class="between" style="align-items:center"><strong>'+nm(ROLE_NAMES[r])+'</strong>'+(INV[r]?'<button class="link" data-act="invite" data-v="reset:'+r+'">'+(state.confirm==='inv:'+r?x('Точно скинути?','Точно сбросить?'):x('Нове посилання','Новая ссылка'))+'</button>':'')+'</div>'+
@@ -3683,12 +3822,16 @@ function regView(){var w=REG.step==='wait',d=REG.step==='denied',nm=REG.name||((
       '<p class="reg-note">'+x('Номер бачать лише служителі церкви, щоб привітати тебе й зв’язатися, якщо знадобиться. Жодного спаму.','Номер видят только служители церкви, чтобы поприветствовать тебя и связаться, если понадобится. Никакого спама.','Only church ministers see your number, to welcome you and reach you if needed. No spam.')+'</p>')+
     '</div></div>';}
 function regPoll(n){if(n<=0){REG.step='name';REG.err=x('Номер ще не дійшов. Натисни ще раз або «Я вже поділився».','Номер ещё не пришёл. Нажми ещё раз или «Я уже поделился».','The number has not arrived yet. Tap again or «I have shared it».');render();return;}
-  setTimeout(function(){post('load').then(function(nd){D=nd;applyD();cacheD();BLOCK=null;REG.step='name';render();toast(x('Вітаємо вдома, ','Добро пожаловать домой, ','Welcome home, ')+(D.me&&D.me.name||'').split(' ')[0]+'!');openDeepLink();},function(){regPoll(n-1);});},1500);}
+  setTimeout(function(){post('load').then(function(nd){D=nd;applyD();cacheD();syncReady=true;BLOCK=null;REG.step='name';render();toast(x('Вітаємо вдома, ','Добро пожаловать домой, ','Welcome home, ')+(D.me&&D.me.name||'').split(' ')[0]+'!');openDeepLink();},function(){regPoll(n-1);});},1500);}
 function blockView(){var b=BLOCK,inner='';if(b==='register')return regView();if(b==='guest')return guestView();
   if(b==='telegram')inner='<p class="big">'+x('Відкрий у Telegram','Открой в Telegram')+'</p><p class="when">'+x('Застосунок церкви працює всередині Telegram.','Приложение церкви работает внутри Telegram.')+'</p>'+
     '<div class="row">'+(CONFIG.BOT_USERNAME?'<a class="btn light" href="https://t.me/'+esc(CONFIG.BOT_USERNAME)+'">'+x('Відкрити бота','Открыть бота')+'</a>':'')+'<a class="btn ghost-l" href="?demo=1">'+x('Подивитися демо','Посмотреть демо')+'</a></div>';
   else if(b==='loading')inner='<p class="big">'+x('Завантажую…','Загружаю…')+'</p>';
   else inner='<p class="big">'+x('Не вдалося завантажити','Не удалось загрузить')+'</p><p class="when">'+esc(errText({message:BLOCK_MSG}))+'</p><div class="row"><button class="btn light" data-act="reload">'+x('Спробувати ще раз','Попробовать ещё раз')+'</button></div>';
+  if(b==='error')try{
+    var schedule=JSON.parse(localStorage.getItem('ms-events')||'[]').filter(function(e){return e.type==='weekly';});
+    if(schedule.length)inner+='<h2>'+x('Збережений розклад','Сохранённое расписание','Saved schedule')+'</h2>'+schedule.map(function(e){return '<p>'+esc((e.dow||[]).map(function(i){return WD[state.lang][i];}).join(', '))+' · '+esc(e.time)+' '+esc(L(e.title))+'</p>';}).join('');
+  }catch(e){}
   return '<div class="block"><section class="night"><div class="night-pad"><p class="mark-l">Місто <b>Світла</b></p>'+inner+'</div><canvas class="scene" aria-hidden="true"></canvas></section></div>';}
 
 
@@ -4088,6 +4231,10 @@ function homeDay(){var now=new Date(),l=state.log[iso(now)]||{},nx=nextChapter()
 
 /* ---------- sheets ---------- */
 function sheet(){var s=state.sheet,inner='';if(s!=='verseAt')WH.fresh=false;if(!s)return '';
+  if(s==='welcome')inner=meetSheet();
+  if(s==='care')inner=careSheet();
+  if(s==='steps')inner=stepSheet();
+  if(s==='meetConfirm')inner=meetConfirm();
   if(s==='verseAt'){var cur=myVerseTime().split(':'),H='',M='',i;if(!WH.fresh){WH.h=+cur[0];WH.m=Math.round(+cur[1]/15)%4;WH.fresh=true;}
     for(i=0;i<24;i++)H+='<div data-i="'+i+'">'+(i<10?'0':'')+i+'</div>';
     for(i=0;i<4;i++)M+='<div data-i="'+i+'">'+['00','15','30','45'][i]+'</div>';
@@ -4159,14 +4306,15 @@ function sheet(){var s=state.sheet,inner='';if(s!=='verseAt')WH.fresh=false;if(!
       '<button class="btn accent" type="submit">'+x('Зберегти нотатку','Сохранить заметку')+'</button>'+(state.notes[nk]?'<button class="link" type="button" data-act="noteDel">'+x('Видалити нотатку','Удалить заметку')+'</button>':'')+foot+'</form>';}
   if(s==='need')inner='<h2>'+x('Молитовна потреба','Молитвенная нужда')+'</h2><form data-form="need"><label class="f" for="need-text">'+x('Про що молитися','О чём молиться')+'<textarea id="need-text" name="text" maxlength="400" required></textarea></label>'+
     '<fieldset><legend>'+x('Хто побачить','Кто увидит')+'</legend>'+
-    '<label class="opt" for="vis-all"><input type="radio" id="vis-all" name="vis" value="all" checked>'+x('Вся церква, з моїм ім’ям','Вся церковь, с моим именем')+'</label>'+
-    '<label class="opt" for="vis-anon"><input type="radio" id="vis-anon" name="vis" value="anon">'+x('Вся церква, анонімно','Вся церковь, анонимно')+'</label>'+
-    '<label class="opt" for="vis-team"><input type="radio" id="vis-team" name="vis" value="team">'+x('Лише молитовна команда','Только молитвенная команда')+'</label></fieldset>'+
+    '<label class="opt" for="vis-team"><input type="radio" id="vis-team" name="vis" value="team" checked>'+x('Молитовна команда, служителі й адміністратори · з ім’ям','Молитвенная команда, служители и администраторы · с именем','Prayer team, ministers and admins · named')+'</label>'+
+    '<label class="opt" for="vis-anon"><input type="radio" id="vis-anon" name="vis" value="anon">'+x('Усі учасники · без імені','Все участники · без имени','All members · unnamed')+'</label>'+
+    '<label class="opt" for="vis-all"><input type="radio" id="vis-all" name="vis" value="all">'+x('Усі учасники · з моїм ім’ям','Все участники · с моим именем','All members · named')+'</label></fieldset>'+
+    '<p class="note">'+x('Без імені — також у модерації. Для відповідей і видалення сервер зберігає зв’язок з акаунтом. Не вказуй у тексті приватних даних.','Без имени — и в модерации тоже. Для ответов и удаления сервер сохраняет связь с аккаунтом. Не указывай в тексте личные данные.','Your name is also hidden in moderation. The server keeps an account link for replies and deletion. Leave private details out of the text.')+'</p>'+
     '<button class="btn accent" type="submit">'+x('Попросити про молитву','Попросить о молитве')+'</button>'+foot+'</form>';
-  if(s==='testimony'){var pre='';if(state.sheetData){var nd=findNeed(state.sheetData);if(nd)pre=x('Я просив молитися: ','Я просил молиться: ')+nd.text+'\n'+x('Бог відповів: ','Бог ответил: ');}
+  if(s==='testimony'){var pre='';if(state.sheetData){var nd=findNeed(state.sheetData);if(nd&&nd.vis==='all')pre=x('Я просив молитися: ','Я просил молиться: ')+nd.text+'\n'+x('Бог відповів: ','Бог ответил: ');}
     inner='<h2>'+x('Свідчення','Свидетельство')+'</h2><form data-form="testimony"><label class="f" for="t-text">'+x('Що зробив Бог','Что сделал Бог')+'<textarea id="t-text" name="text" maxlength="800" required>'+esc(pre)+'</textarea></label>'+
-    '<fieldset><legend>'+x('Підпис','Подпись')+'</legend><label class="opt" for="sign-name"><input type="radio" id="sign-name" name="sign" value="name" checked>'+x('З моїм ім’ям','С моим именем')+'</label>'+
-    '<label class="opt" for="sign-anon"><input type="radio" id="sign-anon" name="sign" value="anon">'+x('Анонімно','Анонимно')+'</label></fieldset>'+
+    '<fieldset><legend>'+x('Підпис','Подпись')+'</legend><label class="opt" for="sign-name"><input type="radio" id="sign-name" name="sign" value="name">'+x('З моїм ім’ям','С моим именем')+'</label>'+
+    '<label class="opt" for="sign-anon"><input type="radio" id="sign-anon" name="sign" value="anon" checked>'+x('Анонімно','Анонимно')+'</label></fieldset>'+
     '<label class="opt" for="t-consent"><input type="checkbox" id="t-consent" name="consent" required>'+x('Я згоден, щоб це свідчення опублікували на стіні після модерації.','Я согласен, чтобы это свидетельство опубликовали на стене после модерации.')+'</label>'+
     '<button class="btn accent" type="submit">'+x('Надіслати на модерацію','Отправить на модерацию')+'</button>'+(state.sheetData?'<button class="link" type="button" data-act="needAns" data-v="'+esc(state.sheetData)+'">'+x('Лише позначити, що Бог відповів','Только отметить, что Бог ответил')+'</button>':'')+foot+'</form>';}
   if(s==='ad')inner='<h2>'+x('Нове оголошення','Новое объявление')+'</h2><form data-form="ad"><label class="f" for="ad-type">'+x('Тип','Тип')+'<select id="ad-type" name="type">'+
@@ -4504,10 +4652,25 @@ var actions={
   cxGo:function(v,el){var m=document.querySelector('main'),pn=el&&el.closest?el.closest('.cx-p'):null;cxRet={y:m?m.scrollTop:0,p:pn?pn.dataset.cx:null,off:pn&&m?pn.offsetTop-m.scrollTop:0};var b=String(v).match(/^b:(\d+):(\d+):(\d+)$/);if(b){openBible([+b[1],+b[2],+b[3]]);render();}else{go(v);commit();}},
   cxBack:function(){var r=cxRet||{y:0};cxRet=null;go('newcomer');commit();var put=function(){var mm=document.querySelector('main'),pn=r.p!=null?document.querySelector('.cx-p[data-cx="'+r.p+'"]'):null;if(mm)mm.scrollTop=pn?pn.offsetTop-r.off:r.y;};put();setTimeout(put,60);},
   cxClose:function(){cxRet=null;render();},
-  ncHide:function(){state.ncHide=true;save();render();},
   hsHide:function(){state.hsNo=(state.hsNo||0)+1;state.hsHide=Date.now()+7*864e5;save();render();},
   lambTap:function(){state.ncSeen=true;var b=document.querySelector('.h-lamb');bleat();if(b){b.classList.remove('talk');void b.offsetWidth;b.classList.add('talk');}setTimeout(function(){go('newcomer');render();},motionOk()?650:0);},
-  hello:function(){state.hello=!state.hello;save();run(state.hello?'request':'requestCancel',{kind:'hello',topic:''},state.hello?x('Тебе зустрінуть у неділю. Служитель напише тобі','Тебя встретят в воскресенье. Служитель напишет тебе'):'');},
+  hello:function(){state.sheet='welcome';render();},
+  meetPick:function(v){state.sheet='meetConfirm';state.sheetData=v;render();},
+  meetHide:function(){state.meet=meetProgress();state.meet.hide=true;commit(x('До понеділка. Знайомства є у «Розділах»','До понедельника. Знакомства есть в «Разделах»','Hidden until Monday. Find it in Sections'));},
+  meetSend:function(){
+    if(busy||D.welcome)return;
+    run('request',{kind:'hello',choice:state.sheetData}).then(function(ok){
+      if(ok&&state.sheet==='meetConfirm'){state.sheet='welcome';state.sheetData=null;commit();}
+    });
+  },
+  meetCancel:function(){
+    run('requestCancel',{kind:'hello'}).then(function(ok){if(ok){state.sheet=null;commit(x('Запит відкликано','Запрос отозван','Request withdrawn'));}});
+  },
+  meetMark:function(v){
+    var m=state.meet=meetProgress();m.marks[v]=!m.marks[v];
+    commit(m.marks[v]?x('Дякуємо за крок назустріч!','Спасибо за шаг навстречу!','Thanks for reaching out!'):'');
+  },
+  careGo:function(v){state.seg.prayer=v;go('prayer');commit();},
   skin:function(v){state.skin=v;MODELS={};intro.done=false;intro.t0=performance.now();if(musicOn)startMusic();commit();sfxPlay('pick');},
   sfxToggle:function(){state.sfx=state.sfx===false;save();render();if(state.sfx)sfxPlay('toggle');},
   mpPlay:function(){var k=mpTrack()[0];if(musicOn&&mKind===k){stopMusic();clearTimeout(mpSleepT);}else{var ok=startMusic(k);if(!ok)toast(x('Браузер не дозволив увімкнути звук','Браузер не разрешил включить звук'),1);else mpArm();}mpPaint();},
@@ -4538,9 +4701,9 @@ var forms={
     state.confirm=null;roomSumDraft='';run('roomClose',{key:state.roomKey,summary:t},x('Зустріч завершено. Підсумок бачать усі','Встреча завершена. Итог видят все')).then(function(ok){if(ok)roomCall('room',{});});},
   guide:function(fd){gSendText(fd.get('q'));var i=document.getElementById('g-in');if(i)i.focus();},
   name:function(fd){var t=(fd.get('name')||'').trim();if(!t)return;run('profile',{name:t},x('Ім’я збережено','Имя сохранено'));},
-  need:function(fd){var t=(fd.get('text')||'').trim();if(!t)return;run('needNew',{text:t,vis:fd.get('vis')||'all'},x('Потребу додано. Церква молиться разом з тобою','Нужда добавлена. Церковь молится вместе с тобой')).then(function(ok){if(ok){state.sheet=null;render();}});},
+  need:function(fd){var t=(fd.get('text')||'').trim();if(!t)return;run('needNew',{text:t,vis:fd.get('vis')||'team'},x('Прохання надіслано','Просьба отправлена','Prayer request sent')).then(function(ok){if(ok){state.sheet=null;render();}});},
   testimony:function(fd){var t=(fd.get('text')||'').trim();if(!t||!fd.get('consent'))return;
-    run('testNew',{text:t,sign:fd.get('sign')||'name',consent:true,needId:state.sheetData||''},x('Дякуємо! Свідчення з’явиться на стіні після перевірки','Спасибо! Свидетельство появится на стене после проверки')).then(function(ok){if(ok){state.sheet=null;state.sheetData=null;state.seg.prayer='wall';save();render();}});},
+    run('testNew',{text:t,sign:fd.get('sign')||'anon',consent:true,needId:state.sheetData||''},x('Дякуємо! Свідчення з’явиться на стіні після перевірки','Спасибо! Свидетельство появится на стене после проверки')).then(function(ok){if(ok){state.sheet=null;state.sheetData=null;state.seg.prayer='wall';save();render();}});},
   pastoral:function(fd){var o={topic:fd.get('topic'),contact:fd.get('contact')};run('request',{kind:'pastoral',topic:o.topic,contact:o.contact},x('Заявку надіслано служителям','Заявка отправлена служителям')).then(function(ok){if(ok){state.pastoral=o;save();render();}});},
   ad:function(fd){var t=(fd.get('text')||'').trim();if(!t)return;run('adNew',{type:fd.get('type'),text:t,area:(fd.get('area')||'').trim()},isAdmin()?x('Оголошення опубліковано','Объявление опубликовано'):x('Оголошення з’явиться після перевірки','Объявление появится после проверки')).then(function(ok){if(ok){state.sheet=null;render();}});},
   event:function(fd){var dates=parseDates(fd.get('dates')||'');if(dates===null){toast(x('Не вдалося прочитати дати. Пиши так: 24.11.2026, 25.11.2026','Не удалось прочитать даты. Пиши так: 24.11.2026, 25.11.2026'));return;}

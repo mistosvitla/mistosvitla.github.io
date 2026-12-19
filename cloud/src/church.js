@@ -90,7 +90,7 @@ function doGet(e) {
   var key = e && e.parameter && e.parameter.ics;
   if (key) return icsOut(String(key), String(e.parameter.l || 'uk'));
   if (e && e.parameter && e.parameter.pub) return out(publicOut());
-  return out({ ok: true, app: 'misto-svitla' });
+  return out({ ok: true, app: 'misto-svitla', release: 'welcome-1' });
 }
 
 /* Публічні дані для сторінки гостей: розклад і контакти. Без людей і без особистого. */
@@ -333,7 +333,7 @@ function handleApi(body) {
   if (action === 'ping') return { online: onlineMark(id) };
   var fn = ACTIONS[action];
   if (!fn) throw new Error('Невідома дія');
-  if (action === 'load') { u.role = roleOf(u); var d = buildD(u); d.online = onlineMark(id); return d; }
+  if (action === 'load') { try { recordVisit(id); } catch (e) { log('visits', e); } u.role = roleOf(u); var d = buildD(u); d.online = onlineMark(id); return d; }
   var lock = LockService.getScriptLock();
   lock.waitLock(25000);
   try {
@@ -467,6 +467,45 @@ function bingoOut(myId) {
   return out;
 }
 
+// Лише дні відкриття застосунку. Не записуємо розділи, тексти або дії.
+function visitDay(offset, base) {
+  return new Date(Date.parse((base || kyivDate()) + 'T00:00:00Z') - offset * 86400000).toISOString().slice(0, 10);
+}
+function trimVisits(day) {
+  var p = PropertiesService.getScriptProperties(), days = parseJ(p.getProperty('visitDays'), []);
+  var cutoff = visitDay(13, day);
+  var keep = days.filter(function (d) {
+    if (d >= cutoff) return true;
+    p.deleteProperty('visits:' + d);
+    return false;
+  });
+  if (keep.length !== days.length) p.setProperty('visitDays', JSON.stringify(keep));
+  return keep;
+}
+function recordVisit(id) {
+  var p = PropertiesService.getScriptProperties(), day = visitDay(0), key = 'visits:' + day;
+  var list = parseJ(p.getProperty(key), []);
+  if (list.indexOf(String(id)) >= 0) return;
+  if (!list.length) {
+    var keep = trimVisits(day);
+    keep.push(day); p.setProperty('visitDays', JSON.stringify(keep));
+    if (!p.getProperty('visitStart')) p.setProperty('visitStart', day);
+  }
+  list.push(String(id));
+  p.setProperty(key, JSON.stringify(list));
+}
+function visitStats() {
+  var p = PropertiesService.getScriptProperties(), week = {}, prev = {}, today = 0, base = kyivDate();
+  for (var i = 0; i < 14; i++) {
+    var ids = parseJ(p.getProperty('visits:' + visitDay(i, base)), []);
+    if (!i) today = ids.length;
+    ids.forEach(function (id) { (i < 7 ? week : prev)[id] = true; });
+  }
+  var start = p.getProperty('visitStart');
+  return { start: start, today: today, week: Object.keys(week).length,
+    returning: start && start <= visitDay(13, base) ? Object.keys(week).filter(function (id) { return prev[id]; }).length : null };
+}
+
 function buildD(u) {
   var now = Date.now(), today = kyivDate(), myId = String(u.id), role = u.role;
   var isAdmin = role === 'admin', isLeader = has(role, ['leader', 'minister', 'admin']), isPrayer = has(role, ['prayer', 'minister', 'admin']);
@@ -531,15 +570,18 @@ function buildD(u) {
   };
   D.rooms = roomsList(myId, today);
   D.verses = versesMap();
+  var myRequests = rows('Requests').filter(function (r) { return String(r.userId) === myId && r.status === 'new'; });
+  var welcome = myRequests.find(function (r) { return r.kind === 'hello'; });
+  D.welcome = welcome ? { topic: welcome.topic, created: Number(welcome.created) } : null;
   D.sermons = sermonsOut();
   D.way = wayBuild(users, myId);
   D.bingo = bingoOut(myId);
 
   if (isAdmin) {
     var pendingTests = [], pendingAds = [], activeNeeds = [];
-    rows('Tests').forEach(function (t) { if (t.status === 'pending') pendingTests.push({ id: String(t.id), text: t.text, sign: t.sign, who: nameOf(t.userId), created: Number(t.created) || 0 }); });
+    rows('Tests').forEach(function (t) { if (t.status === 'pending') pendingTests.push({ id: String(t.id), text: t.text, sign: t.sign, who: t.sign === 'anon' ? '' : nameOf(t.userId), created: Number(t.created) || 0 }); });
     rows('Ads').forEach(function (a) { if (a.status === 'pending') pendingAds.push({ id: String(a.id), type: a.type, text: a.text, area: a.area, who: nameOf(a.userId), created: Number(a.created) || 0 }); });
-    rows('Needs').forEach(function (n) { if (n.status !== 'hidden' && now - (Number(n.created) || 0) < 60 * 864e5) activeNeeds.push({ id: String(n.id), text: n.text, vis: n.vis, who: nameOf(n.userId), created: Number(n.created) || 0 }); });
+    rows('Needs').forEach(function (n) { if (n.status !== 'hidden' && now - (Number(n.created) || 0) < 60 * 864e5) activeNeeds.push({ id: String(n.id), text: n.text, vis: n.vis, who: n.vis === 'anon' ? '' : nameOf(n.userId), created: Number(n.created) || 0 }); });
     var reqs = rows('Requests').map(function (r) {
       var p = byId[String(r.userId)];
       return { id: String(r.id), kind: r.kind, topic: r.topic, contact: r.contact, status: r.status, created: Number(r.created) || 0, who: p ? p.name : '?', phone: p ? String(p.phone) : '', username: p ? String(p.username) : '' };
@@ -551,7 +593,9 @@ function buildD(u) {
     }).sort(function (a, b) { return b.created - a.created; });
     D.admin = {
       tests: pendingTests, ads: pendingAds, needs: activeNeeds.sort(function (a, b) { return b.created - a.created; }).slice(0, 80),
-      requests: reqs, users: people, stats: { users: people.length, week: lit, newRequests: reqs.filter(function (r) { return r.status === 'new'; }).length }
+      requests: reqs, users: people, stats: { users: people.length, week: lit, visits: visitStats(),
+        waiting: needs.filter(function (n) { return !n.answered && !n.n && n.created > now - 60 * 864e5; }).length,
+        welcome: reqs.filter(function (r) { return r.kind === 'hello' && r.status === 'new'; }).length, newRequests: reqs.filter(function (r) { return r.status === 'new'; }).length }
     };
   }
   return D;
@@ -584,7 +628,8 @@ var ACTIONS = {
 
   pray: function (u, b) {
     var n = findBy('Needs', b.id);
-    if (!n) throw new Error('Потребу не знайдено');
+    if (!n || n.status === 'hidden' || (String(n.userId) !== String(u.id) &&
+        (Date.now() - Number(n.created) > 60 * 864e5 || (n.vis === 'team' && !has(u.role, ['admin', 'minister', 'prayer']))))) throw new Error('Потребу не знайдено');
     var pr = parseJ(n.prayers, []).filter(function (p) { return String(p[0]) !== String(u.id); });
     if (b.on) pr.push([String(u.id), Date.now()]);
     n.prayers = JSON.stringify(pr);
@@ -592,10 +637,10 @@ var ACTIONS = {
   },
 
   needNew: function (u, b) {
-    var vis = ['all', 'anon', 'team'].indexOf(b.vis) >= 0 ? b.vis : 'all';
+    var vis = ['all', 'anon', 'team'].indexOf(b.vis) >= 0 ? b.vis : 'team';
     var text = needText(b.text, 500, 'Про що молитися');
     addRow('Needs', { id: newId(), userId: u.id, text: text, vis: vis, status: 'active', created: Date.now(), prayers: '[]' });
-    notifyRoles(['prayer', 'minister'], '🙏 Нова молитовна потреба' + (vis === 'anon' ? ' (анонімно)' : ' від ' + u.name) + ':\n\n' + text);
+    notifyRoles(['prayer', 'minister', 'admin'], '🙏 Нова молитовна потреба. Відкрийте «Молитва» у застосунку.');
   },
 
   prayQuiet: function (u, b) {
@@ -612,7 +657,7 @@ var ACTIONS = {
 
   needAnswered: function (u, b) {
     var n = findBy('Needs', b.id);
-    if (!n || String(n.userId) !== String(u.id)) throw new Error('Потребу не знайдено');
+    if (!n || n.status === 'hidden' || String(n.userId) !== String(u.id)) throw new Error('Потребу не знайдено');
     var was = n.status === 'answered';
     n.status = 'answered'; setRow('Needs', n);
     if (!was) answeredNotify(n);
@@ -630,9 +675,9 @@ var ACTIONS = {
     addRow('Tests', { id: newId(), userId: u.id, text: text, sign: b.sign === 'anon' ? 'anon' : 'name', status: 'pending', created: Date.now(), needId: txt(b.needId, 20) });
     if (b.needId) {
       var n = findBy('Needs', b.needId);
-      if (n && String(n.userId) === String(u.id) && n.status !== 'answered') { n.status = 'answered'; setRow('Needs', n); answeredNotify(n); }
+      if (n && String(n.userId) === String(u.id) && n.status === 'active') { n.status = 'answered'; setRow('Needs', n); answeredNotify(n); }
     }
-    notifyRoles(['admin'], '✨ Нове свідчення на модерацію від ' + u.name + '. Відкрийте застосунок → Ще → Адмінка → Модерація.');
+    notifyRoles(['admin'], '✨ Нове свідчення на модерацію. Відкрийте застосунок → Ще → Адмінка → Модерація.');
   },
 
   testDel: function (u, b) {
@@ -656,11 +701,17 @@ var ACTIONS = {
   request: function (u, b) {
     var kind = ['pastoral', 'serve', 'hello'].indexOf(b.kind) >= 0 ? b.kind : 'pastoral';
     var topic = txt(b.topic, 200), contact = txt(b.contact, 60);
+    if (kind === 'hello') {
+      if (rows('Requests').some(function (r) { return r.kind === kind && r.status === 'new' && String(r.userId) === String(u.id); })) return;
+      var topics = { chat: 'Спершу листування', door: 'Зустріти біля входу', group: 'Допомогти знайти домашню групу', host: 'Готовність зустрічати людей' };
+      topic = Object.prototype.hasOwnProperty.call(topics, b.choice) ? topics[b.choice] : topics.door;
+      contact = 'Telegram';
+    }
     addRow('Requests', { id: newId(), userId: u.id, kind: kind, topic: topic, contact: contact, status: 'new', created: Date.now() });
     var who = u.name + ', ' + u.phone + (u.username ? ', @' + u.username : '');
     if (kind === 'pastoral') notifyRoles(['minister', 'admin'], '🕊 Заявка на розмову з пастором\n' + who + '\nТема: ' + topic + '\nЗв’язок: ' + contact);
     if (kind === 'serve') notifyRoles(['admin'], '🙌 Хоче служити: ' + who + '\nКоманда: ' + topic);
-    if (kind === 'hello') notifyRoles(['minister', 'admin'], '👋 Новенький хоче познайомитися: ' + who);
+    if (kind === 'hello') notifyRoles(['admin'], '👋 Знайомство: ' + topic + '. Відкрийте Адмінка → Заявки.');
   },
 
   requestCancel: function (u, b) {
@@ -816,6 +867,9 @@ var ACTIONS = {
   requestDone: function (u, b) {
     var r = findBy('Requests', b.id);
     if (!r) throw new Error('Заявку не знайдено');
+    if (r.kind === 'hello' && r.status === 'done' && rows('Requests').some(function (other) {
+      return other.kind === 'hello' && other.status === 'new' && String(other.userId) === String(r.userId);
+    })) throw new Error('Є новіший запит на знайомство');
     r.status = r.status === 'done' ? 'new' : 'done'; setRow('Requests', r);
   },
   broadcast: function (u, b) {
@@ -1068,7 +1122,7 @@ var T = {
     remind: function (t, time) { return '⏰ Нагадування: «' + t + '» сьогодні о ' + time + '. Чекаємо тебе!'; },
     roomLive: 'Домашня група HeavenOS вже почалась. Приєднуйся онлайн: картка тижня, питання, молитва.', join: 'Приєднатися',
     prayed: function (n, lines) { return '🙏 Сьогодні за тебе помолилися: ' + n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'людина' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'людини' : 'людей') + '.' + (lines ? '\n\n' + lines : '') + '\n\nТи не сам. Коли Бог відповість, познач це в застосунку.'; },
-    answered: function (t) { return '🙌 Бог відповів!\n\nТи молився за потребу «' + t + '». Людина позначила, що молитва отримала відповідь. Дякуємо, що ти молився!'; }
+    answered: function () { return '🙌 Бог відповів! Людина позначила, що молитва отримала відповідь. Дякуємо, що ти молився!'; }
   },
   ru: {
     askName: 'Добро пожаловать в церковь «Місто Світла»! 🙌\n\nЧтобы войти в приложение, нужны всего две вещи. Как тебя зовут? Напиши имя и фамилию.',
@@ -1085,7 +1139,7 @@ var T = {
     remind: function (t, time) { return '⏰ Напоминание: «' + t + '» сегодня в ' + time + '. Ждём тебя!'; },
     roomLive: 'Домашняя группа HeavenOS уже началась. Присоединяйся онлайн: карточка недели, вопросы, молитва.', join: 'Присоединиться',
     prayed: function (n, lines) { return '🙏 Сегодня за тебя помолились: ' + n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'человек' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'человека' : 'человек') + '.' + (lines ? '\n\n' + lines : '') + '\n\nТы не один. Когда Бог ответит, отметь это в приложении.'; },
-    answered: function (t) { return '🙌 Бог ответил!\n\nТы молился за нужду «' + t + '». Человек отметил, что молитва получила ответ. Спасибо, что ты молился!'; }
+    answered: function () { return '🙌 Бог ответил! Человек отметил, что молитва получила ответ. Спасибо, что ты молился!'; }
   },
   en: {
     askName: 'Welcome to Misto Svitla church! 🙌\n\nTo get into the app we need just two things. What is your name? Type your first and last name.',
@@ -1102,7 +1156,7 @@ var T = {
     remind: function (t, time) { return '⏰ Reminder: «' + t + '» today at ' + time + '. See you there!'; },
     roomLive: 'HeavenOS home group has started. Join online: card of the week, questions, prayer.', join: 'Join',
     prayed: function (n, lines) { return '🙏 Today ' + n + (n === 1 ? ' person' : ' people') + ' prayed for you.' + (lines ? '\n\n' + lines : '') + '\n\nYou are not alone. When God answers, mark it in the app.'; },
-    answered: function (t) { return '🙌 God answered!\n\nYou prayed for «' + t + '». The person marked that the prayer was answered. Thank you for praying!'; }
+    answered: function () { return '🙌 God answered! The person marked that the prayer was answered. Thank you for praying!'; }
   }
 };
 
@@ -1213,6 +1267,7 @@ function tick() {
   if (cloudOn()) return; // розсилки робить Cloudflare
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(20000)) return;
+  try { trimVisits(kyivDate()); } catch (e) { log('visits', e); }
   try { verseJob(); } catch (e) { log('verse', e); }
   try { remindJob(); } catch (e) { log('remind', e); }
   try { prayDigestJob(); } catch (e) { log('prayDigest', e); }
@@ -1290,10 +1345,10 @@ function answeredNotify(n) {
   var ids = {};
   parseJ(n.prayers, []).forEach(function (p) { ids[String(p[0])] = 1; });
   delete ids[String(n.userId)];
-  var short = String(n.text || '').length > 160 ? String(n.text).slice(0, 157) + '…' : String(n.text || '');
+
   var list = rows('Users').filter(function (p) { return p.status === 'ok' && ids[String(p.id)]; }).map(function (p) {
     var t = T[langOf(p)];
-    return { chat_id: String(p.id), text: t.answered(short), reply_markup: appButton(t.open, prop('APP_URL') + '#prayer') };
+    return { chat_id: String(p.id), text: t.answered(), reply_markup: appButton(t.open, prop('APP_URL') + '#prayer') };
   });
   if (list.length) sendMany(list);
 }
@@ -1306,19 +1361,19 @@ function prayDigestJob(now) {
   props.setProperty('prayDigest', today); props.setProperty('prayDigestAt', String(now.getTime()));
   var per = {};
   rows('Needs').forEach(function (n) {
-    if (n.status === 'answered') return;
+    if (n.status === 'answered' || n.status === 'hidden') return;
     var who = {};
     parseJ(n.prayers, []).forEach(function (p) { if (Number(p[1]) > since && String(p[0]) !== String(n.userId)) who[String(p[0])] = 1; });
     var c = Object.keys(who).length;
     if (!c) return;
-    var a = per[String(n.userId)] || (per[String(n.userId)] = { people: {}, needs: [] });
+    var a = per[String(n.userId)] || (per[String(n.userId)] = { people: {} });
     Object.keys(who).forEach(function (k) { a.people[k] = 1; });
-    a.needs.push({ text: String(n.text || ''), n: c });
+
   });
   var list = rows('Users').filter(function (p) { return p.status === 'ok' && per[String(p.id)]; }).map(function (p) {
     var a = per[String(p.id)], t = T[langOf(p)];
-    var lines = a.needs.length > 1 ? a.needs.slice(0, 5).map(function (q) { return '• «' + (q.text.length > 60 ? q.text.slice(0, 57) + '…' : q.text) + '» — ' + q.n; }).join('\n') : '';
-    return { chat_id: String(p.id), text: t.prayed(Object.keys(a.people).length, lines), reply_markup: appButton(t.open, prop('APP_URL') + '#prayer') };
+
+    return { chat_id: String(p.id), text: t.prayed(Object.keys(a.people).length, ''), reply_markup: appButton(t.open, prop('APP_URL') + '#prayer') };
   });
   if (list.length) sendMany(list);
 }
@@ -1472,5 +1527,5 @@ function connectBot() {
 /** Перевірка: показує стан вебхука (помилки доставки від Telegram). */
 function checkBot() { Logger.log(JSON.stringify(tgCall('getWebhookInfo', {}))); }
 
-;return { doGet, publicOut, icsOut, doPost, out, prop, ss, sheet, rows, cell, rowValues, addRow, setRow, delRows, findUser, findBy, newId, parseJ, first, kyivDate, startOf, log, roleOf, has, srcOf, srcName, langOf, settingsAll, verifySigned, checkInit, claimJoin, contactFromApp, registerFromApp, handleApi, txt, needText, eventOut, eventByKey, occursOn, versesMap, clockTxt, clockSecs, sermonsOut, wayBuild, weekKey, bgMarks, bgHasLine, bingoOut, buildD, roomRow, roomCache, roomBuild, roomState, roomPut, roomOnline, roomView, roomsList, roomLive, roomAdd, roomSaveRow, roomSlow, callOf, callSave, callLinks, roomNotify, botName, takeInvite, applyInvite, onUpdate, contactKb, appButton, welcome, tgCall, send, sendMany, notifyRoles, minutesOf, verseOfDay, tick, verseJob, remindJob, onlineMark, quietLit, answeredNotify, prayDigestJob, srcCount, weekDigestJob, hookSecret, connectHook, cloudOn, cloudCall, cloudSheets, cloudProps, cloudIn, cloudCopy, cloudStart, cloudBack, cloudWrite, setup, connectBot, checkBot };
+;return { doGet, publicOut, icsOut, doPost, out, prop, ss, sheet, rows, cell, rowValues, addRow, setRow, delRows, findUser, findBy, newId, parseJ, first, kyivDate, startOf, log, roleOf, has, srcOf, srcName, langOf, settingsAll, verifySigned, checkInit, claimJoin, contactFromApp, registerFromApp, handleApi, txt, needText, eventOut, eventByKey, occursOn, versesMap, clockTxt, clockSecs, sermonsOut, wayBuild, weekKey, bgMarks, bgHasLine, bingoOut, visitDay, trimVisits, recordVisit, visitStats, buildD, roomRow, roomCache, roomBuild, roomState, roomPut, roomOnline, roomView, roomsList, roomLive, roomAdd, roomSaveRow, roomSlow, callOf, callSave, callLinks, roomNotify, botName, takeInvite, applyInvite, onUpdate, contactKb, appButton, welcome, tgCall, send, sendMany, notifyRoles, minutesOf, verseOfDay, tick, verseJob, remindJob, onlineMark, quietLit, answeredNotify, prayDigestJob, srcCount, weekDigestJob, hookSecret, connectHook, cloudOn, cloudCall, cloudSheets, cloudProps, cloudIn, cloudCopy, cloudStart, cloudBack, cloudWrite, setup, connectBot, checkBot };
 }
