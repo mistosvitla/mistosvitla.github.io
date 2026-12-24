@@ -1243,7 +1243,10 @@ i.add{font-style:italic;color:var(--muted)}
 .yp-t strong{font-weight:600}
 .yp-t small{font-size:13px;color:var(--muted)}
 .on>.yp-t strong{color:var(--muted);font-weight:500}
-.yp-seg .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.yp-seg{gap:6px}.yp-seg .chip{padding:10px 9px;font-size:14.5px}
+.card .yp-seg .chip{padding:10px 12px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.yp-g{display:flex;flex-direction:column;gap:2px}.yp-g b{font:700 26px/1.1 var(--font-display)}.yp-g small{font-size:13.5px;color:var(--muted)}
+.yp-seg .chip[aria-pressed="true"],.card .yp-seg .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 .yp-ctx{text-align:center}
 .card.plan>.ringw{position:absolute;right:16px;top:16px}
 .card.plan>.ringw b{font-size:17px}
@@ -1703,7 +1706,7 @@ function nav(v){if(TABS.indexOf(v)>-1){state.tab=v;state.sub=null;return true;}i
 var BASE_LIT=48, TRANSIENT=['bookOpen','sheet','sheetData','sel','pickBook','jump','cardAnim','confirm','bcText','img','dvNew','dvMirror','roomKey','roomPick','invites','wayAll'];
 
 function defaults(){return {bookPos:{},bookOpen:null,log:{},path:{},aseg:'visits',confirm:null,bcText:'',img:null,q:'',lang:'uk',skin:'',sfx:true,tab:'today',sub:null,seg:{bible:'read',prayer:'needs',community:'serve',heaven:'os'},devs:{p:{},all:false},dvCard:null,day:null,name:'',
-  going:{},verseOn:false,verseAt:'',planOn:false,yp:{},prayed:{},needs:[],testimonies:[],pastoral:null,step:{text:'',done:false},read:{},openBook:null,
+  going:{},verseOn:false,verseAt:'',planOn:false,yp:{},gp:null,prayed:{},needs:[],testimonies:[],pastoral:null,step:{text:'',done:false},read:{},openBook:null,
   bible:{b:0,c:5},hl:{},notes:{},marks:{},fs:1,cardDay:null,done:{},serve:{},skills:{},ads:[],meet:null,hello:false,prSnd:true,ncSeen:false,ncHide:false,splHi:0,splLast:-1,bgLocal:null,visits:0,hsHide:0,hsNo:0,sermon:false,
   thanks:{},wxLoc:null,sermSaved:{},
   sheet:null,sheetData:null,sel:null,pickBook:null,jump:null,cardAnim:false};}
@@ -1797,7 +1800,7 @@ var KIND_NAMES={sunday:['Синій','Синий'],heaven:['Помаранчев
 var ROLES=['member','prayer','leader','minister','admin'];
 var ROLE_NAMES={member:['Учасник','Участник'],prayer:['Молитовна команда','Молитвенная команда'],leader:['Лідер групи','Лидер группы'],minister:['Служитель','Служитель'],admin:['Адміністратор','Администратор']};
 var REQ_NAMES={pastoral:['Розмова з пастором','Разговор с пастором'],serve:['Хоче служити','Хочет служить'],hello:['Знайомство','Знакомство','Introduction']};
-var PERSONAL=['bookPos','log','path','read','notes','hl','marks','step','done','cardDay','skills','serve','verseOn','verseAt','planOn','yp','fs','skin','sfx','lang','hello','pastoral','openBook','bible','devs','thanks','wxLoc','sermSaved','ncSeen','ncHide','prSnd'];
+var PERSONAL=['bookPos','log','path','read','notes','hl','marks','step','done','cardDay','skills','serve','verseOn','verseAt','planOn','yp','gp','fs','skin','sfx','lang','hello','pastoral','openBook','bible','devs','thanks','wxLoc','sermSaved','ncSeen','ncHide','prSnd'];
 var DEFAULT_SETTINGS={playlist:'',ytChannel:'UCmK9YFNcVwyrPgj060EM3-g',address_uk:'Київ, пр. Степана Бандери, 23, метро «Почайна»',address_ru:'Киев, пр. Степана Бандеры, 23, метро «Почайна»',map:'проспект Степана Бандери 23 Київ',
   mono:'4441 1110 4143 8320',monoJar:'',iban:'UA783052990000026005030102192',recipient:'РО РГ ХМЦ МІСТО СВІТЛА',edrpou:'19261358',purpose:'добровільні пожертвування',paypal:'centreofdm@gmail.com',
   verseTime:'07:30',remind:'60',cardStart:'2026-11-09',youth_uk:'Тут будуть свої події, стрічка та посилання на чат молоді.',youth_ru:'Здесь будут свои события, лента и ссылка на чат молодёжи.',
@@ -2704,9 +2707,10 @@ function vBible(){var s=state.seg.bible,body='',b=state.bible.b,c=state.bible.c,
         '<p class="note">'+esc(B.name)+'. '+x('Торкнись вірша, щоб виділити його, додати нотатку чи закладку.','Нажми на стих, чтобы выделить его, добавить заметку или закладку.')+'</p>':
        (bibleState[b>=NT_N?'ot-'+state.lang:state.lang]==='error'?'<section class="card"><h3>'+x('Не вдалося завантажити текст','Не удалось загрузить текст')+'</h3><p class="sub">'+x('Перевір інтернет і спробуй ще раз.','Проверь интернет и попробуй ещё раз.')+'</p><div class="row"><button class="btn tint small" data-act="retryBible">'+x('Спробувати ще раз','Попробовать ещё раз')+'</button></div></section>':
         '<p class="sub loading"><i class="dots"><b></b><b></b><b></b></i>'+x('Завантажую текст','Загружаю текст')+'</p>'))+
-      (yc?ypReader(yc):'<button class="btn wide '+(isRead?'tint':'accent')+'" data-act="readThis" aria-pressed="'+isRead+'">'+(isRead?CHECK+x('Прочитано','Прочитано'):x('Позначити прочитаним','Отметить прочитанным'))+'</button>')+
+      (yc?ypReader(yc):gpAt===b+':'+c&&state.gp?gpReader(gpAt):'<button class="btn wide '+(isRead?'tint':'accent')+'" data-act="readThis" aria-pressed="'+isRead+'">'+(isRead?CHECK+x('Прочитано','Прочитано'):x('Позначити прочитаним','Отметить прочитанным'))+'</button>')+
       '<div class="pager">'+(prev?'<button class="btn tint" data-act="bible" data-v="'+prev.b+':'+prev.c+'">'+bookName(prev.b)+' '+prev.c+'</button>':'<span></span>')+
         (next?'<button class="btn tint" data-act="bible" data-v="'+next.b+':'+next.c+'">'+bookName(next.b)+' '+next.c+'</button>':'<span></span>')+'</div>';
+  }else if(s==='plan'&&ypTab()==='gos'){body=ypSeg()+gpView();
   }else if(s==='plan'&&ypTab()==='church'){body=ypSeg()+ypView();
   }else if(s==='plan'){var done=readCount(),nx=nextChapter(),left=TOTAL-done,fin=addDays(new Date(),Math.max(0,left-1));
     body=ypSeg()+'<section class="card plan">'+ring('nt',done/TOTAL,Math.round(done/TOTAL*100)+'%',76)+(nx?'<p class="sub">'+x('Сьогодні читаємо','Сегодня читаем')+'</p><p class="date-big" style="font-size:36px;white-space:normal">'+bookName(nx.b)+' '+nx.c+'</p>'+
@@ -2762,17 +2766,44 @@ function ypLabel(t){return ypName(t.b)+' '+t.c+(t.v?':'+t.v+'–'+t.v2:'');}
 function ypNote(t){var L0=ypLocs(t);if(L0.length===1&&L0[0][1]===t.c)return '';
   return x('у цій Біблії — ','в этой Библии — ','in this Bible: ')+ypName(t.b)+' '+L0.map(function(l){return l[1]+(l[2]&&!t.v?':'+l[2]:'');}).join(x(' і ',' и ',' and '));}
 function ypShow(n){state.tab='bible';state.sub=null;state.seg.bible='plan';state.seg.plan='church';state.sel=null;state.sheet=null;ypSel=n===ypToday()||!(n>=0)?null:n;setHash('bible');}
-function ypTab(){return state.seg.plan==='nt'?'nt':'church';}
+function ypTab(){return state.seg.plan==='nt'||state.seg.plan==='gos'?state.seg.plan:'church';}
 /* де читаємо зараз, якщо розділ відкрито з плану */
 function ypCtx(b,c){if(!ypAt)return null;var t=ypDays()[ypAt.n][ypAt.i],ls=ypLocs(t),l=ls[ypAt.k];if(!l||l[0]!==b||l[1]!==c)return null;return {n:ypAt.n,i:ypAt.i,t:t,more:ls[ypAt.k+1]||null};}
-function ypGo(n,i,k){var l=ypLocs(ypDays()[n][i])[k||0];openBible(l);ypAt={n:n,i:i,k:k||0};commit();}
+function ypGo(n,i,k){var l=ypLocs(ypDays()[n][i])[k||0];openBible(l);ypAt={n:n,i:i,k:k||0};gpAt=null;commit();}
 function ypReader(q){var on=ypHas(q.n,q.i),nx=ypNext(q.n),d=ypDays()[q.n];
   return '<p class="note yp-ctx">'+x('План, ','План, ','Plan, ')+fmtDay(ypDate(q.n))+': '+ypLabel(q.t)+'</p>'+
     (q.more?'<button class="btn accent wide" data-act="ypMore">'+x('Далі: ','Дальше: ','Next: ')+ypName(q.more[0])+' '+q.more[1]+'</button>':
      '<button class="btn wide '+(on?'tint':'accent')+'" data-act="ypRead" aria-pressed="'+on+'">'+(on?CHECK+x('Прочитано','Прочитано'):x('Позначити прочитаним','Отметить прочитанным'))+'</button>'+
      (on?(nx>-1?'<button class="btn accent wide" data-act="ypOpen" data-v="'+q.n+':'+nx+'">'+x('Далі за планом: ','Дальше по плану: ','Next in the plan: ')+ypLabel(d[nx])+'</button>':
        '<button class="btn accent wide" data-act="ypPlan" data-v="'+q.n+'">'+x('День прочитано. До плану','День прочитан. К плану','Day complete. Back to the plan')+'</button>'):''));}
-function ypSeg(){return '<div class="chips yp-seg">'+[['church',x('План церкви на рік','План церкви на год','Church yearly plan')],['nt',x('Новий Завіт','Новый Завет','New Testament')]].map(function(o){return '<button class="chip" data-act="ypTab" data-v="'+o[0]+'" aria-pressed="'+(ypTab()===o[0])+'">'+o[1]+'</button>';}).join('')+'</div>';}
+/* ---------- План «Чотири Євангелія»: 89 розділів у своєму темпі. state.gp={p:розділів на день, r:{'b:c':1}, d:день, t:[порція дня]} ---------- */
+var GP_N=4,gpAt=null,gpP=1,gpOpenB=null;
+function gpAll(){var a=[];for(var b=0;b<GP_N;b++)for(var c=1;c<=BOOKS[b][2];c++)a.push(b+':'+c);return a;}
+function gpLabel(k){var p=k.split(':');return bookName(+p[0])+' '+p[1];}
+function gpLeft(){return gpAll().filter(function(k){return !state.gp.r[k];});}
+/* порція на сьогодні тримається весь день, щоб прочитане лишалося у списку з галочкою */
+function gpToday(){var g=state.gp,t=iso(new Date());if(g.d!==t||!g.t){g.d=t;g.t=gpLeft().slice(0,g.p);}return g.t;}
+function gpNext(){return gpToday().filter(function(k){return !state.gp.r[k];})[0]||null;}
+function gpSet(k,on){if(on){state.gp.r[k]=1;state.read[k]=true;logDay('r');}else delete state.gp.r[k];}
+function gpFin(n,p){var d=addDays(new Date(),Math.max(0,Math.ceil(n/p)-1));return fmtDay(d)+' '+d.getFullYear();}
+function gpPace(cur){return '<div class="chips yp-seg">'+[1,2,3].map(function(n){return '<button class="chip" data-act="gpPace" data-v="'+n+'" aria-pressed="'+(cur===n)+'">'+n+(n===1?x(' розділ',' глава',' chapter'):x(' розділи',' главы',' chapters'))+'</button>';}).join('')+'</div>';}
+function gpReader(k){var on=!!state.gp.r[k],nx=gpNext();
+  return '<p class="note yp-ctx">'+x('План «Чотири Євангелія»','План «Четыре Евангелия»','The Four Gospels plan')+'</p><button class="btn wide '+(on?'tint':'accent')+'" data-act="gpRead" aria-pressed="'+on+'">'+(on?CHECK+x('Прочитано','Прочитано'):x('Позначити прочитаним','Отметить прочитанным'))+'</button>'+
+    (on?(nx?'<button class="btn accent wide" data-act="gpOpen" data-v="'+nx+'">'+x('Далі за планом: ','Дальше по плану: ','Next in the plan: ')+gpLabel(nx)+'</button>':'<button class="btn accent wide" data-act="gpPlan">'+x('На сьогодні все. До плану','На сегодня всё. К плану','Done for today. Back to the plan')+'</button>'):'');}
+function gpView(){var all=gpAll(),N=all.length,g=state.gp;
+  if(!g)return '<section class="card yp"><h2>'+x('Чотири Євангелія','Четыре Евангелия','The Four Gospels')+'</h2><p class="sub">'+x('Матвія, Марка, Луки, Івана — усе життя Ісуса, ','Матфея, Марка, Луки, Иоанна — вся жизнь Иисуса, ','Matthew, Mark, Luke, John: the whole life of Jesus, ')+N+x(' розділів. Почни будь-якого дня.',' глав. Начни в любой день.',' chapters. Start any day.')+'</p><h3>'+x('Скільки читати на день','Сколько читать в день','How much to read a day')+'</h3>'+gpPace(gpP)+
+      '<p class="sub">'+x('Днів: ','Дней: ','Days: ')+Math.ceil(N/gpP)+x('. Якщо почати сьогодні, закінчиш ','. Если начать сегодня, закончишь ','. Start today and finish on ')+gpFin(N,gpP)+'.</p><div class="row"><button class="btn accent" data-act="gpStart">'+x('Почати сьогодні','Начать сегодня','Start today')+'</button></div></section>';
+  var left=gpLeft(),done=N-left.length,t=gpToday(),nx=gpNext(),rest=left.filter(function(k){return t.indexOf(k)<0;}),out;
+  if(!left.length)out='<section class="card yp"><h2>'+x('Усі чотири Євангелія прочитано','Все четыре Евангелия прочитаны','You have read all four Gospels')+'</h2><div class="row"><button class="btn tint" data-act="gpStart">'+x('Прочитати ще раз','Прочитать ещё раз','Read again')+'</button></div></section>';
+  else out='<section class="card yp"><div class="yp-g"><small>'+x('Сьогодні','Сегодня','Today')+'</small><b>'+(nx?fmtDay(new Date()):x('На сьогодні все','На сегодня всё','Done for today'))+'</b></div>'+
+    '<ul class="yp-l">'+t.map(function(k){var on=!!g.r[k];return '<li class="'+(on?'on':'')+'"><button class="yp-c" role="checkbox" aria-checked="'+on+'" data-act="gpTick" data-v="'+k+'" aria-label="'+gpLabel(k)+'">'+(on?CHECK:'')+'</button><button class="yp-t cell-row" data-act="gpOpen" data-v="'+k+'"><strong>'+gpLabel(k)+'</strong></button></li>';}).join('')+'</ul>'+
+    '<div class="row">'+(nx?'<button class="btn accent" data-act="gpOpen" data-v="'+nx+'">'+x('Читати','Читать')+'</button>':'<button class="btn tint" data-act="gpMore">'+x('Читати далі','Читать дальше','Read on')+'</button>')+'</div></section>'+
+    '<section class="stack"><h3>'+x('Темп на день','Темп в день','Daily pace')+'</h3>'+gpPace(g.p)+'<p class="sub">'+x('Закінчиш ','Закончишь ','You will finish on ')+(nx||!rest.length?gpFin(left.length,g.p):gpFin(rest.length+g.p,g.p))+'.</p></section>';
+  return out+'<section class="stack"><h2>'+x('Чотири Євангелія','Четыре Евангелия','The Four Gospels')+'</h2><p class="sub">'+x('Прочитано ','Прочитано ','Read: ')+done+x(' із ',' из ',' of ')+N+x(' розділів.',' глав.',' chapters.')+'</p><ul class="books">'+BOOKS.slice(0,GP_N).map(function(bk,i){var c=0,open=gpOpenB===i,chs='';
+      for(var k=1;k<=bk[2];k++){var on=!!g.r[i+':'+k];if(on)c++;if(open)chs+='<button class="chip" data-act="gpTick" data-v="'+i+':'+k+'" aria-pressed="'+on+'" aria-label="'+x('Розділ ','Глава ')+k+'">'+k+'</button>';}
+      return '<li><button class="book cell-row'+(c===bk[2]?' full':'')+'" data-act="gpBook" data-v="'+i+'" aria-expanded="'+open+'"><strong>'+bookName(i)+'</strong><span>'+c+' / '+bk[2]+'</span><div class="progress"><i style="width:'+(c/bk[2]*100).toFixed(1)+'%"></i></div></button>'+(open?'<div class="chs">'+chs+'</div>':'')+'</li>';}).join('')+'</ul></section>'+
+    (left.length?'<button class="link" data-act="gpStop" style="align-self:flex-start">'+(state.confirm==='gpStop'?x('Точно зупинити? Позначки плану зітруться','Точно остановить? Отметки плана сотрутся','Stop for sure? Plan marks will be erased'):x('Зупинити план','Остановить план','Stop the plan'))+'</button>':'');}
+function ypSeg(){return '<div class="chips yp-seg">'+[['church',x('Рік з церквою','Год с церковью','Church year')],['gos',x('Євангелія','Евангелия','Gospels')],['nt',x('Новий Завіт','Новый Завет','New Testament')]].map(function(o){return '<button class="chip" data-act="ypTab" data-v="'+o[0]+'" aria-pressed="'+(ypTab()===o[0])+'">'+o[1]+'</button>';}).join('')+'</div>';}
 function ypView(){var D0=ypDays(),N=D0.length,td=ypToday(),n=ypSel===null?Math.max(0,Math.min(N-1,td)):ypSel,d=D0[n],all=0,done=0,first=-1,late=[],i;
   for(i=0;i<N;i++){all+=D0[i].length;var c=ypCount(i);done+=c;if(c&&first<0)first=i;}
   if(first>-1)for(i=first;i<Math.min(td,N);i++)if(!ypFull(i))late.push(i);
@@ -4522,13 +4553,13 @@ var LAMP={k:'<path d="M4 5h16v11H9l-5 4z"/><path d="M12 13.2s-3-1.9-3-4a1.6 1.6 
 function lamp(ok,act,v,icon,title,sub,next){return '<button class="lamp'+(ok?' ok':' todo')+(next?' next':'')+'" data-act="'+act+'" data-v="'+v+'"><span class="orb"><svg viewBox="0 0 24 24" aria-hidden="true">'+LAMP[icon]+'</svg>'+(ok?'<i>'+CHECK+'</i>':'<b class="lamp-box" aria-hidden="true"></b>')+'</span><strong>'+title+'</strong><small>'+sub+'</small></button>';}
 function homeDay(){var now=new Date(),l=state.log[iso(now)]||{},nx=nextChapter(),cn=weekCard(),open=cardOpen(),st=streak(),mon=addDays(day0(now),-((now.getDay()+6)%7)),bars='';
   for(var i=0;i<7;i++){var d=addDays(mon,i),c=dayCount(d),td=iso(d)===iso(now);bars+='<span class="wb'+(td?' today':'')+(d>now?' future':'')+'"><i style="--h:'+(c/3).toFixed(2)+'"></i><small>'+WS[state.lang][d.getDay()]+'</small></span>';}
-  var yn=ypLive()&&(state.planOn||Object.keys(state.yp||{}).length)?ypToday():-1,yi=yn<0?-1:ypNext(yn);
+  var yn=ypLive()&&(state.planOn||Object.keys(state.yp||{}).length)?ypToday():-1,yi=yn<0?-1:ypNext(yn),gk=state.gp&&yi<0?gpNext():null;
   var dn=[!!l.r||(yn>-1&&yi<0),!!l.k,!!l.p],n=dn.filter(Boolean).length,nxt=dn.indexOf(false);
   var hint=n===0?x('Три маленькі кроки щодня: прочитай розділ, скажи комусь добре слово, помолись. Зробиш — лампадка засвітиться.','Три маленьких шага каждый день: прочитай главу, скажи кому-то доброе слово, помолись. Сделаешь — лампадка загорится.','Three small steps a day: read a chapter, say a kind word, pray. Each one lights a lamp.'):
     n===3?x('Усі три зроблено. День світиться!','Все три сделаны. День светится!','All three done. The day is shining!'):(3-n)===1?x('Ще один крок — і день світиться','Ещё один шаг — и день светится','One more step and the day shines'):x('Ще два кроки — і день світиться','Ещё два шага — и день светится','Two more steps and the day shines');
   return '<section class="stack" style="gap:10px"><div class="day3-h"><h2>'+x('Три кроки на сьогодні','Три шага на сегодня','Three steps for today')+'</h2><span class="day3-n'+(n===3?' full':'')+'" aria-label="'+n+x(' із 3',' из 3',' of 3')+'">'+dn.map(function(d){return '<i class="'+(d?'on':'')+'"></i>';}).join('')+'<b>'+n+'/3</b></span></div>'+
     '<p class="day3-hint'+(n===3?' full':'')+'">'+hint+'</p><div class="lamps">'+
-     (yn<0?lamp(!!l.r,'bible',nx?nx.b+':'+nx.c:'0:1','r',x('Розділ дня','Глава дня'),nx?bookName(nx.b)+' '+nx.c:x('Новий Завіт','Новый Завет'),nxt===0):
+     (gk?lamp(!!l.r,'gpOpen',gk,'r',x('Євангеліє дня','Евангелие дня','Today’s Gospel'),gpLabel(gk),nxt===0):yn<0?lamp(!!l.r,'bible',nx?nx.b+':'+nx.c:'0:1','r',x('Розділ дня','Глава дня'),nx?bookName(nx.b)+' '+nx.c:x('Новий Завіт','Новый Завет'),nxt===0):
       yi<0?lamp(true,'ypPlan',yn,'r',x('План дня','План дня','Today’s plan'),x('Усе прочитано','Всё прочитано','All read'),false):lamp(!!l.r,'ypOpen',yn+':'+yi,'r',x('План дня','План дня','Today’s plan'),ypLabel(ypDays()[yn][yi]),nxt===0))+
      lamp(!!l.k,'sheet','kind','k',x('Добре слово','Доброе слово'),x('Ближньому','Ближнему'),nxt===1)+
      lamp(!!l.p,'go','prayer','p',x('Молитва','Молитва'),x('За когось','За кого-то'),nxt===2)+'</div>'+
@@ -4886,7 +4917,16 @@ var actions={
   ypRead:function(){if(!ypAt)return;ypSet(ypAt.n,ypAt.i,!ypHas(ypAt.n,ypAt.i));commit();},
   ypPlan:function(v){ypShow(+v);commit();},
   ypBot:function(){state.planOn=!state.planOn;commit(state.planOn?(LIVE?x('Бот надсилатиме план щовечора о 21:00','Бот будет присылать план каждый вечер в 21:00','The bot will send the plan every evening at 21:00'):x('Увімкнено. У демо повідомлення не надсилаються','Включено. В демо сообщения не отправляются')):'');},
-  bible:function(v){ypAt=null;var p=v.split(':');openBible([+p[0],+p[1],p[2]?+p[2]:null]);commit();},
+  gpPace:function(v){if(!state.gp){gpP=+v;render();return;}var g=state.gp;gpToday();g.p=+v;var dn=g.t.filter(function(k){return g.r[k];});g.t=dn.concat(gpLeft().slice(0,Math.max(0,g.p-dn.length)));commit();},
+  gpStart:function(){state.gp={p:state.gp?state.gp.p:gpP,r:{}};gpToday();commit();},
+  gpStop:function(){if(state.confirm!=='gpStop'){state.confirm='gpStop';render();return;}state.confirm=null;state.gp=null;gpAt=null;commit();},
+  gpTick:function(v){gpToday();gpSet(v,!state.gp.r[v]);commit();},
+  gpBook:function(v){gpOpenB=gpOpenB===+v?null:+v;render();},
+  gpOpen:function(v){var p=v.split(':');openBible([+p[0],+p[1]]);ypAt=null;gpAt=v;commit();},
+  gpMore:function(){var k=gpLeft()[0];if(!k)return;gpToday().push(k);actions.gpOpen(k);},
+  gpRead:function(){if(!state.gp||!gpAt)return;gpToday();gpSet(gpAt,!state.gp.r[gpAt]);commit();},
+  gpPlan:function(){state.tab='bible';state.sub=null;state.seg.bible='plan';state.seg.plan='gos';commit();},
+  bible:function(v){ypAt=null;gpAt=null;var p=v.split(':');openBible([+p[0],+p[1],p[2]?+p[2]:null]);commit();},
   picker:function(){state.sheet='picker';state.pickBook=null;render();},
   pickBook:function(v){state.pickBook=v===''?null:+v;render();},
   fs:function(v){state.fs=Math.max(0,Math.min(2,state.fs+(+v)));commit();},
