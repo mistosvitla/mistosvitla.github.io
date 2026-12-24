@@ -73,7 +73,7 @@ if (globalThis.__CLOUD) {
   sheets = new Proxy({}, { get: (_, n) => wb.sheets.has(n) ? { name: n, data: wb.sheets.get(n).rows } : undefined });
   globalThis.__CLOUD.wb = wb;
 }
-const fn = new Function(...Object.keys(G), src + '\nreturn {doPost, doGet, setup, tick, courseReminders, hookSecret, connectHook, verseOfDay, prayDigestJob, weekDigestJob, rows:function(n){_cache={};return rows(n);}, resetCache:function(){_cache={};}};');
+const fn = new Function(...Object.keys(G), src + '\nreturn {doPost, doGet, setup, tick, courseReminders, hookSecret, connectHook, verseOfDay, prayDigestJob, weekDigestJob, planJob, planText, rows:function(n){_cache={};return rows(n);}, resetCache:function(){_cache={};}};');
 const S = fn(...Object.values(G));
 
 function initData(user, sp) {
@@ -343,6 +343,20 @@ assert.strictEqual(call(petro, 'load').me.name, 'Петро Іваненко', '
     assert.strictEqual(got.length, 1, 'own time hit'); assert.strictEqual(got[0].p.chat_id, '2002');
     S.resetCache(); const b10 = sent.length; S.tick(); assert.strictEqual(sent.slice(b10).filter(s => /Вірш дня/.test(s.p.text || '')).length, 0, 'own time once');
   } }
+
+// --- yearly reading plan: tomorrow's chapters at 21:00 Kyiv, once, only to those who asked
+{ const at = s => new Date(s), plans = b => sent.slice(b).filter(s => /План читання/.test(s.p.text || ''));
+  const app = require('fs').readFileSync(require('path').join(__dirname, '../index.html'), 'utf8').match(/var YP=\{start:'([^']+)',d:'([^']+)'/), gs = src.match(/start: '([^']+)',\n  d: '([^']+)'/);
+  assert.ok(app[1] === gs[1] && app[2] === gs[2], 'the same plan in the app and on the server');
+  assert.strictEqual(app[2].split('|').length, 365);
+  call(anna, 'personal', { personal: { planOn: true, lang: 'uk' } }); delete props.planSent;
+  let b = sent.length; S.resetCache(); S.planJob(at('2027-02-14T19:05:00Z')); assert.strictEqual(plans(b).length, 0, 'nothing before the plan starts');
+  S.resetCache(); S.planJob(at('2027-02-15T18:55:00Z')); assert.strictEqual(plans(b).length, 0, 'not before 21:00');
+  S.resetCache(); S.planJob(at('2027-02-15T19:00:00Z')); S.resetCache(); S.planJob(at('2027-02-15T19:05:00Z'));
+  assert.strictEqual(plans(b).length, 1, 'once'); assert.strictEqual(plans(b)[0].p.chat_id, '2002');
+  assert.ok(/завтра, 16 лютого 💪💪💪\nДень 1 із 365\n\n🔹 Буття 1\n🔹 Буття 2\n🔹 Псалом 1\n🔹 Псалом 2\n🔹 Матвія 1\n🔹 Матвія 2\n\nПочинаємо/.test(plans(b)[0].p.text), plans(b)[0].p.text);
+  assert.ok(/🔹 Псалом 119:1–40\n/.test(S.planText('2027-04-24', 'uk'))); assert.ok(/Day 365 of 365[\s\S]*Revelation 22/.test(S.planText('2028-02-15', 'en'))); assert.strictEqual(S.planText('2028-02-16', 'uk'), null);
+  call(anna, 'personal', { personal: { lang: 'uk' } }); }
 
 // --- the same number via the app and the bot chat: one welcome, one admin alert
 { const ira = { id: 9090, first_name: 'Ірина', username: 'ira', language_code: 'uk' };

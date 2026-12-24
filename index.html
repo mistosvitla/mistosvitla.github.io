@@ -1224,6 +1224,27 @@ i.add{font-style:italic;color:var(--muted)}
 .rings .ringtile{padding:14px 6px 12px;border-radius:20px;min-width:0}
 .rings .ringw{width:min(100%,92px)!important;height:auto!important;aspect-ratio:1}
 .card.plan{position:relative}
+.yp{gap:14px}
+.yp-h{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center}
+.yp-h div{display:flex;flex-direction:column;gap:2px}
+.yp-h b{font:700 26px/1.1 var(--font-display)}
+.yp-h small{font-size:13.5px;color:var(--muted)}
+.yp-ar{width:44px;height:44px;border:0;border-radius:50%;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);display:grid;place-items:center;padding:0}
+.yp-ar[disabled]{opacity:.3}
+.yp-ar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.yp-l{list-style:none;margin:0;padding:0}
+.yp-l li{display:flex;align-items:center;border-top:1px solid var(--line)}
+.yp-l li:first-child{border-top:0}
+.yp-c{flex:none;width:44px;height:48px;border:0;background:none;padding:0;display:grid;place-items:center;position:relative;margin-left:-9px}
+.yp-c::before{content:"";width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 25%,transparent);grid-area:1/1}
+.on>.yp-c::before{background:#34C759;box-shadow:none}
+.yp-c svg{grid-area:1/1;width:14px;height:14px;margin:0;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;position:relative}
+.yp-t{flex:1;min-width:0;min-height:48px;border:0;background:none;text-align:left;padding:8px 4px;display:flex;flex-direction:column;justify-content:center;gap:1px;color:var(--ink);font-size:17px}
+.yp-t strong{font-weight:600}
+.yp-t small{font-size:13px;color:var(--muted)}
+.on>.yp-t strong{color:var(--muted);font-weight:500}
+.yp-seg .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.yp-ctx{text-align:center}
 .card.plan>.ringw{position:absolute;right:16px;top:16px}
 .card.plan>.ringw b{font-size:17px}
 #toast{display:flex;align-items:center;gap:9px;background:var(--surface);color:var(--ink);padding:8px 16px 8px 9px;box-shadow:0 10px 30px rgba(0,0,0,.2),0 0 0 1px color-mix(in srgb,var(--ink) 6%,transparent);text-align:left}
@@ -1682,7 +1703,7 @@ function nav(v){if(TABS.indexOf(v)>-1){state.tab=v;state.sub=null;return true;}i
 var BASE_LIT=48, TRANSIENT=['bookOpen','sheet','sheetData','sel','pickBook','jump','cardAnim','confirm','bcText','img','dvNew','dvMirror','roomKey','roomPick','invites','wayAll'];
 
 function defaults(){return {bookPos:{},bookOpen:null,log:{},path:{},aseg:'visits',confirm:null,bcText:'',img:null,q:'',lang:'uk',skin:'',sfx:true,tab:'today',sub:null,seg:{bible:'read',prayer:'needs',community:'serve',heaven:'os'},devs:{p:{},all:false},dvCard:null,day:null,name:'',
-  going:{},verseOn:false,verseAt:'',prayed:{},needs:[],testimonies:[],pastoral:null,step:{text:'',done:false},read:{},openBook:null,
+  going:{},verseOn:false,verseAt:'',planOn:false,yp:{},prayed:{},needs:[],testimonies:[],pastoral:null,step:{text:'',done:false},read:{},openBook:null,
   bible:{b:0,c:5},hl:{},notes:{},marks:{},fs:1,cardDay:null,done:{},serve:{},skills:{},ads:[],meet:null,hello:false,prSnd:true,ncSeen:false,ncHide:false,splHi:0,splLast:-1,bgLocal:null,visits:0,hsHide:0,hsNo:0,sermon:false,
   thanks:{},wxLoc:null,sermSaved:{},
   sheet:null,sheetData:null,sel:null,pickBook:null,jump:null,cardAnim:false};}
@@ -1776,7 +1797,7 @@ var KIND_NAMES={sunday:['Синій','Синий'],heaven:['Помаранчев
 var ROLES=['member','prayer','leader','minister','admin'];
 var ROLE_NAMES={member:['Учасник','Участник'],prayer:['Молитовна команда','Молитвенная команда'],leader:['Лідер групи','Лидер группы'],minister:['Служитель','Служитель'],admin:['Адміністратор','Администратор']};
 var REQ_NAMES={pastoral:['Розмова з пастором','Разговор с пастором'],serve:['Хоче служити','Хочет служить'],hello:['Знайомство','Знакомство','Introduction']};
-var PERSONAL=['bookPos','log','path','read','notes','hl','marks','step','done','cardDay','skills','serve','verseOn','verseAt','fs','skin','sfx','lang','hello','pastoral','openBook','bible','devs','thanks','wxLoc','sermSaved','ncSeen','ncHide','prSnd'];
+var PERSONAL=['bookPos','log','path','read','notes','hl','marks','step','done','cardDay','skills','serve','verseOn','verseAt','planOn','yp','fs','skin','sfx','lang','hello','pastoral','openBook','bible','devs','thanks','wxLoc','sermSaved','ncSeen','ncHide','prSnd'];
 var DEFAULT_SETTINGS={playlist:'',ytChannel:'UCmK9YFNcVwyrPgj060EM3-g',address_uk:'Київ, пр. Степана Бандери, 23, метро «Почайна»',address_ru:'Киев, пр. Степана Бандеры, 23, метро «Почайна»',map:'проспект Степана Бандери 23 Київ',
   mono:'4441 1110 4143 8320',monoJar:'',iban:'UA783052990000026005030102192',recipient:'РО РГ ХМЦ МІСТО СВІТЛА',edrpou:'19261358',purpose:'добровільні пожертвування',paypal:'centreofdm@gmail.com',
   verseTime:'07:30',remind:'60',cardStart:'2026-11-09',youth_uk:'Тут будуть свої події, стрічка та посилання на чат молоді.',youth_ru:'Здесь будут свои события, лента и ссылка на чат молодёжи.',
@@ -2009,6 +2030,8 @@ function openDeepLink(){
   if(!BLOCK&&!deepDone&&courseParam&&courseBy(courseParam[1])){deepDone=true;nav('cabinet');studyScreen('course',courseParam[1]);return;}
   var spm=String((tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||'').match(/^ev_([A-Za-z0-9]+)_(\d{4})(\d{2})(\d{2})$/);
   if(spm&&!deepDone){deepDone=true;var ek=spm[1]+'@'+spm[2]+'-'+spm[3]+'-'+spm[4];if(byId(spm[1])&&occDate(ek.split('@')[1],byId(spm[1]).time).getTime()>Date.now()-4*36e5){state.tab='today';state.sub=null;state.sheet='meet';state.sheetData=ek;render();return;}}
+  var yq=String((tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||'').match(/^plan(?:_(\d{1,3}))?$/);
+  if(yq&&!deepDone){deepDone=true;ypShow(yq[1]?Math.min(ypDays().length,+yq[1])-1:NaN);render();return;}
   var hr=(location.hash||'').replace('#','');if(hr.indexOf('room=')===0){openRoom(decodeURIComponent(hr.slice(5)));return;}var m=String(location.search).match(/[?&]v=(\d+):(\d+):(\d+)/);if(m){openBible([+m[1],+m[2],+m[3]]);render();}}
 var lastLoad=0,deepDone=false;
 /* Refresh shared data when the person comes back to the app (Telegram keeps it alive in the background). */
@@ -2672,8 +2695,8 @@ function specialRow(s){var now=new Date(),btns=s.link?'<a class="going" href="'+
     var d=fromIso(dt);return '<button class="going" data-act="going" data-v="'+key+'" aria-pressed="'+on+'">'+(on?CHECK:'')+d.getDate()+'.'+pad2(d.getMonth()+1)+'</button>';}).join('');
   return '<li class="ev"><span class="date-big">'+s.label+'<small>'+s.time+'</small></span><div><h3>'+esc(L(s.title))+'</h3>'+(s.desc?'<p class="sub">'+esc(L(s.desc))+'</p>':'')+'</div>'+
    '<div class="row">'+(s.dates.length>1&&!s.link?'<span class="note">'+x('Я буду:','Я буду:','I\'m coming:')+'</span>':'')+btns+'</div></li>';}
-function vBible(){var s=state.seg.bible,body='',b=state.bible.b,c=state.bible.c;
-  if(s==='read'){var txt=chapText(b,c),isRead=!!state.read[b+':'+c],prev=stepChapter(-1),next=stepChapter(1),B=window.BIBLE&&window.BIBLE[state.lang];
+function vBible(){var s=state.seg.bible,body='',b=state.bible.b,c=state.bible.c,yc=ypCtx(b,c);
+  if(s==='read'){if(b>=NT_N)loadOT(state.lang);var txt=chapText(b,c),isRead=!!state.read[b+':'+c],prev=stepChapter(-1),next=stepChapter(1),B=window.BIBLE&&window.BIBLE[state.lang];
     body='<div class="reader-bar"><button class="where" data-act="picker">'+bookName(b)+' '+c+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'+
       '<div class="fs" role="group" aria-label="'+x('Розмір тексту','Размер текста')+'"><button data-act="fs" data-v="-1" aria-label="'+x('Менше','Меньше')+'">A</button><button data-act="fs" data-v="1" aria-label="'+x('Більше','Больше')+'">A</button></div></div>'+
       (txt?'<p class="verses f'+state.fs+'">'+txt.map(function(t,i){var k=b+':'+c+':'+(i+1),cl='v'+(state.hl[k]?' hl-'+state.hl[k]:'')+(state.sel===k?' sel':'')+(state.notes[k]?' noted':'')+(state.marks[k]?' marked':'');
@@ -2681,11 +2704,12 @@ function vBible(){var s=state.seg.bible,body='',b=state.bible.b,c=state.bible.c;
         '<p class="note">'+esc(B.name)+'. '+x('Торкнись вірша, щоб виділити його, додати нотатку чи закладку.','Нажми на стих, чтобы выделить его, добавить заметку или закладку.')+'</p>':
        (bibleState[b>=NT_N?'ot-'+state.lang:state.lang]==='error'?'<section class="card"><h3>'+x('Не вдалося завантажити текст','Не удалось загрузить текст')+'</h3><p class="sub">'+x('Перевір інтернет і спробуй ще раз.','Проверь интернет и попробуй ещё раз.')+'</p><div class="row"><button class="btn tint small" data-act="retryBible">'+x('Спробувати ще раз','Попробовать ещё раз')+'</button></div></section>':
         '<p class="sub loading"><i class="dots"><b></b><b></b><b></b></i>'+x('Завантажую текст','Загружаю текст')+'</p>'))+
-      '<button class="btn wide '+(isRead?'tint':'accent')+'" data-act="readThis" aria-pressed="'+isRead+'">'+(isRead?CHECK+x('Прочитано','Прочитано'):x('Позначити прочитаним','Отметить прочитанным'))+'</button>'+
+      (yc?ypReader(yc):'<button class="btn wide '+(isRead?'tint':'accent')+'" data-act="readThis" aria-pressed="'+isRead+'">'+(isRead?CHECK+x('Прочитано','Прочитано'):x('Позначити прочитаним','Отметить прочитанным'))+'</button>')+
       '<div class="pager">'+(prev?'<button class="btn tint" data-act="bible" data-v="'+prev.b+':'+prev.c+'">'+bookName(prev.b)+' '+prev.c+'</button>':'<span></span>')+
         (next?'<button class="btn tint" data-act="bible" data-v="'+next.b+':'+next.c+'">'+bookName(next.b)+' '+next.c+'</button>':'<span></span>')+'</div>';
+  }else if(s==='plan'&&ypTab()==='church'){body=ypSeg()+ypView();
   }else if(s==='plan'){var done=readCount(),nx=nextChapter(),left=TOTAL-done,fin=addDays(new Date(),Math.max(0,left-1));
-    body='<section class="card plan">'+ring('nt',done/TOTAL,Math.round(done/TOTAL*100)+'%',76)+(nx?'<p class="sub">'+x('Сьогодні читаємо','Сегодня читаем')+'</p><p class="date-big" style="font-size:36px;white-space:normal">'+bookName(nx.b)+' '+nx.c+'</p>'+
+    body=ypSeg()+'<section class="card plan">'+ring('nt',done/TOTAL,Math.round(done/TOTAL*100)+'%',76)+(nx?'<p class="sub">'+x('Сьогодні читаємо','Сегодня читаем')+'</p><p class="date-big" style="font-size:36px;white-space:normal">'+bookName(nx.b)+' '+nx.c+'</p>'+
         '<div class="row"><button class="btn accent" data-act="bible" data-v="'+nx.b+':'+nx.c+'">'+x('Читати','Читать')+'</button><button class="btn tint" data-act="readNext">'+x('Уже прочитано','Уже прочитано')+'</button></div>':
         '<h2>'+x('Новий Завіт прочитано повністю','Новый Завет прочитан полностью')+'</h2>')+
       '<div class="progress"><i style="width:'+(done/TOTAL*100).toFixed(1)+'%"></i></div>'+
@@ -2710,6 +2734,64 @@ function vBible(){var s=state.seg.bible,body='',b=state.bible.b,c=state.bible.c;
       '<section class="card"><h2 class="t3">'+x('Тут зберуться твої нотатки','Здесь соберутся твои заметки')+'</h2><p class="sub">'+x('Відкрий розділ, торкнись вірша й обери колір, нотатку або закладку.','Открой главу, нажми на стих и выбери цвет, заметку или закладку.')+'</p>'+
       '<div class="row"><button class="btn tint small" data-act="seg" data-v="read">'+x('До читання','К чтению')+'</button></div></section>';}
   return '<h1>'+x('Біблія','Библия')+'</h1>'+seg('bible',[['read',x('Читати','Читать')],['plan',x('План','План')],['find',x('Пошук','Поиск')],['notes',x('Нотатки','Заметки')]])+body;}
+/* ---------- Річний план церкви (16.02.2027–15.02.2028). Дні через «|», у дні: книга.розділ-розділ або книга.розділ:вірші.
+   Номери розділів — як у перекладі CUV; ypLocs перекладає їх у нумерацію Біблії, відкритої в застосунку. Той самий рядок — у server/Code.gs (PLAN). ---------- */
+var YP={start:'2027-02-16',d:'27.1-2 45.1-2 0.1-2|27.3-4 45.3-5 0.3-4|27.5-6 45.6-8 0.5|27.7-8 45.9-10 0.6|27.9-10 45.11-13 0.7|27.11-12 45.14-16 0.8|27.13-14 45.17 0.9|27.15-16 45.18 0.10|27.17-18 45.19-21 0.11|27.19 45.22 0.12|27.20-21 45.23-25 0.13|27.22-23 45.26-28 0.14|27.24 45.29-30 0.15|27.25-26 45.31 0.16|27.27 45.32 0.17|27.28-29 45.33 0.18|27.30 45.34 0.19|27.31 45.35 0.20|27.32-33 45.36 0.21|27.34-35 45.37 0.22|27.36 45.38 0.23|27.37 45.39-40 0.24|27.38 45.41-43 0.25|27.39-40 45.44 0.26|27.41 45.45 0.27|27.42-43 45.46-48 0.28|27.44-45 45.49 12.1-2|27.46-47 45.50 12.3-4|27.48-50 45.51-52 12.5-6|28.1-2 45.53-55 12.7-8|28.3-4 45.56-57 12.9|28.5-6 45.58-59 12.10-11|28.7-8 45.60-61 12.12|28.9 45.62-63 12.13-14|28.10 45.64-65 12.15-16|28.11-12 45.66-67 1.1|28.13-14 45.68 1.2|28.15 45.69 1.3|28.16 45.70-71 1.4|28.17-18 45.72 1.5|28.19-20 45.73 1.6|28.21 45.74 1.7|28.22 45.75-76 1.8|28.23 45.77 1.9|28.24-25 45.78 1.10|28.26 45.79-80 1.11|28.27 45.81-82 1.12|28.28 45.83-84 1.13|28.29 45.85-86 1.14|28.30 45.87-88 1.15-16|28.31-32 45.89 13.1-2|28.33-34 45.90-91 13.3|28.35 45.92-93 13.4-5|28.36 45.94-95 13.6|28.37 45.96-99 13.7|28.38 45.100-101 13.8-9|28.39-40 45.102 13.10|29.1-2 45.103 13.11|29.3-4 45.104 13.12-13|29.5-6 45.105 13.14|29.7 45.106 13.15|29.8 45.107 13.16|29.9-10 45.108-109 14.1-2|29.11 45.110-112 14.3-4|29.12-13 45.113-114 14.5-7|29.14 45.115-116 14.8-9|29.15 45.117-118 14.10-11|29.16 45.119:1-40 14.12-13|29.17-18 45.119:41-80 2.1|29.19 45.119:81-128 2.2|29.20 45.119:129-176 2.3|29.21 45.120-124 2.4|29.22 45.125-127 2.5|29.23 45.128-130 2.6|29.24 45.131-134 2.7|29.25 45.135-136 2.8|29.26 45.137-139 2.9|29.27 45.140-142 2.10|30.1 45.143-144 2.11|30.2 45.145-147 2.12|30.3 45.148-150 2.13-14|30.4 46.1 2.15|30.5 46.2 2.16|30.6 46.3 2.17|30.7 46.4 2.18|30.8-9 46.5 2.19|30.10 46.6 2.20|30.11 46.7 2.21|30.12-13 46.8-9 2.22|30.14 46.10 2.23|30.15 46.11 2.24|30.16 46.12 15.1-2|30.17-18 46.13 15.3-4|30.19 46.14 15.5-6|30.20-21 46.15 16.1-2|30.22-23 46.16 16.3-4|30.24-25 46.17 16.5-6|30.26 46.18 17.1-2|30.27 46.19 17.3-4|30.28 46.20 3.1|30.29-30 46.21 3.2-3|30.31 46.22 3.4|30.32 46.23 3.5|30.33 46.24 3.6|30.34 46.25 3.7|30.35 46.26 3.8|30.36 46.27 3.9-10|31.1 46.28 3.11|31.2 46.29 3.12|31.3 46.30 3.13-14|31.4 46.31 3.15-16|31.5 47.1 3.17-18|31.6-7 47.2 3.19|31.8-9 47.3 3.20-21|31.10-11 47.4 4.1|31.12 47.5 4.2|31.13-14 47.6 4.3-4|31.15 47.7 4.5-6|31.16 47.8 4.7|31.17 47.9 4.8|31.18 47.10 4.9|31.19 47.11 4.10|31.20 47.12 4.11-12|31.21 48.1 4.13|31.22 48.2 4.14-15|31.23 48.3 4.16-17|31.24 48.4 4.18-19|31.25 48.5 4.20|31.26 48.6 4.21-22|31.27 48.7 4.23-24|31.28 48.8 4.25-26|31.29 49.1 4.27|31.30 49.2 4.28|31.31 49.3-4 18.1|31.32 49.5 18.2|31.33-34 49.6 18.3-4|32.1 49.7 19.1-2|32.2 49.8 19.3-4|32.3-4 49.9 19.5|32.5-6 49.10 20.1-2|32.7 49.11 20.3|32.8 49.12 21.1-3|32.9 49.13 21.4-5|32.10 49.14 21.6|32.11 49.15 22.1|32.12 49.16 22.2|32.13 49.17-18 22.3-4|32.14 49.19 23.1-3|32.15 49.20-21 24.1|32.16 49.22 25.1-2|32.17 49.23 25.3-5|32.18 49.24 25.6-7|32.19 49.25 25.8-9|32.20-21 49.26-27 25.10|32.22 49.28 25.11|32.23-24 49.29 25.12|33.1 49.30 25.13|33.2-3 49.31 5.1|33.4-5 49.32 5.2|33.6 49.33 5.3-4|33.7-8 49.34 5.5|33.9 49.35 6.1|33.10-11 49.36 6.2|33.12-13 49.37 6.3-5|33.14-15 49.38 7.1-2|33.16 49.39 7.3|33.17-18 49.40 8.1-2|33.19 49.41 8.3-4|33.20 49.42 8.5|33.21 49.43 9.1 10.1|34.1-2 49.44 11.1|34.3-4 49.45 26.1-2|35.1 49.46-47 26.3-4|35.2 49.48 26.5-6|35.3 49.49 26.7-9|35.4 49.50 26.10-11|35.5-6 49.51 26.12-13|35.7-8 49.52 26.14|35.9 49.53 26.15-16|35.10 49.54 26.17-18|35.11-12 49.55 26.19-20|35.13 49.56-57 26.21-22|35.14 49.58 0.1-2|35.15 49.59 0.3-4|35.16 49.60 0.5|35.17 49.61 0.6|35.18 49.62 0.7|35.19 49.63 0.8|35.20 49.64 0.9|35.21-22 49.65 0.10|35.23 49.66 0.11|35.24 50.1 0.12|35.25 50.2 0.13|35.26-27 50.3 0.14|35.28 50.4 0.15|35.29-30 50.5 0.16|35.31 50.6 0.17|36.1 50.7 0.18|36.2 50.8 0.19|36.3 50.9 0.20|36.4-5 50.10 0.21|36.6 50.11 0.22|36.7 50.12 0.23|36.8-9 50.13 0.24|36.10 50.14 0.25|36.11 50.15 0.26|36.12 50.16 0.27|36.13 50.17 0.28|36.14 50.18 12.1-2|36.15 50.19 12.3-4|36.16 50.20 12.5-6|36.17 50.21 12.7-8|36.18 50.22 12.9|36.19 50.23 12.10-11|36.20-21 50.24 12.12|36.22 50.25 12.13-14|36.23 50.26 12.15-16|36.24 50.27 1.1|37.1 50.28 1.2|37.2 50.29 1.3|37.3 50.30 1.4|37.4-5 50.31 1.5|37.6 50.32 1.6|37.7 50.33 1.7|37.8 50.34 1.8|37.9 50.35 1.9|37.10 50.36 1.10|37.11 50.37 1.11|37.12 50.38 1.12|37.13 50.39 1.13|37.14 50.40 1.14|37.15 50.41 1.15|37.16 50.42 1.16|37.17 50.43 13.1-2|37.18 50.44 13.3|37.19 50.45-46 13.4-5|37.20 50.47 13.6|37.21 50.48 13.7|37.22 50.49 13.8-9|38.1-2 50.50 13.10|38.3 50.51 13.11|38.4 50.52 13.12-13|38.5 51.1 13.14|38.6 51.2 13.15|38.7 51.3 13.16|38.8 51.4 14.1-2|38.9 51.5 14.3-4|38.10 52.1 14.5-7|38.11-12 52.2 14.8-9|38.13 52.3 14.10-11|38.14 52.4 14.12-13|38.15 52.5 2.1|38.16 52.6 2.2|38.17 52.7 2.3|38.18 52.8 2.4|38.19 52.9 2.5|38.20 52.10 2.6|38.21 52.11 2.7|38.22-23 52.12 2.8|38.24-25 52.13 2.9|39.1 52.14 2.10|39.2 52.15 2.11|39.3 52.16 2.12|39.4 52.17 2.13-14|39.5 52.18 2.15|39.6 52.19 2.16|39.7 52.20 2.17|39.8 52.21 2.18|39.9 52.22 2.19|39.10 52.23 2.20|39.11 52.24 2.21|39.12 52.25 2.22|39.13-14 52.26 2.23|39.15 52.27 2.24|39.16 52.28 15.1-2|39.17 52.29 15.3-4|39.18-19 52.30 15.5-6|39.20-21 52.31 16.1-2|39.22 52.32 16.3-4|39.23 52.33 16.5-6|39.24-25 52.34 17.1-2|39.26 52.35 17.3-4|39.27 52.36 3.1|39.28 52.37 3.2-3|39.29 52.38 3.4|40.1-2 52.39 3.5|40.3-4 52.40 3.6|40.5-6 52.41 3.7|40.7 52.42 3.8|40.8 52.43 3.9-10|40.9 52.44 3.11|40.10-11 52.45 3.12|40.12-13 52.46 3.13-14|40.14-15 52.47 3.15-16|40.16-17 52.48 3.17-18|40.18-19 53.1 3.19|40.20 53.2 3.20-21|40.21-22 53.3 4.1|40.23 53.4 4.2|40.24 53.5 4.3-4|40.25 53.6 4.5-6|40.26-27 53.7 4.7|40.28 53.8 4.8|40.29 53.9 4.9|40.30 53.10 4.10|40.31 53.11 4.11-12|40.32 53.12 4.13|40.33 54.1 4.14-15|40.34 54.2 4.16-17|40.35 54.3 4.18-19|40.36 54.4 4.20|41.1-2 54.5 4.21-22|41.3-4 54.6 4.23-24|41.5-6 54.7 4.25-26|41.7 54.8 4.27|41.8 54.9 4.28|41.9 54.10 18.1|41.10 54.11 18.2|42.1-2 54.12 18.3-4|42.3 54.13 19.1-2|42.4 54.14 19.3-4|42.5-6 55.1 19.5|42.7 55.2-3 20.1-2|42.8 55.4 20.3|42.9 56.1 21.1-3|42.10 56.2 21.4-5|42.11 56.3 21.6|42.12 56.4 22.1|42.13 56.5 22.2|43.1 56.6 22.3-4|43.2 56.7 23.1-3|43.3-4 56.8 24.1|43.5-6 56.9 25.1-2|43.7-8 57.1 25.3-5|43.9-10 58.1 25.6-7|44.1-2 58.2-3 25.8-9|44.3-4 58.4 25.10|44.5 59.1 25.11|44.6-7 59.2 25.12|44.8 59.3-4 25.13|44.9 59.5 5.1|44.10 59.6 5.2|44.11 59.7 5.3-4|44.12 60.1-2 5.5|44.13 60.3 6.1|44.14 61.1 6.2|44.15 61.2 6.3-5|44.16-17 61.3 7.1-2|44.18-19 62.1 7.3|44.20 62.2 8.1-2|44.21 62.3 8.3-4|44.22 63.1-2 8.5|44.23-24 64.1 9.1 10.1|44.25-27 64.2-3 11.1|44.28 64.4-5 26.1-2|44.29-30 64.6-7 26.3-4|44.31-32 64.8 26.5-6|44.33 64.9 26.7-9|44.34 64.10 26.10-11|44.35-36 64.11 26.12-13|44.37 64.12 26.14|44.38 64.13-14 26.15-16|44.39 65.1 26.17-18|44.40 65.2 26.19-20|44.41-42 65.3 26.21-22'};
+var YPD=null,ypSel=null,ypAt=null,ypMon=null;
+function ypDays(){if(!YPD)YPD=YP.d.split('|').map(function(s){var out=[];s.split(' ').forEach(function(t){var m=t.match(/^(\d+)\.(\d+)(?:-(\d+)|:(\d+)-(\d+))?$/);
+    for(var c=+m[2];c<=+(m[3]||m[2]);c++)out.push({b:+m[1],c:c,v:m[4]?+m[4]:0,v2:m[5]?+m[5]:0});});return out;});return YPD;}
+function ypDate(n){return addDays(fromIso(YP.start),n);}
+function ypToday(){return Math.round((day0(new Date())-fromIso(YP.start))/864e5);}
+function ypLive(){var n=ypToday();return n>=0&&n<ypDays().length;}
+function ypMask(n){return (state.yp&&state.yp[iso(ypDate(n))])||0;}
+function ypHas(n,i){return !!(ypMask(n)>>i&1);}
+function ypFull(n){return ypMask(n)===(1<<ypDays()[n].length)-1;}
+function ypCount(n){var k=0;ypDays()[n].forEach(function(t,i){if(ypHas(n,i))k++;});return k;}
+function ypNext(n){var d=ypDays()[n];for(var i=0;i<d.length;i++)if(!ypHas(n,i))return i;return -1;}
+function ypSet(n,i,on){var k=iso(ypDate(n)),m=ypMask(n);if(!state.yp)state.yp={};m=on?m|(1<<i):m&~(1<<i);if(m)state.yp[k]=m;else delete state.yp[k];
+  if(on){ypLocs(ypDays()[n][i]).forEach(function(l){state.read[l[0]+':'+l[1]]=true;});logDay('r');}}
+/* [книга, розділ, вірш] у відкритому перекладі: в Огієнка й Синодальному псалми мають грецьку нумерацію, Йоіл і Малахія діляться інакше */
+function ypLocs(t){var b=t.b,c=t.c,l=state.lang;
+  if(b===45&&l!=='en'){if(c===10)return [[b,9,22]];if(c===114)return [[b,113]];if(c===115)return [[b,113,9]];if(c===116)return [[b,114],[b,115]];if(c===147)return [[b,146],[b,147]];
+    if(c>10&&c<147)return [t.v>1?[b,c-1,t.v]:[b,c-1]];}
+  if(b===55&&l!=='uk'&&c>2)return [c===3?[b,2,28]:[b,3]];
+  if(b===65&&l!=='uk'&&c===3)return [[b,3],[b,4]];
+  return [t.v>1?[b,c,t.v]:[b,c]];}
+function ypName(b){return b===45?x('Псалом','Псалом','Psalm'):bookName(b);}
+function ypLabel(t){return ypName(t.b)+' '+t.c+(t.v?':'+t.v+'–'+t.v2:'');}
+function ypNote(t){var L0=ypLocs(t);if(L0.length===1&&L0[0][1]===t.c)return '';
+  return x('у цій Біблії — ','в этой Библии — ','in this Bible: ')+ypName(t.b)+' '+L0.map(function(l){return l[1]+(l[2]&&!t.v?':'+l[2]:'');}).join(x(' і ',' и ',' and '));}
+function ypShow(n){state.tab='bible';state.sub=null;state.seg.bible='plan';state.seg.plan='church';state.sel=null;state.sheet=null;ypSel=n===ypToday()||!(n>=0)?null:n;setHash('bible');}
+function ypTab(){return state.seg.plan==='nt'?'nt':'church';}
+/* де читаємо зараз, якщо розділ відкрито з плану */
+function ypCtx(b,c){if(!ypAt)return null;var t=ypDays()[ypAt.n][ypAt.i],ls=ypLocs(t),l=ls[ypAt.k];if(!l||l[0]!==b||l[1]!==c)return null;return {n:ypAt.n,i:ypAt.i,t:t,more:ls[ypAt.k+1]||null};}
+function ypGo(n,i,k){var l=ypLocs(ypDays()[n][i])[k||0];openBible(l);ypAt={n:n,i:i,k:k||0};commit();}
+function ypReader(q){var on=ypHas(q.n,q.i),nx=ypNext(q.n),d=ypDays()[q.n];
+  return '<p class="note yp-ctx">'+x('План, ','План, ','Plan, ')+fmtDay(ypDate(q.n))+': '+ypLabel(q.t)+'</p>'+
+    (q.more?'<button class="btn accent wide" data-act="ypMore">'+x('Далі: ','Дальше: ','Next: ')+ypName(q.more[0])+' '+q.more[1]+'</button>':
+     '<button class="btn wide '+(on?'tint':'accent')+'" data-act="ypRead" aria-pressed="'+on+'">'+(on?CHECK+x('Прочитано','Прочитано'):x('Позначити прочитаним','Отметить прочитанным'))+'</button>'+
+     (on?(nx>-1?'<button class="btn accent wide" data-act="ypOpen" data-v="'+q.n+':'+nx+'">'+x('Далі за планом: ','Дальше по плану: ','Next in the plan: ')+ypLabel(d[nx])+'</button>':
+       '<button class="btn accent wide" data-act="ypPlan" data-v="'+q.n+'">'+x('День прочитано. До плану','День прочитан. К плану','Day complete. Back to the plan')+'</button>'):''));}
+function ypSeg(){return '<div class="chips yp-seg">'+[['church',x('План церкви на рік','План церкви на год','Church yearly plan')],['nt',x('Новий Завіт','Новый Завет','New Testament')]].map(function(o){return '<button class="chip" data-act="ypTab" data-v="'+o[0]+'" aria-pressed="'+(ypTab()===o[0])+'">'+o[1]+'</button>';}).join('')+'</div>';}
+function ypView(){var D0=ypDays(),N=D0.length,td=ypToday(),n=ypSel===null?Math.max(0,Math.min(N-1,td)):ypSel,d=D0[n],all=0,done=0,first=-1,late=[],i;
+  for(i=0;i<N;i++){all+=D0[i].length;var c=ypCount(i);done+=c;if(c&&first<0)first=i;}
+  if(first>-1)for(i=first;i<Math.min(td,N);i++)if(!ypFull(i))late.push(i);
+  var dt=ypDate(n),full=ypFull(n),nx=ypNext(n),head=n===td?x('Сьогодні','Сегодня','Today'):n===td+1?x('Завтра','Завтра','Tomorrow'):n===td-1?x('Вчора','Вчера','Yesterday'):WS[state.lang][dt.getDay()];
+  var arr=function(to,lab,path){return '<button class="yp-ar" data-act="ypDay" data-v="'+to+'" aria-label="'+lab+'"'+(to<0||to>=N?' disabled':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg></button>';};
+  var out='<section class="card yp"><div class="yp-h">'+arr(n-1,x('Попередній день','Предыдущий день','Previous day'),'M15 5l-7 7 7 7')+
+      '<div><small>'+head+'</small><b>'+fmtDay(dt)+'</b><small>'+x('День ','День ','Day ')+(n+1)+x(' із ',' из ',' of ')+N+'</small></div>'+arr(n+1,x('Наступний день','Следующий день','Next day'),'M9 5l7 7-7 7')+'</div>'+
+    '<ul class="yp-l">'+d.map(function(t,k){var on=ypHas(n,k),no=ypNote(t),v=n+':'+k;
+      return '<li class="'+(on?'on':'')+'"><button class="yp-c" role="checkbox" aria-checked="'+on+'" data-act="ypTick" data-v="'+v+'" aria-label="'+ypLabel(t)+'">'+(on?CHECK:'')+'</button><button class="yp-t cell-row" data-act="ypOpen" data-v="'+v+'"><strong>'+ypLabel(t)+'</strong>'+(no?'<small>'+no+'</small>':'')+'</button></li>';}).join('')+'</ul>'+
+    '<div class="row">'+(nx>-1?'<button class="btn accent" data-act="ypOpen" data-v="'+n+':'+nx+'">'+x('Читати','Читать')+'</button>':'')+'<button class="btn tint" data-act="ypAll" data-v="'+n+'">'+(full?CHECK+x('День прочитано','День прочитан','Day complete'):x('Прочитано все','Прочитано всё','Mark all read'))+'</button></div></section>';
+  if(td<0)out='<p class="sub">'+x('Починаємо разом ','Начинаем вместе ','We start together on ')+fmtDay(ypDate(0))+' '+ypDate(0).getFullYear()+x('. Днів до старту: ','. Дней до старта: ','. Days to go: ')+(-td)+'.</p>'+out;
+  else if(td>=N)out='<p class="sub">'+x('План завершено. Непрочитане можна дочитати будь-коли.','План завершён. Непрочитанное можно дочитать в любое время.','The plan is complete. You can finish anything unread at any time.')+'</p>'+out;
+  else if(n!==td&&td<N)out+='<button class="link" data-act="ypDay" data-v="'+td+'" style="align-self:flex-start">'+x('До сьогоднішнього дня','К сегодняшнему дню','Back to today')+'</button>';
+  if(late.length&&n===td)out+='<div class="between" style="align-items:center"><p class="sub">'+x('Непрочитані дні: ','Непрочитанные дни: ','Days to catch up: ')+late.length+'</p><button class="btn tint small" data-act="ypDay" data-v="'+late[0]+'">'+x('Наздогнати','Наверстать','Catch up')+'</button></div>';
+  out+='<div class="vt-row"><button class="switch" role="switch" aria-checked="'+!!state.planOn+'" data-act="ypBot"><span><b>'+x('План на завтра в Telegram','План на завтра в Telegram','Tomorrow’s plan in Telegram')+'</b><small>'+(state.planOn?x('щовечора о 21:00','каждый вечер в 21:00','every evening at 21:00'):x('вимкнено','выключено','off'))+'</small></span><i></i></button></div>';
+  var ms=[],by={};for(i=0;i<N;i++){var q=ypDate(i),mk=q.getFullYear()+'-'+q.getMonth();if(!by[mk]){by[mk]={k:mk,d:q,a:[]};ms.push(by[mk]);}by[mk].a.push(i);}
+  return out+'<section class="stack"><h2>'+x('Увесь план','Весь план','The whole plan')+'</h2><p class="sub">'+x('Прочитано ','Прочитано ','Read: ')+done+x(' із ',' из ',' of ')+all+x(' розділів.',' глав.',' chapters.')+x(' За рік: Старий Завіт один раз і Новий двічі.',' За год: Ветхий Завет один раз и Новый дважды.',' In a year: the Old Testament once and the New twice.')+'</p><ul class="books">'+ms.map(function(m){var f=m.a.filter(ypFull).length,open=ypMon===m.k;
+      return '<li><button class="book cell-row'+(f===m.a.length?' full':'')+'" data-act="ypMonth" data-v="'+m.k+'" aria-expanded="'+open+'"><strong>'+m.d.toLocaleDateString(state.lang==='en'?'en-GB':state.lang==='ru'?'ru-RU':'uk-UA',{month:'long'}).replace(/^./,function(s){return s.toUpperCase();})+' '+m.d.getFullYear()+'</strong><span>'+f+' / '+m.a.length+'</span><div class="progress"><i style="width:'+(f/m.a.length*100).toFixed(1)+'%"></i></div></button>'+
+        (open?'<div class="chs">'+m.a.map(function(k){return '<button class="chip'+(k===td?' has':'')+'" data-act="ypDay" data-v="'+k+'" aria-pressed="'+ypFull(k)+'" aria-label="'+fmtDay(ypDate(k))+'">'+ypDate(k).getDate()+'</button>';}).join('')+'</div>':'')+'</li>';}).join('')+'</ul></section>';}
 function verseBar(){var k=state.sel;if(!k||state.tab!=='bible'||state.sub||state.seg.bible!=='read'||state.sheet)return '';
   return '<div class="vbar" role="region" aria-label="'+x('Дії з віршем','Действия со стихом')+'"><div class="row"><strong>'+refLabel(k)+'</strong><div class="dots">'+['y','g','p'].map(function(c){return '<button class="dot '+c+'" data-act="hl" data-v="'+c+'" aria-pressed="'+(state.hl[k]===c)+'" aria-label="'+x('Колір','Цвет')+'"></button>';}).join('')+'</div>'+
     '<button class="x" data-act="unsel" aria-label="'+x('Закрити','Закрыть')+'"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'+
@@ -4440,12 +4522,14 @@ var LAMP={k:'<path d="M4 5h16v11H9l-5 4z"/><path d="M12 13.2s-3-1.9-3-4a1.6 1.6 
 function lamp(ok,act,v,icon,title,sub,next){return '<button class="lamp'+(ok?' ok':' todo')+(next?' next':'')+'" data-act="'+act+'" data-v="'+v+'"><span class="orb"><svg viewBox="0 0 24 24" aria-hidden="true">'+LAMP[icon]+'</svg>'+(ok?'<i>'+CHECK+'</i>':'<b class="lamp-box" aria-hidden="true"></b>')+'</span><strong>'+title+'</strong><small>'+sub+'</small></button>';}
 function homeDay(){var now=new Date(),l=state.log[iso(now)]||{},nx=nextChapter(),cn=weekCard(),open=cardOpen(),st=streak(),mon=addDays(day0(now),-((now.getDay()+6)%7)),bars='';
   for(var i=0;i<7;i++){var d=addDays(mon,i),c=dayCount(d),td=iso(d)===iso(now);bars+='<span class="wb'+(td?' today':'')+(d>now?' future':'')+'"><i style="--h:'+(c/3).toFixed(2)+'"></i><small>'+WS[state.lang][d.getDay()]+'</small></span>';}
-  var dn=[!!l.r,!!l.k,!!l.p],n=dn.filter(Boolean).length,nxt=dn.indexOf(false);
+  var yn=ypLive()&&(state.planOn||Object.keys(state.yp||{}).length)?ypToday():-1,yi=yn<0?-1:ypNext(yn);
+  var dn=[!!l.r||(yn>-1&&yi<0),!!l.k,!!l.p],n=dn.filter(Boolean).length,nxt=dn.indexOf(false);
   var hint=n===0?x('Три маленькі кроки щодня: прочитай розділ, скажи комусь добре слово, помолись. Зробиш — лампадка засвітиться.','Три маленьких шага каждый день: прочитай главу, скажи кому-то доброе слово, помолись. Сделаешь — лампадка загорится.','Three small steps a day: read a chapter, say a kind word, pray. Each one lights a lamp.'):
     n===3?x('Усі три зроблено. День світиться!','Все три сделаны. День светится!','All three done. The day is shining!'):(3-n)===1?x('Ще один крок — і день світиться','Ещё один шаг — и день светится','One more step and the day shines'):x('Ще два кроки — і день світиться','Ещё два шага — и день светится','Two more steps and the day shines');
   return '<section class="stack" style="gap:10px"><div class="day3-h"><h2>'+x('Три кроки на сьогодні','Три шага на сегодня','Three steps for today')+'</h2><span class="day3-n'+(n===3?' full':'')+'" aria-label="'+n+x(' із 3',' из 3',' of 3')+'">'+dn.map(function(d){return '<i class="'+(d?'on':'')+'"></i>';}).join('')+'<b>'+n+'/3</b></span></div>'+
     '<p class="day3-hint'+(n===3?' full':'')+'">'+hint+'</p><div class="lamps">'+
-     lamp(!!l.r,'bible',nx?nx.b+':'+nx.c:'0:1','r',x('Розділ дня','Глава дня'),nx?bookName(nx.b)+' '+nx.c:x('Новий Завіт','Новый Завет'),nxt===0)+
+     (yn<0?lamp(!!l.r,'bible',nx?nx.b+':'+nx.c:'0:1','r',x('Розділ дня','Глава дня'),nx?bookName(nx.b)+' '+nx.c:x('Новий Завіт','Новый Завет'),nxt===0):
+      yi<0?lamp(true,'ypPlan',yn,'r',x('План дня','План дня','Today’s plan'),x('Усе прочитано','Всё прочитано','All read'),false):lamp(!!l.r,'ypOpen',yn+':'+yi,'r',x('План дня','План дня','Today’s plan'),ypLabel(ypDays()[yn][yi]),nxt===0))+
      lamp(!!l.k,'sheet','kind','k',x('Добре слово','Доброе слово'),x('Ближньому','Ближнему'),nxt===1)+
      lamp(!!l.p,'go','prayer','p',x('Молитва','Молитва'),x('За когось','За кого-то'),nxt===2)+'</div>'+
     '</section>';}
@@ -4792,7 +4876,17 @@ var actions={
   stepDone:function(){state.step.done=!state.step.done;commit();},
   stepEdit:function(){state.step={text:'',done:false};commit();},
   /* Bible */
-  bible:function(v){var p=v.split(':');openBible([+p[0],+p[1],p[2]?+p[2]:null]);commit();},
+  ypTab:function(v){state.seg.plan=v;commit();},
+  ypDay:function(v){ypSel=Math.max(0,Math.min(ypDays().length-1,+v));if(ypSel===ypToday())ypSel=null;render();var el=document.querySelector('.yp');if(el&&el.getBoundingClientRect().top<0)el.scrollIntoView({block:'center',behavior:'smooth'});},
+  ypMonth:function(v){ypMon=ypMon===v?null:v;render();},
+  ypTick:function(v){var p=v.split(':');ypSet(+p[0],+p[1],!ypHas(+p[0],+p[1]));commit();},
+  ypAll:function(v){var n=+v,on=!ypFull(n);ypDays()[n].forEach(function(t,i){ypSet(n,i,on);});commit(on?x('День прочитано','День прочитан','Day complete'):'');},
+  ypOpen:function(v){var p=v.split(':');ypGo(+p[0],+p[1],0);},
+  ypMore:function(){if(ypAt)ypGo(ypAt.n,ypAt.i,ypAt.k+1);},
+  ypRead:function(){if(!ypAt)return;ypSet(ypAt.n,ypAt.i,!ypHas(ypAt.n,ypAt.i));commit();},
+  ypPlan:function(v){ypShow(+v);commit();},
+  ypBot:function(){state.planOn=!state.planOn;commit(state.planOn?(LIVE?x('Бот надсилатиме план щовечора о 21:00','Бот будет присылать план каждый вечер в 21:00','The bot will send the plan every evening at 21:00'):x('Увімкнено. У демо повідомлення не надсилаються','Включено. В демо сообщения не отправляются')):'');},
+  bible:function(v){ypAt=null;var p=v.split(':');openBible([+p[0],+p[1],p[2]?+p[2]:null]);commit();},
   picker:function(){state.sheet='picker';state.pickBook=null;render();},
   pickBook:function(v){state.pickBook=v===''?null:+v;render();},
   fs:function(v){state.fs=Math.max(0,Math.min(2,state.fs+(+v)));commit();},
